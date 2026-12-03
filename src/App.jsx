@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search, Mic, UserCircle, MessageCircle, ShoppingBag,
   PlusSquare, Clapperboard, Globe2, LockKeyhole, CloudSun,
@@ -55,6 +55,96 @@ function weatherDescription(code) {
   return 'Weather conditions';
 }
 
+function formatForecastDay(day, index) {
+  if (index === 0) return 'Today';
+
+  return new Intl.DateTimeFormat('en', {
+    weekday: 'short'
+  }).format(new Date(day + 'T12:00:00'));
+}
+
+function WeatherDetails({ data }) {
+  if (!data) return null;
+
+  return (
+    <>
+      <div className="weather-current">
+        <div>
+          <span className="weather-place">
+            {data.place}
+            {data.admin ? ', ' + data.admin : ''}
+            , {data.country}
+          </span>
+
+          <h2>{Math.round(data.current.temperature_2m)}°C</h2>
+
+          <b>{weatherDescription(data.current.weather_code)}</b>
+
+          <p>
+            Feels like {Math.round(data.current.apparent_temperature)}°C
+          </p>
+        </div>
+
+        <CloudSun size={52}/>
+      </div>
+
+      <div className="weather-stats">
+        <div>
+          <small>Humidity</small>
+          <b>{data.current.relative_humidity_2m}%</b>
+        </div>
+
+        <div>
+          <small>Wind</small>
+          <b>
+            {data.current.wind_speed_10m}{' '}
+            {data.currentUnits.wind_speed_10m}
+          </b>
+        </div>
+
+        <div>
+          <small>Precipitation</small>
+          <b>
+            {data.current.precipitation}{' '}
+            {data.currentUnits.precipitation}
+          </b>
+        </div>
+      </div>
+
+      <h3 className="forecast-heading">7-day forecast</h3>
+
+      <div className="forecast-list">
+        {data.daily.time.map((day, index) => (
+          <div className="forecast-day" key={day}>
+            <b>{formatForecastDay(day, index)}</b>
+
+            <span>
+              {weatherDescription(data.daily.weather_code[index])}
+            </span>
+
+            <small>
+              {data.daily.precipitation_probability_max?.[index] ?? '—'}% rain
+            </small>
+
+            <strong>
+              {Math.round(data.daily.temperature_2m_max[index])}°
+              {' / '}
+              {Math.round(data.daily.temperature_2m_min[index])}°C
+            </strong>
+          </div>
+        ))}
+      </div>
+
+      <p className="weather-attribution">
+        Weather data by{' '}
+        <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
+          Open-Meteo
+        </a>.
+      </p>
+    </>
+  );
+}
+
 export default function App() {
   const [page,setPage] = useState('home');
   const [query,setQuery] = useState('');
@@ -66,9 +156,18 @@ export default function App() {
   const [profileLocked,setProfileLocked] = useState(false);
   const [pin,setPin] = useState('');
 
-  // Weather state
+  // Permanent weather area and separate search results.
   const [weatherLocation,setWeatherLocation] = useState('');
+  const [savedWeatherLocation,setSavedWeatherLocation] = useState(() => {
+    try {
+      return localStorage.getItem('britume-weather-area') || '';
+    } catch {
+      return '';
+    }
+  });
+
   const [weatherData,setWeatherData] = useState(null);
+  const [homeWeatherData,setHomeWeatherData] = useState(null);
   const [weatherLoading,setWeatherLoading] = useState(false);
 
   const pageInfo = useMemo(
@@ -79,7 +178,9 @@ export default function App() {
   const doSearch = (value=query) => {
     const q = value.trim();
     if (!q) return;
+
     setQuery(q);
+
     window.open(
       `https://www.google.com/search?q=${encodeURIComponent(q)}`,
       '_blank',
@@ -117,9 +218,14 @@ export default function App() {
     setNotice('Demo message saved on this device. Connect Supabase to enable real messaging.');
   };
 
-  // Search for a location and retrieve its weather
-  const lookupWeather = async () => {
-    const place = weatherLocation.trim();
+  // Search weather for any area.
+  // The permanent area changes only when the user explicitly saves it.
+  const lookupWeather = async (
+    requestedPlace = weatherLocation,
+    saveAsDefault = false,
+    updateHome = false
+  ) => {
+    const place = requestedPlace.trim();
 
     if (!place) {
       setNotice('Enter a city or town first.');
@@ -131,13 +237,11 @@ export default function App() {
     setNotice('');
 
     try {
-      // First: convert the location name into coordinates
-      const geoUrl =
+      const geoResponse = await fetch(
         'https://geocoding-api.open-meteo.com/v1/search?name=' +
         encodeURIComponent(place) +
-        '&count=5&language=en&format=json';
-
-      const geoResponse = await fetch(geoUrl);
+        '&count=5&language=en&format=json'
+      );
 
       if (!geoResponse.ok) {
         throw new Error('Location search is temporarily unavailable.');
@@ -151,7 +255,6 @@ export default function App() {
 
       const match = geo.results[0];
 
-      // Second: request current conditions and a 7-day forecast
       const params = new URLSearchParams({
         latitude: String(match.latitude),
         longitude: String(match.longitude),
@@ -177,14 +280,34 @@ export default function App() {
         throw new Error('Weather information was incomplete. Please try again.');
       }
 
-      setWeatherData({
+      const result = {
         place: match.name,
         admin: match.admin1,
         country: match.country,
         current: forecast.current,
         currentUnits: forecast.current_units,
         daily: forecast.daily
-      });
+      };
+
+      // Search result is displayed independently.
+      setWeatherData(result);
+
+      // Update the home row only when refreshing the saved area.
+      if (updateHome) {
+        setHomeWeatherData(result);
+      }
+
+      // Save only when the user explicitly chooses the permanent-area button.
+      if (saveAsDefault) {
+        setSavedWeatherLocation(place);
+        setHomeWeatherData(result);
+
+        try {
+          localStorage.setItem('britume-weather-area', place);
+        } catch {
+          setNotice('Your browser could not save this area permanently.');
+        }
+      }
 
     } catch (error) {
       setNotice(error.message || 'Could not load weather. Please try again.');
@@ -192,6 +315,15 @@ export default function App() {
       setWeatherLoading(false);
     }
   };
+
+  // Automatically refresh the saved area when BRITUME WORLD opens.
+  useEffect(() => {
+    if (savedWeatherLocation) {
+      lookupWeather(savedWeatherLocation, false, true);
+    }
+    // Initial load only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="app-shell">
@@ -207,11 +339,13 @@ export default function App() {
               doSearch();
             }}>
               <Search size={21}/>
+
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search anything worldwide..."
               />
+
               <button
                 type="button"
                 className="bare-icon"
@@ -220,6 +354,7 @@ export default function App() {
               >
                 <Mic size={20}/>
               </button>
+
               <button className="search-submit" type="submit">
                 Search
               </button>
@@ -233,10 +368,20 @@ export default function App() {
               onClick={() => show('weather')}
             >
               <NeumoIcon><CloudSun/></NeumoIcon>
+
               <span>
                 <b>Weather</b>
-                <small>Choose any location</small>
+
+                <small>
+                  {savedWeatherLocation
+                    ? homeWeatherData
+                      ? savedWeatherLocation + ' · ' +
+                        Math.round(homeWeatherData.current.temperature_2m) + '°C'
+                      : savedWeatherLocation + ' · Updating…'
+                    : 'Choose your permanent area'}
+                </small>
               </span>
+
               <ChevronRight size={17}/>
             </button>
 
@@ -245,10 +390,12 @@ export default function App() {
               onClick={() => show('power')}
             >
               <NeumoIcon><Zap/></NeumoIcon>
+
               <span>
                 <b>Load-shedding</b>
                 <small>Country and city schedules</small>
               </span>
+
               <ChevronRight size={17}/>
             </button>
 
@@ -270,6 +417,7 @@ export default function App() {
                   <NeumoIcon>
                     <item.icon size={23}/>
                   </NeumoIcon>
+
                   <span>{item.label}</span>
                 </button>
               ))}
@@ -278,9 +426,11 @@ export default function App() {
 
           <section className="world-banner">
             <img src={worldImage} alt="Illuminated digital world map"/>
+
             <div className="banner-overlay">
               <span>ONE WORLD. MANY POSSIBILITIES.</span>
               <h2>Discover more.<br/>Go beyond.</h2>
+
               <button onClick={() => show('browser')}>
                 Explore the web <ExternalLink size={15}/>
               </button>
@@ -290,6 +440,7 @@ export default function App() {
           <section className="discover-section">
             <div className="section-heading">
               <h2>Discover</h2>
+
               <button onClick={() => show('browser')}>
                 Explore web <ChevronRight size={16}/>
               </button>
@@ -297,6 +448,7 @@ export default function App() {
 
             <div className="discover-card neumorphic">
               <Compass size={23}/>
+
               <div>
                 <b>Your world starts here</b>
                 <p>Search the web, visit websites and explore new ideas.</p>
@@ -319,11 +471,13 @@ export default function App() {
                 <NeumoIcon>
                   <pageInfo.icon size={27}/>
                 </NeumoIcon>
+
                 <div>
                   <h1>{pageInfo.label}</h1>
                   <p>{pageInfo.detail}</p>
                 </div>
               </div>
+
               {renderFeature()}
             </>
           ) : renderSpecial()}
@@ -364,6 +518,7 @@ export default function App() {
       {notice && (
         <div className="toast" role="status">
           <span>{notice}</span>
+
           <button onClick={() => setNotice('')}>
             <X size={16}/>
           </button>
@@ -381,12 +536,14 @@ export default function App() {
 
           <div className="browser-address">
             <Globe2 size={19}/>
+
             <input
               value={browserUrl}
               onChange={e => setBrowserUrl(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && openSite()}
               placeholder="Enter a website or search the web"
             />
+
             <button onClick={openSite}>Go</button>
           </div>
 
@@ -394,9 +551,11 @@ export default function App() {
             <button onClick={() => setNotice('Bookmarks will be saved to your account after backend connection.')}>
               <Bookmark/>Bookmarks
             </button>
+
             <button onClick={() => setNotice('Browsing history will be available after browser storage is implemented.')}>
               <History/>History
             </button>
+
             <button onClick={() => setNotice('Downloads will be managed in a later browser release.')}>
               <Download/>Downloads
             </button>
@@ -405,6 +564,7 @@ export default function App() {
           {page === 'private' && (
             <div className="privacy-note">
               <ShieldCheck/>
+
               <div>
                 <b>Private browsing</b>
                 <p>
@@ -433,6 +593,7 @@ export default function App() {
           <div className="empty-state">
             <MessageCircle size={35}/>
             <b>Your conversations will appear here</b>
+
             <p>
               Messaging accounts and real-time delivery will be connected
               through Supabase.
@@ -445,6 +606,7 @@ export default function App() {
               onChange={e => setChatText(e.target.value)}
               placeholder="Write a message..."
             />
+
             <button onClick={sendMessage}>
               <Send size={18}/>
             </button>
@@ -467,11 +629,13 @@ export default function App() {
           <div className="empty-state">
             <ShoppingBag size={35}/>
             <b>BRITUME Marketplace</b>
+
             <p>
               Browse and sell products or services globally. Seller
               accounts, listings, checkout and payments will be added
               in later stages.
             </p>
+
             <button
               className="primary-button"
               onClick={() => setNotice('Marketplace publishing will be enabled after backend and payment setup.')}
@@ -490,13 +654,16 @@ export default function App() {
             <button onClick={() => setNotice('Text publishing will be implemented in the content system.')}>
               <PlusSquare/>Write a post
             </button>
+
             <button onClick={() => setNotice('Image upload will be connected to Supabase Storage.')}>
               <Image/>Upload image
             </button>
+
             <button onClick={() => setNotice('Video upload will be connected to Supabase Storage.')}>
               <Video/>Upload video
             </button>
           </div>
+
           <p className="muted">
             Create and publish content for the BRITUME WORLD community.
           </p>
@@ -510,6 +677,7 @@ export default function App() {
           <div className="empty-state">
             <Clapperboard size={35}/>
             <b>BRITUME Reels</b>
+
             <p>
               Short videos will appear here when video feeds and uploads
               are implemented.
@@ -524,29 +692,52 @@ export default function App() {
 
   function renderSpecial() {
 
-    // LIVE WEATHER PAGE
     if (page === 'weather') {
       return (
         <section className="content-panel neumorphic">
 
           <div className="page-title">
             <CloudSun/>
+
             <div>
               <h1>Weather</h1>
               <p>Live conditions and a 7-day forecast.</p>
             </div>
           </div>
 
+          {savedWeatherLocation && (
+            <div className="saved-weather-area">
+              <b>Your permanent area</b>
+              <p>{savedWeatherLocation}</p>
+
+              <small>
+                This area refreshes automatically when you open BRITUME WORLD.
+              </small>
+
+              <button
+                className="primary-button"
+                onClick={() => lookupWeather(savedWeatherLocation, false, true)}
+                disabled={weatherLoading}
+              >
+                Refresh permanent area
+              </button>
+            </div>
+          )}
+
+          <h3 className="forecast-heading">Search another area</h3>
+
           <div className="browser-address">
             <MapPin/>
+
             <input
               value={weatherLocation}
               onChange={e => setWeatherLocation(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && lookupWeather()}
+              onKeyDown={e => e.key === 'Enter' && lookupWeather(weatherLocation)}
               placeholder="Enter a city or town"
             />
+
             <button
-              onClick={lookupWeather}
+              onClick={() => lookupWeather(weatherLocation)}
               disabled={weatherLoading}
             >
               {weatherLoading ? 'Loading…' : 'Find'}
@@ -559,114 +750,27 @@ export default function App() {
 
           {weatherData && (
             <>
+              <div className="weather-search-result-heading">
+                <h3>Weather search result</h3>
 
-              <div className="weather-current">
-                <div>
-                  <span className="weather-place">
-                    {weatherData.place}
-                    {weatherData.admin ? ', ' + weatherData.admin : ''}
-                    , {weatherData.country}
-                  </span>
-
-                  <h2>
-                    {Math.round(weatherData.current.temperature_2m)}°C
-                  </h2>
-
-                  <b>
-                    {weatherDescription(weatherData.current.weather_code)}
-                  </b>
-
-                  <p>
-                    Feels like{' '}
-                    {Math.round(weatherData.current.apparent_temperature)}°C
-                  </p>
-                </div>
-
-                <CloudSun size={52}/>
-              </div>
-
-              <div className="weather-stats">
-
-                <div>
-                  <small>Humidity</small>
-                  <b>
-                    {weatherData.current.relative_humidity_2m}%
-                  </b>
-                </div>
-
-                <div>
-                  <small>Wind</small>
-                  <b>
-                    {weatherData.current.wind_speed_10m}{' '}
-                    {weatherData.currentUnits.wind_speed_10m}
-                  </b>
-                </div>
-
-                <div>
-                  <small>Precipitation</small>
-                  <b>
-                    {weatherData.current.precipitation}{' '}
-                    {weatherData.currentUnits.precipitation}
-                  </b>
-                </div>
-
-              </div>
-
-              <h3 className="forecast-heading">7-day forecast</h3>
-
-              <div className="forecast-list">
-
-                {weatherData.daily.time.map((day,index) => (
-                  <div className="forecast-day" key={day}>
-
-                    <b>
-                      {index === 0
-                        ? 'Today'
-                        : new Intl.DateTimeFormat('en', {
-                            weekday:'short'
-                          }).format(new Date(day + 'T12:00:00'))
-                      }
-                    </b>
-
-                    <span>
-                      {weatherDescription(
-                        weatherData.daily.weather_code[index]
-                      )}
-                    </span>
-
-                    <small>
-                      {weatherData.daily.precipitation_probability_max?.[index] ?? '—'}% rain
-                    </small>
-
-                    <strong>
-                      {Math.round(weatherData.daily.temperature_2m_max[index])}°
-                      {' / '}
-                      {Math.round(weatherData.daily.temperature_2m_min[index])}°C
-                    </strong>
-
-                  </div>
-                ))}
-
-              </div>
-
-              <p className="weather-attribution">
-                Weather data by{' '}
-                <a
-                  href="https://open-meteo.com/"
-                  target="_blank"
-                  rel="noreferrer"
+                <button
+                  className="primary-button"
+                  onClick={() => lookupWeather(weatherLocation, true, true)}
+                  disabled={weatherLoading}
                 >
-                  Open-Meteo
-                </a>.
-              </p>
+                  Use this as my permanent area
+                </button>
+              </div>
 
+              <WeatherDetails data={weatherData}/>
             </>
           )}
 
           {!weatherData && !weatherLoading && (
             <p className="muted">
               Search for any city or town to see current conditions
-              and the next 7 days. Weather data is provided by Open-Meteo.
+              and the next 7 days. Searching another area does not
+              change your permanent area.
             </p>
           )}
 
@@ -680,6 +784,7 @@ export default function App() {
 
           <div className="page-title">
             <Zap/>
+
             <div>
               <h1>Load-shedding</h1>
               <p>Electricity schedule information by location.</p>
@@ -689,6 +794,7 @@ export default function App() {
           <div className="browser-address">
             <MapPin/>
             <input placeholder="Country, city or electricity provider"/>
+
             <button
               onClick={() => setNotice('Load-shedding data depends on reliable local utility feeds. We will connect supported sources.')}
             >
@@ -711,6 +817,7 @@ export default function App() {
           <div className="empty-state">
             <UserCircle size={38}/>
             <b>Your BRITUME profile</b>
+
             <p>
               Sign-in, profile details and account management will be
               connected to Supabase.
@@ -731,10 +838,12 @@ export default function App() {
             onClick={() => setProfileLocked(!profileLocked)}
           >
             <LockKeyhole/>
+
             <span>
               <b>App lock</b>
               <small>Protect BRITUME WORLD with a PIN or biometrics</small>
             </span>
+
             <span className="setting-state">
               {profileLocked ? 'On' : 'Off'}
             </span>
@@ -743,6 +852,7 @@ export default function App() {
           {profileLocked && (
             <div className="pin-box">
               <label>Set a demo PIN</label>
+
               <input
                 value={pin}
                 onChange={e => setPin(
@@ -752,6 +862,7 @@ export default function App() {
                 inputMode="numeric"
                 placeholder="Enter 4–6 digits"
               />
+
               <small>
                 Demo only. Secure device authentication will be
                 implemented in the Android build.
@@ -764,10 +875,36 @@ export default function App() {
             onClick={() => show('private')}
           >
             <ShieldCheck/>
+
             <span>
               <b>Private browsing</b>
               <small>Open a private browsing session</small>
             </span>
+
+            <ChevronRight/>
+          </button>
+
+          <button
+            className="setting-row"
+            onClick={() => {
+              try {
+                localStorage.removeItem('britume-weather-area');
+              } catch {}
+
+              setSavedWeatherLocation('');
+              setHomeWeatherData(null);
+              setWeatherData(null);
+              setWeatherLocation('');
+              setNotice('Permanent weather area cleared.');
+            }}
+          >
+            <CloudSun/>
+
+            <span>
+              <b>Clear permanent weather area</b>
+              <small>Remove your saved weather location from this device</small>
+            </span>
+
             <ChevronRight/>
           </button>
 
@@ -779,9 +916,11 @@ export default function App() {
       return (
         <section className="content-panel neumorphic">
           <h1>Saved items</h1>
+
           <div className="empty-state">
             <Bookmark size={35}/>
             <b>Your saved pages will appear here</b>
+
             <p>
               Bookmark storage will be added with the browser
               and account services.
