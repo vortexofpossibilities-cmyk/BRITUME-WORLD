@@ -1,0 +1,34 @@
+name: Collect BRITUME World Power Updates
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/collect_power_updates.py"
+      - ".github/workflows/power-updates.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Collect published power updates
+        run: python scripts/collect_power_updates.py
+
+      - name: Publish update feed
+        run: |
+          git config user.name "BRITUME Power Updates"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/power-updates.json
+          git diff --cached --quiet || (
+            git commit -m "Update worldwide power information"
+            git push
+          )
