@@ -170,6 +170,17 @@ export default function App() {
   const [homeWeatherData,setHomeWeatherData] = useState(null);
   const [weatherLoading,setWeatherLoading] = useState(false);
 
+  // Worldwide power location.
+  const [powerCountry,setPowerCountry] = useState('Botswana');
+  const [powerArea,setPowerArea] = useState('');
+  const [savedPowerLocation,setSavedPowerLocation] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('britume-power-location') || 'null');
+    } catch {
+      return null;
+    }
+  });
+
   const pageInfo = useMemo(
     () => shortcuts.find(x => x.id === page),
     [page]
@@ -216,6 +227,63 @@ export default function App() {
 
     setChatText('');
     setNotice('Demo message saved on this device. Connect Supabase to enable real messaging.');
+  };
+
+  // Save the user's preferred power-information area.
+  const savePowerLocation = () => {
+    const country = powerCountry.trim();
+    const area = powerArea.trim();
+
+    if (!country || !area) {
+      setNotice('Enter both a country and an area before saving.');
+      return;
+    }
+
+    const location = { country, area };
+
+    try {
+      localStorage.setItem(
+        'britume-power-location',
+        JSON.stringify(location)
+      );
+
+      setSavedPowerLocation(location);
+      setNotice('Your preferred power area has been saved on this device.');
+    } catch {
+      setNotice('Your browser could not save this location.');
+    }
+  };
+
+  // Search for the selected area's official electricity information.
+  const searchPowerInformation = () => {
+    const country = powerCountry.trim();
+    const area = powerArea.trim();
+
+    if (!country || !area) {
+      setNotice('Enter both a country and an area.');
+      return;
+    }
+
+    let searchText;
+
+    if (country.toLowerCase() === 'botswana') {
+      searchText =
+        'site:bpc.bw power outages electricity interruption ' + area;
+    } else {
+      searchText =
+        country + ' official electricity provider load shedding power outage ' +
+        'schedule ' + area;
+    }
+
+    window.open(
+      'https://www.google.com/search?q=' + encodeURIComponent(searchText),
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
+  const openPowerSource = (url) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   // Search weather for any area.
@@ -289,15 +357,12 @@ export default function App() {
         daily: forecast.daily
       };
 
-      // Search result is displayed independently.
       setWeatherData(result);
 
-      // Update the home row only when refreshing the saved area.
       if (updateHome) {
         setHomeWeatherData(result);
       }
 
-      // Save only when the user explicitly chooses the permanent-area button.
       if (saveAsDefault) {
         setSavedWeatherLocation(place);
         setHomeWeatherData(result);
@@ -316,7 +381,7 @@ export default function App() {
     }
   };
 
-  // Automatically refresh the saved area when BRITUME WORLD opens.
+  // Automatically refresh the saved weather area when the app opens.
   useEffect(() => {
     if (savedWeatherLocation) {
       lookupWeather(savedWeatherLocation, false, true);
@@ -392,8 +457,12 @@ export default function App() {
               <NeumoIcon><Zap/></NeumoIcon>
 
               <span>
-                <b>Load-shedding</b>
-                <small>Country and city schedules</small>
+                <b>Power & outages</b>
+                <small>
+                  {savedPowerLocation
+                    ? savedPowerLocation.area + ', ' + savedPowerLocation.country
+                    : 'Worldwide power information'}
+                </small>
               </span>
 
               <ChevronRight size={17}/>
@@ -786,25 +855,152 @@ export default function App() {
             <Zap/>
 
             <div>
-              <h1>Load-shedding</h1>
-              <p>Electricity schedule information by location.</p>
+              <h1>Power & load-shedding</h1>
+              <p>
+                Electricity schedules, planned interruptions and outage
+                notices worldwide.
+              </p>
             </div>
           </div>
 
+          {savedPowerLocation && (
+            <div className="saved-weather-area">
+              <b>Your saved power area</b>
+              <p>
+                {savedPowerLocation.area}, {savedPowerLocation.country}
+              </p>
+
+              <small>
+                Your preferred area is saved on this device for quicker access.
+              </small>
+
+              <button
+                className="primary-button"
+                onClick={() => {
+                  setPowerCountry(savedPowerLocation.country);
+                  setPowerArea(savedPowerLocation.area);
+                }}
+              >
+                Use saved area
+              </button>
+            </div>
+          )}
+
+          <h3 className="forecast-heading">Choose a country</h3>
+
+          <div className="browser-address">
+            <Globe2/>
+
+            <input
+              value={powerCountry}
+              onChange={e => setPowerCountry(e.target.value)}
+              placeholder="Enter a country"
+            />
+          </div>
+
+          <h3 className="forecast-heading">Enter your area</h3>
+
           <div className="browser-address">
             <MapPin/>
-            <input placeholder="Country, city or electricity provider"/>
 
-            <button
-              onClick={() => setNotice('Load-shedding data depends on reliable local utility feeds. We will connect supported sources.')}
-            >
+            <input
+              value={powerArea}
+              onChange={e => setPowerArea(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && searchPowerInformation()}
+              placeholder="City, town, suburb, ward or area"
+            />
+
+            <button onClick={searchPowerInformation}>
               Find
             </button>
           </div>
 
+          <div className="browser-tools">
+            <button onClick={savePowerLocation}>
+              <Bookmark/>Save this area
+            </button>
+
+            <button onClick={searchPowerInformation}>
+              <Search/>Search official notices
+            </button>
+          </div>
+
+          <div className="privacy-note">
+            <ShieldCheck/>
+
+            <div>
+              <b>Verified power status</b>
+
+              <p>
+                BRITUME will only show “No load-shedding today” when a
+                current, reliable electricity-provider source confirms it.
+                A missing or delayed notice is not proof that power is
+                uninterrupted.
+              </p>
+            </div>
+          </div>
+
+          {powerCountry.trim().toLowerCase() === 'botswana' && (
+            <>
+              <h3 className="forecast-heading">
+                Botswana — official BPC information
+              </h3>
+
+              <div className="browser-tools">
+                <button
+                  onClick={() => openPowerSource('https://www.bpc.bw/power-outages/')}
+                >
+                  <Zap/>BPC power outages
+                </button>
+
+                <button
+                  onClick={() => openPowerSource('https://www.bpc.bw/subscriptions/')}
+                >
+                  <MessageCircle/>Free BPC SMS alerts
+                </button>
+
+                <button
+                  onClick={() => openPowerSource('https://www.bpc.bw/contact-us/')}
+                >
+                  <ExternalLink/>BPC contacts
+                </button>
+              </div>
+
+              <p className="muted">
+                BPC publishes outage notices and lets customers subscribe
+                to SMS alerts for a selected city and area. Check the notice
+                date and time because older notices may remain visible.
+              </p>
+            </>
+          )}
+
+          <h3 className="forecast-heading">
+            Information displayed for each area
+          </h3>
+
+          <div className="browser-tools">
+            <button onClick={searchPowerInformation}>
+              <Zap/>Today's load-shedding status
+            </button>
+
+            <button onClick={searchPowerInformation}>
+              <History/>Schedules and interruption times
+            </button>
+
+            <button onClick={searchPowerInformation}>
+              <MapPin/>Affected areas
+            </button>
+
+            <button onClick={searchPowerInformation}>
+              <ExternalLink/>Provider notices and contacts
+            </button>
+          </div>
+
           <p className="muted">
-            Schedules will only be shown for locations with a reliable
-            data source. Unavailable information will be clearly identified.
+            The current version searches for published provider information.
+            In-app live schedules, stages, affected areas and restoration
+            estimates require verified data connections for each electricity
+            provider. We will connect these country by country.
           </p>
 
         </section>
@@ -903,6 +1099,29 @@ export default function App() {
             <span>
               <b>Clear permanent weather area</b>
               <small>Remove your saved weather location from this device</small>
+            </span>
+
+            <ChevronRight/>
+          </button>
+
+          <button
+            className="setting-row"
+            onClick={() => {
+              try {
+                localStorage.removeItem('britume-power-location');
+              } catch {}
+
+              setSavedPowerLocation(null);
+              setPowerCountry('Botswana');
+              setPowerArea('');
+              setNotice('Saved power area cleared.');
+            }}
+          >
+            <Zap/>
+
+            <span>
+              <b>Clear saved power area</b>
+              <small>Remove your saved electricity-information location</small>
             </span>
 
             <ChevronRight/>
