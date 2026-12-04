@@ -1,43 +1,34 @@
-# BRITUME WORLD — frontend foundation
+# BRITUME WORLD — recovery package
 
-This is the first frontend project package for BRITUME WORLD. It uses React + Vite and includes Capacitor configuration as the starting point for an Android build.
+This ZIP is a clean recovery copy of the BRITUME WORLD frontend. It restores the known React/Vite project structure, retains the existing light deep-neumorphism interface and chat preview, and avoids adding new live-service connections.
 
-## Included in this ZIP
-- BRITUME WORLD home screen with a deep white neumorphism visual style
-- Six shortcuts in one horizontal row: Chat, Sell, Create, Reels, Browser and Private
-- Search UI that opens web search results
-- Browser address/search field that opens a website or search in a new tab
-- Weather and load-shedding location entry screens (provider integration still required)
-- Settings screen with an app-lock setup placeholder
-- Saved items, profile, and bottom navigation screens
-- User-provided world image included as a home-page visual
-- Capacitor configuration for a future Android package
+## What was repaired
+- Corrected the Vite base path for the GitHub Pages project site: `/BRITUME-WORLD/`. This prevents built JavaScript and CSS assets from being requested from the wrong root path on the live project URL.
+- Added an app-level error boundary. If a screen throws a runtime error, the app shows a recovery screen instead of a blank page.
+- Kept Weather and Load-shedding screens isolated as clearly labelled placeholders. No unreliable external API is called from app startup.
+- Kept Chat as a local interface preview. Messages and groups are not represented as live or cloud-connected.
+- Preserved the existing app pages, navigation, assets, dependencies and light neumorphic design.
 
-## Run the web project
-1. Install Node.js (LTS).
-2. Extract this ZIP.
-3. Open a terminal in the `britume-world` folder.
-4. Run `npm install`.
-5. Run `npm run dev`.
-6. Open the local URL printed by Vite.
+## Replace the project
+1. Download and extract this ZIP.
+2. Open the extracted `BRITUME-WORLD-APP-RECOVERY` folder.
+3. Upload/replace the files in your GitHub repository with the contents of this folder. Do not upload the outer ZIP itself.
+4. Let GitHub Actions finish deploying.
+5. Open `https://vortexofpossibilities-cmyk.github.io/BRITUME-WORLD/`.
 
-## Android preparation
-After installing dependencies, Android Studio and the Android SDK are required. Run:
+## Run locally
+Requires Node.js LTS.
 
 ```bash
-npm run android:add
-npm run android:sync
-npm run android:open
+npm install
+npm run dev
 ```
 
-## Important current limitations
-- Supabase is not connected yet. There are no real accounts, cross-device profiles, live chats, marketplace listings, uploads, or saved cloud data.
-- Weather needs a weather-data provider and API configuration.
-- Load-shedding requires reliable utility or country-specific schedule sources. It cannot be offered accurately for every location without data.
-- The web browser screen opens sites in a new browser tab. Many websites block being embedded inside another website. A full in-app Android browser needs a native browser/WebView implementation and additional testing.
-- Search currently opens Google search results in a new tab. BRITUME-branded search results require a search API/provider integration and its terms/costs to be reviewed.
-- The app-lock control is a visual/demo placeholder, not actual device-level security. Android biometric/PIN protection must be implemented natively before release.
-- Private mode is currently a navigation placeholder, not a guaranteed private browsing session.
-- Chat, Sell, Create and Reels have starter screens, not production backend functionality.
+For a production build:
 
-Do not publish this prototype as a finished product. Connect and test the required services and security features first.
+```bash
+npm run build
+```
+
+## Important
+This package is a frontend recovery copy; it does not modify Supabase, database tables, storage, secrets, GitHub settings, or the already deployed website by itself. It does not delete user data. Weather, electricity schedules, real-time chat, accounts, marketplace payments and voice calls must be connected and tested separately, one feature at a time. Do not describe the current preview as a live service.
