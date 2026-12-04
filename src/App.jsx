@@ -7,9 +7,11 @@ import {
   MapPin, ChevronRight, Download, History, RefreshCw, Phone, Mail,
   CalendarDays, AlertTriangle, Clock, CheckCircle, Info
 } from 'lucide-react';
+
 import worldImage from './assets/world-globe.jpg';
 import ChatInterface from './components/ChatInterface';
 import WorldPublishSections from './components/WorldPublishSections';
+import PrivateWorkspace from './components/PrivateWorkspace';
 
 const shortcuts = [
   { id: 'chat', label: 'Chat', icon: MessageCircle, detail: 'Connect and communicate with people.' },
@@ -17,7 +19,7 @@ const shortcuts = [
   { id: 'create', label: 'Create', icon: PlusSquare, detail: 'Create and publish content.' },
   { id: 'reels', label: 'Reels', icon: Clapperboard, detail: 'Explore short-form videos.' },
   { id: 'browser', label: 'Browser', icon: Globe2, detail: 'Visit websites across the internet.' },
-  { id: 'private', label: 'Private', icon: LockKeyhole, detail: 'Private browsing.' }
+  { id: 'private', label: 'Private', icon: LockKeyhole, detail: 'Owner and employee workspace.' }
 ];
 
 function IconTile({ children }) {
@@ -41,7 +43,12 @@ function Header({ onProfile }) {
           <small>Brilliance of Possibilities</small>
         </span>
       </a>
-      <button className="profile-button" onClick={onProfile} aria-label="Open profile">
+
+      <button
+        className="profile-button"
+        onClick={onProfile}
+        aria-label="Open profile"
+      >
         <UserCircle size={25} />
       </button>
     </header>
@@ -69,16 +76,30 @@ function WeatherDetails({ data }) {
           <span className="eyebrow">CURRENT WEATHER</span>
           <h2>{Math.round(data.current.temperature_2m)}°C</h2>
           <b>{weatherDescription(data.current.weather_code)}</b>
-          <p>{data.place}{data.admin ? `, ${data.admin}` : ''}, {data.country}</p>
-          <small>Feels like {Math.round(data.current.apparent_temperature)}°C</small>
+          <p>
+            {data.place}
+            {data.admin ? `, ${data.admin}` : ''}, {data.country}
+          </p>
+          <small>
+            Feels like {Math.round(data.current.apparent_temperature)}°C
+          </small>
         </div>
         <CloudSun size={58} />
       </div>
 
       <div className="weather-stats">
-        <div><small>Humidity</small><b>{data.current.relative_humidity_2m}%</b></div>
-        <div><small>Wind</small><b>{data.current.wind_speed_10m} km/h</b></div>
-        <div><small>Rain</small><b>{data.current.precipitation} mm</b></div>
+        <div>
+          <small>Humidity</small>
+          <b>{data.current.relative_humidity_2m}%</b>
+        </div>
+        <div>
+          <small>Wind</small>
+          <b>{data.current.wind_speed_10m} km/h</b>
+        </div>
+        <div>
+          <small>Rain</small>
+          <b>{data.current.precipitation} mm</b>
+        </div>
       </div>
 
       <h3 className="section-title compact-title">7-day forecast</h3>
@@ -89,12 +110,21 @@ function WeatherDetails({ data }) {
             <b>
               {i === 0
                 ? 'Today'
-                : new Intl.DateTimeFormat('en', { weekday: 'short' }).format(new Date(day + 'T12:00:00'))}
+                : new Intl.DateTimeFormat('en', {
+                    weekday: 'short'
+                  }).format(new Date(day + 'T12:00:00'))}
             </b>
+
             <span>{weatherDescription(data.daily.weather_code[i])}</span>
-            <small>{data.daily.precipitation_probability_max?.[i] ?? '—'}% rain</small>
+
+            <small>
+              {data.daily.precipitation_probability_max?.[i] ?? '—'}% rain
+            </small>
+
             <strong>
-              {Math.round(data.daily.temperature_2m_max[i])}° / {Math.round(data.daily.temperature_2m_min[i])}°C
+              {Math.round(data.daily.temperature_2m_max[i])}° /
+              {' '}
+              {Math.round(data.daily.temperature_2m_min[i])}°C
             </strong>
           </div>
         ))}
@@ -108,7 +138,9 @@ function WeatherDetails({ data }) {
 function PowerInfo({ icon: Icon, title, description }) {
   return (
     <article className="power-info-row">
-      <span className="power-icon"><Icon size={19} /></span>
+      <span className="power-icon">
+        <Icon size={19} />
+      </span>
       <div>
         <b>{title}</b>
         <p>{description}</p>
@@ -126,6 +158,7 @@ export default function App() {
   const [pin, setPin] = useState('');
 
   const [weatherLocation, setWeatherLocation] = useState('');
+
   const [savedWeatherLocation, setSavedWeatherLocation] = useState(() => {
     try {
       return localStorage.getItem('britume-weather-area') || '';
@@ -133,19 +166,24 @@ export default function App() {
       return '';
     }
   });
+
   const [weatherData, setWeatherData] = useState(null);
   const [homeWeatherData, setHomeWeatherData] = useState(null);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
   const [powerCountry, setPowerCountry] = useState('Botswana');
   const [powerArea, setPowerArea] = useState('');
+
   const [savedPowerLocation, setSavedPowerLocation] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('britume-power-location') || 'null');
+      return JSON.parse(
+        localStorage.getItem('britume-power-location') || 'null'
+      );
     } catch {
       return null;
     }
   });
+
   const [powerLastChecked, setPowerLastChecked] = useState(null);
   const [powerRefreshing, setPowerRefreshing] = useState(false);
   const [powerUpdates, setPowerUpdates] = useState([]);
@@ -161,14 +199,21 @@ export default function App() {
 
   useEffect(() => {
     const goHome = () => show('home');
+
     window.addEventListener('britume-home', goHome);
-    return () => window.removeEventListener('britume-home', goHome);
+
+    return () => {
+      window.removeEventListener('britume-home', goHome);
+    };
   }, []);
 
   const doSearch = (value = query) => {
     const q = value.trim();
+
     if (!q) return;
+
     setQuery(q);
+
     window.open(
       'https://www.google.com/search?q=' + encodeURIComponent(q),
       '_blank',
@@ -178,6 +223,7 @@ export default function App() {
 
   const openSite = () => {
     let value = browserUrl.trim();
+
     if (!value) return;
 
     if (!/^https?:\/\//i.test(value)) {
@@ -201,7 +247,11 @@ export default function App() {
     const location = { country, area };
 
     try {
-      localStorage.setItem('britume-power-location', JSON.stringify(location));
+      localStorage.setItem(
+        'britume-power-location',
+        JSON.stringify(location)
+      );
+
       setSavedPowerLocation(location);
       setNotice('Your preferred power area has been saved.');
     } catch {
@@ -221,22 +271,31 @@ export default function App() {
 
     try {
       const response = await fetch(
-        import.meta.env.BASE_URL + 'power-updates.json?checked=' + Date.now(),
+        import.meta.env.BASE_URL +
+        'power-updates.json?checked=' +
+        Date.now(),
         { cache: 'no-store' }
       );
 
       if (!response.ok) {
-        throw new Error('The published power updates feed is not available yet.');
+        throw new Error(
+          'The published power updates feed is not available yet.'
+        );
       }
 
       const feed = await response.json();
 
-      setPowerUpdates(Array.isArray(feed.items) ? feed.items : []);
+      setPowerUpdates(
+        Array.isArray(feed.items) ? feed.items : []
+      );
+
       setPowerFeedUpdatedAt(feed.generatedAt || null);
       setPowerLastChecked(new Date());
       setNotice('Published electricity updates refreshed.');
     } catch (error) {
-      setNotice(error.message || 'Could not load published power updates.');
+      setNotice(
+        error.message || 'Could not load published power updates.'
+      );
     } finally {
       setPowerRefreshing(false);
     }
@@ -265,26 +324,36 @@ export default function App() {
         '&count=5&language=en&format=json'
       );
 
-      if (!geoResponse.ok) throw new Error('Location search failed.');
+      if (!geoResponse.ok) {
+        throw new Error('Location search failed.');
+      }
 
       const geo = await geoResponse.json();
 
-      if (!geo.results?.length) throw new Error('Location not found.');
+      if (!geo.results?.length) {
+        throw new Error('Location not found.');
+      }
 
       const match = geo.results[0];
 
       const params = new URLSearchParams({
         latitude: String(match.latitude),
         longitude: String(match.longitude),
-        current: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
-        daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+        current:
+          'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m',
+        daily:
+          'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
         forecast_days: '7',
         timezone: 'auto'
       });
 
-      const response = await fetch('https://api.open-meteo.com/v1/forecast?' + params);
+      const response = await fetch(
+        'https://api.open-meteo.com/v1/forecast?' + params
+      );
 
-      if (!response.ok) throw new Error('Weather information is unavailable.');
+      if (!response.ok) {
+        throw new Error('Weather information is unavailable.');
+      }
 
       const forecast = await response.json();
 
@@ -309,7 +378,9 @@ export default function App() {
       if (saveAsDefault) {
         setSavedWeatherLocation(place);
         setHomeWeatherData(result);
+
         localStorage.setItem('britume-weather-area', place);
+
         setNotice('Permanent weather area saved.');
       }
     } catch (error) {
@@ -337,18 +408,33 @@ export default function App() {
         <main className="home-page">
           <section className="welcome-block">
             <span className="eyebrow">WELCOME TO BRITUME</span>
-            <h1>Discover more.<br /><em>Explore possibilities.</em></h1>
-            <p>One place to search, explore and connect with the world.</p>
+
+            <h1>
+              Discover more.
+              <br />
+              <em>Explore possibilities.</em>
+            </h1>
+
+            <p>
+              One place to search, explore and connect with the world.
+            </p>
           </section>
 
           <section className="search-panel">
-            <form onSubmit={e => { e.preventDefault(); doSearch(); }}>
+            <form
+              onSubmit={e => {
+                e.preventDefault();
+                doSearch();
+              }}
+            >
               <Search size={21} />
+
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search anything worldwide..."
               />
+
               <button
                 type="button"
                 className="mic-button"
@@ -357,36 +443,57 @@ export default function App() {
               >
                 <Mic size={19} />
               </button>
-              <button className="search-submit" type="submit">Search</button>
+
+              <button className="search-submit" type="submit">
+                Search
+              </button>
             </form>
           </section>
 
           <section className="quick-status">
-            <button className="status-item" onClick={() => show('weather')}>
-              <IconTile><CloudSun size={22} /></IconTile>
+            <button
+              className="status-item"
+              onClick={() => show('weather')}
+            >
+              <IconTile>
+                <CloudSun size={22} />
+              </IconTile>
+
               <span>
                 <small>YOUR WEATHER</small>
+
                 <b>
                   {savedWeatherLocation
                     ? homeWeatherData
-                      ? `${Math.round(homeWeatherData.current.temperature_2m)}°C · ${savedWeatherLocation}`
+                      ? `${Math.round(
+                          homeWeatherData.current.temperature_2m
+                        )}°C · ${savedWeatherLocation}`
                       : `${savedWeatherLocation} · Updating`
                     : 'Set your area'}
                 </b>
               </span>
+
               <ChevronRight size={17} />
             </button>
 
-            <button className="status-item" onClick={() => show('power')}>
-              <IconTile><Zap size={22} /></IconTile>
+            <button
+              className="status-item"
+              onClick={() => show('power')}
+            >
+              <IconTile>
+                <Zap size={22} />
+              </IconTile>
+
               <span>
                 <small>POWER & OUTAGES</small>
+
                 <b>
                   {savedPowerLocation
                     ? `${savedPowerLocation.area}, ${savedPowerLocation.country}`
                     : 'Check local power information'}
                 </b>
               </span>
+
               <ChevronRight size={17} />
             </button>
           </section>
@@ -394,29 +501,61 @@ export default function App() {
           <section className="explore-section">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">YOUR WORLD, CONNECTED</span>
-                <h2 className="section-title">Explore BRITUME</h2>
+                <span className="eyebrow">
+                  YOUR WORLD, CONNECTED
+                </span>
+
+                <h2 className="section-title">
+                  Explore BRITUME
+                </h2>
               </div>
+
               <span className="section-count">06 SERVICES</span>
             </div>
 
             <div className="shortcut-grid">
               {shortcuts.map(item => (
-                <button className="shortcut" key={item.id} onClick={() => show(item.id)}>
-                  <IconTile><item.icon size={23} /></IconTile>
+                <button
+                  className="shortcut"
+                  key={item.id}
+                  onClick={() => show(item.id)}
+                >
+                  <IconTile>
+                    <item.icon size={23} />
+                  </IconTile>
+
                   <span>{item.label}</span>
-                  <ChevronRight className="shortcut-arrow" size={16} />
+
+                  <ChevronRight
+                    className="shortcut-arrow"
+                    size={16}
+                  />
                 </button>
               ))}
             </div>
           </section>
 
           <section className="world-banner">
-            <img src={worldImage} alt="Digital globe representing the connected world" />
+            <img
+              src={worldImage}
+              alt="Digital globe representing the connected world"
+            />
+
             <div className="banner-overlay">
-              <span className="eyebrow">ONE WORLD. MANY POSSIBILITIES.</span>
-              <h2>Go beyond<br />what you know.</h2>
-              <p>Discover websites, ideas and new opportunities.</p>
+              <span className="eyebrow">
+                ONE WORLD. MANY POSSIBILITIES.
+              </span>
+
+              <h2>
+                Go beyond
+                <br />
+                what you know.
+              </h2>
+
+              <p>
+                Discover websites, ideas and new opportunities.
+              </p>
+
               <button onClick={() => show('browser')}>
                 Explore the web <ChevronRight size={17} />
               </button>
@@ -429,16 +568,26 @@ export default function App() {
                 <span className="eyebrow">START EXPLORING</span>
                 <h2 className="section-title">Discover</h2>
               </div>
-              <button className="text-link" onClick={() => show('browser')}>
+
+              <button
+                className="text-link"
+                onClick={() => show('browser')}
+              >
                 Explore web <ChevronRight size={16} />
               </button>
             </div>
 
             <div className="discover-feature">
-              <span className="discover-icon"><Compass size={25} /></span>
+              <span className="discover-icon">
+                <Compass size={25} />
+              </span>
+
               <div>
                 <b>Your world starts here</b>
-                <p>Search the web, visit websites and explore new ideas from one place.</p>
+                <p>
+                  Search the web, visit websites and explore new ideas
+                  from one place.
+                </p>
               </div>
             </div>
           </section>
@@ -446,7 +595,10 @@ export default function App() {
       ) : (
         <main className="subpage">
           {page !== 'chat' && (
-            <button className="back-button" onClick={() => show('home')}>
+            <button
+              className="back-button"
+              onClick={() => show('home')}
+            >
               <ArrowLeft size={18} /> Back home
             </button>
           )}
@@ -456,80 +608,120 @@ export default function App() {
           ) : pageInfo ? (
             <>
               <div className="page-title">
-                <IconTile><pageInfo.icon size={26} /></IconTile>
+                <IconTile>
+                  <pageInfo.icon size={26} />
+                </IconTile>
+
                 <div>
                   <h1>{pageInfo.label}</h1>
                   <p>{pageInfo.detail}</p>
                 </div>
               </div>
+
               {renderFeature()}
             </>
-          ) : renderSpecial()}
+          ) : (
+            renderSpecial()
+          )}
         </main>
       )}
 
       <nav className="bottom-nav">
-        <button className={page === 'home' ? 'active' : ''} onClick={() => show('home')}>
-          <Home /><span>Home</span>
+        <button
+          className={page === 'home' ? 'active' : ''}
+          onClick={() => show('home')}
+        >
+          <Home />
+          <span>Home</span>
         </button>
-        <button className={page === 'browser' ? 'active' : ''} onClick={() => show('browser')}>
-          <Globe2 /><span>Browser</span>
+
+        <button
+          className={page === 'browser' ? 'active' : ''}
+          onClick={() => show('browser')}
+        >
+          <Globe2 />
+          <span>Browser</span>
         </button>
-        <button className={page === 'saved' ? 'active' : ''} onClick={() => show('saved')}>
-          <Bookmark /><span>Saved</span>
+
+        <button
+          className={page === 'saved' ? 'active' : ''}
+          onClick={() => show('saved')}
+        >
+          <Bookmark />
+          <span>Saved</span>
         </button>
-        <button className={page === 'settings' ? 'active' : ''} onClick={() => show('settings')}>
-          <Settings /><span>Settings</span>
+
+        <button
+          className={page === 'settings' ? 'active' : ''}
+          onClick={() => show('settings')}
+        >
+          <Settings />
+          <span>Settings</span>
         </button>
       </nav>
 
       {notice && (
         <div className="toast" role="status">
           <span>{notice}</span>
-          <button onClick={() => setNotice('')} aria-label="Dismiss"><X size={16} /></button>
+
+          <button
+            onClick={() => setNotice('')}
+            aria-label="Dismiss"
+          >
+            <X size={16} />
+          </button>
         </div>
       )}
     </div>
   );
 
   function renderFeature() {
-    if (page === 'browser' || page === 'private') {
+    if (page === 'private') {
+      return <PrivateWorkspace />;
+    }
+
+    if (page === 'browser') {
       return (
         <section className="content-panel">
           <div className="browser-address">
             <Globe2 size={19} />
+
             <input
               value={browserUrl}
               onChange={e => setBrowserUrl(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && openSite()}
               placeholder="Enter a website or search the web"
             />
+
             <button onClick={openSite}>Go</button>
           </div>
 
           <div className="browser-tools">
-            <button onClick={() => setNotice('Bookmarks will be connected later.')}>
-              <Bookmark />Bookmarks
+            <button
+              onClick={() => setNotice('Bookmarks will be connected later.')}
+            >
+              <Bookmark />
+              Bookmarks
             </button>
-            <button onClick={() => setNotice('Browsing history will be implemented later.')}>
-              <History />History
+
+            <button
+              onClick={() => setNotice('Browsing history will be implemented later.')}
+            >
+              <History />
+              History
             </button>
-            <button onClick={() => setNotice('Downloads will be managed in a later release.')}>
-              <Download />Downloads
+
+            <button
+              onClick={() => setNotice('Downloads will be managed in a later release.')}
+            >
+              <Download />
+              Downloads
             </button>
           </div>
 
-          {page === 'private' && (
-            <div className="privacy-note">
-              <ShieldCheck />
-              <div>
-                <b>Private browsing</b>
-                <p>This prototype opens websites in a separate browser tab. Full private-session isolation is not implemented yet.</p>
-              </div>
-            </div>
-          )}
-
-          <p className="muted">Websites open in a new browser tab in this web prototype.</p>
+          <p className="muted">
+            Websites open in a new browser tab in this web prototype.
+          </p>
         </section>
       );
     }
@@ -558,7 +750,10 @@ export default function App() {
       return (
         <section className="content-panel">
           <div className="page-title inline-title">
-            <IconTile><CloudSun /></IconTile>
+            <IconTile>
+              <CloudSun />
+            </IconTile>
+
             <div>
               <h1>Weather</h1>
               <p>Live conditions and a 7-day forecast.</p>
@@ -569,10 +764,16 @@ export default function App() {
             <div className="saved-weather-area">
               <b>Your permanent area</b>
               <p>{savedWeatherLocation}</p>
-              <small>This area refreshes when BRITUME WORLD opens.</small>
+
+              <small>
+                This area refreshes when BRITUME WORLD opens.
+              </small>
+
               <button
                 className="primary-button"
-                onClick={() => lookupWeather(savedWeatherLocation, false, true)}
+                onClick={() =>
+                  lookupWeather(savedWeatherLocation, false, true)
+                }
                 disabled={weatherLoading}
               >
                 Refresh permanent area
@@ -580,41 +781,59 @@ export default function App() {
             </div>
           )}
 
-          <h3 className="section-title compact-title">Search another area</h3>
+          <h3 className="section-title compact-title">
+            Search another area
+          </h3>
 
           <div className="browser-address">
             <MapPin />
+
             <input
               value={weatherLocation}
               onChange={e => setWeatherLocation(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && lookupWeather(weatherLocation)}
+              onKeyDown={e =>
+                e.key === 'Enter' && lookupWeather(weatherLocation)
+              }
               placeholder="Enter a city or town"
             />
-            <button onClick={() => lookupWeather(weatherLocation)} disabled={weatherLoading}>
+
+            <button
+              onClick={() => lookupWeather(weatherLocation)}
+              disabled={weatherLoading}
+            >
               {weatherLoading ? 'Loading…' : 'Find'}
             </button>
           </div>
 
-          {weatherLoading && <p className="muted">Finding live weather…</p>}
+          {weatherLoading && (
+            <p className="muted">Finding live weather…</p>
+          )}
 
           {weatherData && (
             <>
               <div className="weather-search-result-heading">
                 <h3>Weather search result</h3>
+
                 <button
                   className="primary-button"
-                  onClick={() => lookupWeather(weatherLocation, true, true)}
+                  onClick={() =>
+                    lookupWeather(weatherLocation, true, true)
+                  }
                   disabled={weatherLoading}
                 >
                   Save as permanent area
                 </button>
               </div>
+
               <WeatherDetails data={weatherData} />
             </>
           )}
 
           {!weatherData && !weatherLoading && (
-            <p className="muted">Search for a city or town to see current conditions and the next 7 days.</p>
+            <p className="muted">
+              Search for a city or town to see current conditions
+              and the next 7 days.
+            </p>
           )}
         </section>
       );
@@ -624,7 +843,10 @@ export default function App() {
       return (
         <section className="content-panel power-dashboard">
           <div className="page-title inline-title">
-            <IconTile><Zap /></IconTile>
+            <IconTile>
+              <Zap />
+            </IconTile>
+
             <div>
               <h1>Power & outages</h1>
               <p>Electricity information for your area.</p>
@@ -633,21 +855,44 @@ export default function App() {
 
           <div className="power-location-box">
             <h3>Your location</h3>
+
             <label>Country</label>
+
             <div className="browser-address">
               <Globe2 />
-              <input value={powerCountry} onChange={e => setPowerCountry(e.target.value)} placeholder="Enter your country" />
+
+              <input
+                value={powerCountry}
+                onChange={e => setPowerCountry(e.target.value)}
+                placeholder="Enter your country"
+              />
             </div>
+
             <label>City, town or area</label>
+
             <div className="browser-address">
               <MapPin />
-              <input value={powerArea} onChange={e => setPowerArea(e.target.value)} placeholder="e.g. Gaborone, Broadhurst" />
+
+              <input
+                value={powerArea}
+                onChange={e => setPowerArea(e.target.value)}
+                placeholder="e.g. Gaborone, Broadhurst"
+              />
             </div>
+
             <div className="power-action-row">
-              <button className="primary-button" onClick={savePowerLocation}>
+              <button
+                className="primary-button"
+                onClick={savePowerLocation}
+              >
                 <Bookmark size={16} /> Save area
               </button>
-              <button className="secondary-button" onClick={useSavedPowerLocation} disabled={!savedPowerLocation}>
+
+              <button
+                className="secondary-button"
+                onClick={useSavedPowerLocation}
+                disabled={!savedPowerLocation}
+              >
                 Use saved area
               </button>
             </div>
@@ -655,104 +900,251 @@ export default function App() {
 
           <div className="power-status-panel">
             <div className="power-status-heading">
-              <div><small>POWER STATUS</small><h2>Status not confirmed</h2></div>
+              <div>
+                <small>POWER STATUS</small>
+                <h2>Status not confirmed</h2>
+              </div>
+
               <Info size={25} />
             </div>
+
             <p>
-              BRITUME has not received a verified live outage update for this area.
-              This does not mean there is an outage, and it does not confirm that electricity is available.
+              BRITUME has not received a verified live outage update
+              for this area. This does not mean there is an outage,
+              and it does not confirm that electricity is available.
             </p>
+
             <small>
-              {powerLastChecked ? 'Reports checked: ' + powerLastChecked.toLocaleString() : 'No published report check has been completed.'}
+              {powerLastChecked
+                ? 'Reports checked: ' + powerLastChecked.toLocaleString()
+                : 'No published report check has been completed.'}
             </small>
-            <button className="primary-button" onClick={refreshPowerDashboard} disabled={powerRefreshing}>
-              <RefreshCw size={16} />{powerRefreshing ? 'Refreshing…' : 'Refresh dashboard'}
+
+            <button
+              className="primary-button"
+              onClick={refreshPowerDashboard}
+              disabled={powerRefreshing}
+            >
+              <RefreshCw size={16} />
+              {powerRefreshing ? 'Refreshing…' : 'Refresh dashboard'}
             </button>
           </div>
 
           <section className="power-updates-section">
             <div className="power-updates-heading">
               <div>
-                <span className="eyebrow">WORLDWIDE WEB MONITORING</span>
-                <h3 className="section-title compact-title">Published power updates</h3>
-                <p className="muted">Reports discovered from public websites. New results appear when the collector runs.</p>
+                <span className="eyebrow">
+                  WORLDWIDE WEB MONITORING
+                </span>
+
+                <h3 className="section-title compact-title">
+                  Published power updates
+                </h3>
+
+                <p className="muted">
+                  Reports discovered from public websites. New results
+                  appear when the collector runs.
+                </p>
               </div>
-              <button className="secondary-button" onClick={refreshPowerDashboard} disabled={powerRefreshing}>
-                <RefreshCw size={15} />{powerRefreshing ? 'Checking…' : 'Check updates'}
+
+              <button
+                className="secondary-button"
+                onClick={refreshPowerDashboard}
+                disabled={powerRefreshing}
+              >
+                <RefreshCw size={15} />
+                {powerRefreshing ? 'Checking…' : 'Check updates'}
               </button>
             </div>
 
-            {powerFeedUpdatedAt && <p className="muted">Feed collected: {new Date(powerFeedUpdatedAt).toLocaleString()}</p>}
+            {powerFeedUpdatedAt && (
+              <p className="muted">
+                Feed collected:{' '}
+                {new Date(powerFeedUpdatedAt).toLocaleString()}
+              </p>
+            )}
 
             {powerUpdates.length > 0 ? (
               powerUpdates.slice(0, 40).map((item, index) => (
-                <article className="power-update-item" key={item.link || index}>
+                <article
+                  className="power-update-item"
+                  key={item.link || index}
+                >
                   <div className="power-update-meta">
-                    <span>{item.category || 'Electricity news'}</span>
-                    <span>{item.published ? new Date(item.published).toLocaleString() : 'Publication date unavailable'}</span>
+                    <span>
+                      {item.category || 'Electricity news'}
+                    </span>
+
+                    <span>
+                      {item.published
+                        ? new Date(item.published).toLocaleString()
+                        : 'Publication date unavailable'}
+                    </span>
                   </div>
+
                   <b>{item.title}</b>
-                  <p>{item.summary || 'Open the original source for more information.'}</p>
+
+                  <p>
+                    {item.summary ||
+                      'Open the original source for more information.'}
+                  </p>
+
                   <div className="power-update-footer">
-                    <small>{item.source || 'Web source'} · {item.country || 'Country not classified'}</small>
-                    <a href={item.link} target="_blank" rel="noreferrer">Read original update ↗</a>
+                    <small>
+                      {item.source || 'Web source'} ·{' '}
+                      {item.country || 'Country not classified'}
+                    </small>
+
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Read original update ↗
+                    </a>
                   </div>
                 </article>
               ))
             ) : (
               <div className="empty-state">
                 <Info size={25} />
+
                 <b>No collected reports yet</b>
-                <p>Run the power-updates workflow in GitHub Actions. Reports will appear here after the feed is published.</p>
+
+                <p>
+                  Run the power-updates workflow in GitHub Actions.
+                  Reports will appear here after the feed is published.
+                </p>
               </div>
             )}
 
             <p className="muted">
-              These are published web reports, not verified live electricity status for your area.
-              Check the original source for current local information.
+              These are published web reports, not verified live
+              electricity status for your area. Check the original
+              source for current local information.
             </p>
           </section>
 
-          <h3 className="section-title compact-title">Power information</h3>
+          <h3 className="section-title compact-title">
+            Power information
+          </h3>
+
           <div className="power-info-list">
-            <PowerInfo icon={CalendarDays} title="Planned load-shedding" description="Published schedules and interruption times may appear in the reports above when discovered." />
-            <PowerInfo icon={AlertTriangle} title="Unexpected outages" description="Unplanned faults are listed separately from scheduled maintenance when the source provides enough information." />
-            <PowerInfo icon={MapPin} title="Affected areas" description="Affected streets, suburbs, wards and towns may be displayed when identified by a published report." />
-            <PowerInfo icon={Clock} title="Restoration updates" description="Estimated restoration times and notices may appear when published by a source." />
-            <PowerInfo icon={CheckCircle} title="Restored electricity" description="Published restored-service notices are shown separately from other electricity reports." />
+            <PowerInfo
+              icon={CalendarDays}
+              title="Planned load-shedding"
+              description="Published schedules and interruption times may appear in the reports above when discovered."
+            />
+
+            <PowerInfo
+              icon={AlertTriangle}
+              title="Unexpected outages"
+              description="Unplanned faults are listed separately from scheduled maintenance when the source provides enough information."
+            />
+
+            <PowerInfo
+              icon={MapPin}
+              title="Affected areas"
+              description="Affected streets, suburbs, wards and towns may be displayed when identified by a published report."
+            />
+
+            <PowerInfo
+              icon={Clock}
+              title="Restoration updates"
+              description="Estimated restoration times and notices may appear when published by a source."
+            />
+
+            <PowerInfo
+              icon={CheckCircle}
+              title="Restored electricity"
+              description="Published restored-service notices are shown separately from other electricity reports."
+            />
           </div>
 
           {powerCountry.trim().toLowerCase() === 'botswana' && (
             <>
-              <h3 className="section-title compact-title">Botswana Power Corporation</h3>
+              <h3 className="section-title compact-title">
+                Botswana Power Corporation
+              </h3>
+
               <div className="power-provider-card">
                 <div className="power-provider-heading">
-                  <b>BPC customer support</b><span>Official contact information</span>
+                  <b>BPC customer support</b>
+                  <span>Official contact information</span>
                 </div>
+
                 <div className="provider-contact">
-                  <Phone /><div><small>Contact Centre</small><b>16266</b></div><a href="tel:16266">Call</a>
+                  <Phone />
+                  <div>
+                    <small>Contact Centre</small>
+                    <b>16266</b>
+                  </div>
+                  <a href="tel:16266">Call</a>
                 </div>
+
                 <div className="provider-contact">
-                  <Phone /><div><small>Toll-free number</small><b>0800 600 147</b></div><a href="tel:0800600147">Call</a>
+                  <Phone />
+                  <div>
+                    <small>Toll-free number</small>
+                    <b>0800 600 147</b>
+                  </div>
+                  <a href="tel:0800600147">Call</a>
                 </div>
+
                 <div className="provider-contact">
-                  <MessageCircle /><div><small>WhatsApp</small><b>+267 76 606 414</b></div><a href="https://wa.me/26776606414" target="_blank" rel="noreferrer">Open</a>
+                  <MessageCircle />
+                  <div>
+                    <small>WhatsApp</small>
+                    <b>+267 76 606 414</b>
+                  </div>
+                  <a
+                    href="https://wa.me/26776606414"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open
+                  </a>
                 </div>
+
                 <div className="provider-contact">
-                  <Mail /><div><small>Email</small><b>Contactcentre@bpc.bw</b></div><a href="mailto:Contactcentre@bpc.bw">Email</a>
+                  <Mail />
+                  <div>
+                    <small>Email</small>
+                    <b>Contactcentre@bpc.bw</b>
+                  </div>
+                  <a href="mailto:Contactcentre@bpc.bw">Email</a>
                 </div>
+
                 <div className="provider-contact">
-                  <Zap /><div><small>USSD self-service</small><b>*192#</b></div>
+                  <Zap />
+                  <div>
+                    <small>USSD self-service</small>
+                    <b>*192#</b>
+                  </div>
                 </div>
               </div>
 
               <div className="power-sms-card">
                 <MessageCircle size={22} />
+
                 <div>
                   <b>Free BPC SMS outage alerts</b>
-                  <p>BPC offers SMS notifications for outages and service notices. Customers select their city and area or ward when subscribing.</p>
-                  <small>Subscription is managed by BPC, not by BRITUME.</small>
-                  <a href="https://www.bpc.bw/subscriptions/" target="_blank" rel="noreferrer">
+
+                  <p>
+                    BPC offers SMS notifications for outages and
+                    service notices. Customers select their city and
+                    area or ward when subscribing.
+                  </p>
+
+                  <small>
+                    Subscription is managed by BPC, not by BRITUME.
+                  </small>
+
+                  <a
+                    href="https://www.bpc.bw/subscriptions/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     BPC SMS subscriptions <ChevronRight size={14} />
                   </a>
                 </div>
@@ -762,16 +1154,24 @@ export default function App() {
 
           <div className="privacy-note">
             <ShieldCheck />
+
             <div>
               <b>Information accuracy</b>
+
               <p>
-                BRITUME will only label an area “No load-shedding today” when a current,
-                reliable provider source confirms it. Missing or delayed data will not
-                be treated as proof that there is no interruption.
+                BRITUME will only label an area “No load-shedding today”
+                when a current, reliable provider source confirms it.
+                Missing or delayed data will not be treated as proof
+                that there is no interruption.
               </p>
             </div>
           </div>
-          <p className="muted">BRITUME collects published power reports from public websites. Collection is periodic and does not provide live grid-status confirmation.</p>
+
+          <p className="muted">
+            BRITUME collects published power reports from public
+            websites. Collection is periodic and does not provide
+            live grid-status confirmation.
+          </p>
         </section>
       );
     }
@@ -781,8 +1181,13 @@ export default function App() {
         <section className="content-panel">
           <div className="empty-state">
             <UserCircle size={38} />
+
             <b>Your BRITUME profile</b>
-            <p>Sign-in and account management will be connected to the backend.</p>
+
+            <p>
+              Sign-in and account management will be connected to
+              the backend.
+            </p>
           </div>
         </section>
       );
@@ -791,55 +1196,98 @@ export default function App() {
     if (page === 'settings') {
       return (
         <section className="content-panel">
-          <h1 className="section-title">Settings & security</h1>
-          <button className="setting-row" onClick={() => setProfileLocked(!profileLocked)}>
+          <h1 className="section-title">
+            Settings & security
+          </h1>
+
+          <button
+            className="setting-row"
+            onClick={() => setProfileLocked(!profileLocked)}
+          >
             <LockKeyhole />
-            <span><b>App lock</b><small>Demo PIN setting</small></span>
+
+            <span>
+              <b>App lock</b>
+              <small>Demo PIN setting</small>
+            </span>
+
             <strong>{profileLocked ? 'On' : 'Off'}</strong>
           </button>
 
           {profileLocked && (
             <div className="pin-box">
               <label>Set a demo PIN</label>
+
               <input
                 value={pin}
-                onChange={e => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                onChange={e =>
+                  setPin(
+                    e.target.value.replace(/\D/g, '').slice(0, 6)
+                  )
+                }
                 type="password"
                 inputMode="numeric"
                 placeholder="Enter 4–6 digits"
               />
-              <small>Demo only. Secure device authentication is not implemented.</small>
+
+              <small>
+                Demo only. Secure device authentication is not implemented.
+              </small>
             </div>
           )}
 
-          <button className="setting-row" onClick={() => show('private')}>
+          <button
+            className="setting-row"
+            onClick={() => show('private')}
+          >
             <ShieldCheck />
-            <span><b>Private browsing</b><small>Open private browsing</small></span>
+
+            <span>
+              <b>Private workspace</b>
+              <small>Owner and employee access</small>
+            </span>
+
             <ChevronRight />
           </button>
 
-          <button className="setting-row" onClick={() => {
-            localStorage.removeItem('britume-weather-area');
-            setSavedWeatherLocation('');
-            setHomeWeatherData(null);
-            setWeatherData(null);
-            setWeatherLocation('');
-            setNotice('Permanent weather area cleared.');
-          }}>
+          <button
+            className="setting-row"
+            onClick={() => {
+              localStorage.removeItem('britume-weather-area');
+              setSavedWeatherLocation('');
+              setHomeWeatherData(null);
+              setWeatherData(null);
+              setWeatherLocation('');
+              setNotice('Permanent weather area cleared.');
+            }}
+          >
             <CloudSun />
-            <span><b>Clear permanent weather area</b><small>Remove saved weather location</small></span>
+
+            <span>
+              <b>Clear permanent weather area</b>
+              <small>Remove saved weather location</small>
+            </span>
+
             <ChevronRight />
           </button>
 
-          <button className="setting-row" onClick={() => {
-            localStorage.removeItem('britume-power-location');
-            setSavedPowerLocation(null);
-            setPowerCountry('Botswana');
-            setPowerArea('');
-            setNotice('Saved power area cleared.');
-          }}>
+          <button
+            className="setting-row"
+            onClick={() => {
+              localStorage.removeItem('britume-power-location');
+              setSavedPowerLocation(null);
+              setPowerCountry('Botswana');
+              setPowerArea('');
+              setNotice('Saved power area cleared.');
+            }}
+          >
             <Zap />
-            <span><b>Clear saved power area</b><small>Remove saved electricity location</small></span>
+
+            <span>
+              <b>Clear saved power area</b>
+              <small>Remove saved electricity location</small>
+            </span>
+
             <ChevronRight />
           </button>
         </section>
@@ -850,10 +1298,16 @@ export default function App() {
       return (
         <section className="content-panel">
           <h1 className="section-title">Saved items</h1>
+
           <div className="empty-state">
             <Bookmark size={35} />
+
             <b>Your saved pages will appear here</b>
-            <p>Bookmark storage will be added with browser and account services.</p>
+
+            <p>
+              Bookmark storage will be added with browser and
+              account services.
+            </p>
           </div>
         </section>
       );
