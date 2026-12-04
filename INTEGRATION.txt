@@ -1,0 +1,18 @@
+BRITUME WORLD — CHAT INTERFACE PREVIEW
+
+Files:
+- src/components/ChatInterface.jsx
+- src/components/ChatInterface.css
+
+1. Copy the components folder into the existing src folder.
+2. In src/App.jsx, add this import with the other imports:
+   import ChatInterface from './components/ChatInterface.jsx';
+3. Find the existing block inside renderFeature():
+   if (page === 'chat') { ... }
+   Replace that entire block with:
+   if (page === 'chat') {
+     return <ChatInterface />;
+   }
+4. Save and run npm run build.
+
+This is an interface preview only. Sample people, conversations and groups are local demo data. Nothing is written to Supabase yet. Voice-room controls are visual placeholders; actual live audio requires WebRTC. No voice notes or recordings are included.
