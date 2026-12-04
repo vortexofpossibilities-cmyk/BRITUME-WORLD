@@ -1329,3 +1329,201 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+/* BRITUME WORLD - Private workspace */
+
+.pw-panel {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pw-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.pw-heading h2 {
+  margin: 0;
+  color: #293650;
+  font: 800 21px Manrope, sans-serif;
+}
+
+.pw-heading p {
+  margin: 5px 0 0;
+  color: #8792a6;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pw-icon {
+  width: 49px;
+  height: 49px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: #6275d7;
+  background: linear-gradient(140deg,#eef1ff,#fff);
+  border: 1px solid #e7eafd;
+}
+
+.pw-form {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.pw-form label {
+  color: #78849a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pw-form input,
+.pw-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #e5eaf3;
+  border-radius: 11px;
+  outline: none;
+  background: #fafbfe;
+  color: #293650;
+  font: inherit;
+  font-size: 12px;
+}
+
+.pw-form input:focus,
+.pw-form select:focus {
+  border-color: #8293ed;
+  box-shadow: 0 0 0 3px rgba(91,116,220,.09);
+}
+
+.pw-password {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e5eaf3;
+  border-radius: 11px;
+  background: #fafbfe;
+  padding-right: 10px;
+}
+
+.pw-password input {
+  border: 0;
+  background: transparent;
+}
+
+.pw-password button {
+  border: 0;
+  background: transparent;
+  color: #7785a0;
+  display: grid;
+  place-items: center;
+}
+
+.pw-section {
+  padding: 18px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.pw-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: #35415a;
+  font: 800 14px Manrope, sans-serif;
+}
+
+.pw-owner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+.pw-record {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.pw-record > div {
+  display: grid;
+  gap: 5px;
+}
+
+.pw-record b,
+.pw-attendance b {
+  color: #35415a;
+  font-size: 12px;
+}
+
+.pw-record small,
+.pw-attendance small {
+  color: #8792a6;
+  font-size: 10px;
+}
+
+.pw-attendance {
+  display: grid;
+  gap: 6px;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #e9edf5;
+  border-radius: 12px;
+  background: #fafbfe;
+}
+
+.pw-active {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  margin: 18px 0;
+  border-radius: 14px;
+  background: #f1f4ff;
+  color: #6275d7;
+}
+
+.pw-active b {
+  color: #35456f;
+  font-size: 12px;
+}
+
+.pw-active p {
+  margin: 5px 0 0;
+  color: #78849a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.pw-message {
+  padding: 12px;
+  border-radius: 11px;
+  background: #f2f4ff;
+  color: #5268c9;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:650px) {
+  .pw-panel {
+    padding: 16px;
+  }
+
+  .pw-heading h2 {
+    font-size: 18px;
+  }
+
+  .pw-record {
+    align-items: flex-start;
+  }
+}
