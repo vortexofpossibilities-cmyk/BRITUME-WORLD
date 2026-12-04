@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import worldImage from './assets/world-globe.jpg';
 import ChatInterface from './components/ChatInterface';
+import WorldPublishSections from './components/WorldPublishSections';
 
 const shortcuts = [
   { id: 'chat', label: 'Chat', icon: MessageCircle, detail: 'Connect and communicate with people.' },
@@ -538,52 +539,15 @@ export default function App() {
     }
 
     if (page === 'sell') {
-      return (
-        <section className="content-panel">
-          <div className="empty-state">
-            <ShoppingBag size={35} />
-            <b>BRITUME Marketplace</b>
-            <p>Seller accounts, product listings, checkout and payments will be added in later stages.</p>
-            <button
-              className="primary-button"
-              onClick={() => setNotice('Marketplace publishing requires backend and payment setup.')}
-            >
-              Start selling
-            </button>
-          </div>
-        </section>
-      );
+      return <WorldPublishSections section="sell" />;
     }
 
     if (page === 'create') {
-      return (
-        <section className="content-panel">
-          <div className="create-actions">
-            <button onClick={() => setNotice('Text publishing will be implemented later.')}>
-              <PlusSquare />Write a post
-            </button>
-            <button onClick={() => setNotice('Image uploads will be connected to storage.')}>
-              <Image />Upload image
-            </button>
-            <button onClick={() => setNotice('Video uploads will be connected to storage.')}>
-              <Video />Upload video
-            </button>
-          </div>
-          <p className="muted">Create and publish content for the BRITUME WORLD community.</p>
-        </section>
-      );
+      return <WorldPublishSections section="create" />;
     }
 
     if (page === 'reels') {
-      return (
-        <section className="content-panel">
-          <div className="empty-state">
-            <Clapperboard size={35} />
-            <b>BRITUME Reels</b>
-            <p>Short videos will appear here when video feeds and uploads are implemented.</p>
-          </div>
-        </section>
-      );
+      return <WorldPublishSections section="reels" />;
     }
 
     return null;
