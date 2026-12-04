@@ -8,6 +8,7 @@ import {
   CalendarDays, AlertTriangle, Clock, CheckCircle, Info
 } from 'lucide-react';
 import worldImage from './assets/world-globe.jpg';
+import ChatInterface from './components/ChatInterface';
 
 const shortcuts = [
   { id: 'chat', label: 'Chat', icon: MessageCircle, detail: 'Connect and communicate with people.' },
@@ -120,8 +121,6 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [browserUrl, setBrowserUrl] = useState('');
   const [notice, setNotice] = useState('');
-  const [chatText, setChatText] = useState('');
-  const [messages, setMessages] = useState([]);
   const [profileLocked, setProfileLocked] = useState(false);
   const [pin, setPin] = useState('');
 
@@ -148,8 +147,6 @@ export default function App() {
   });
   const [powerLastChecked, setPowerLastChecked] = useState(null);
   const [powerRefreshing, setPowerRefreshing] = useState(false);
-
-  // Published electricity reports collected by the GitHub Actions workflow.
   const [powerUpdates, setPowerUpdates] = useState([]);
   const [powerFeedUpdatedAt, setPowerFeedUpdatedAt] = useState(null);
 
@@ -191,14 +188,6 @@ export default function App() {
     window.open(value, '_blank', 'noopener,noreferrer');
   };
 
-  const sendMessage = () => {
-    if (!chatText.trim()) return;
-
-    setMessages([...messages, { text: chatText, from: 'You' }]);
-    setChatText('');
-    setNotice('Demo message saved on this device. Messaging backend is not connected yet.');
-  };
-
   const savePowerLocation = () => {
     const country = powerCountry.trim();
     const area = powerArea.trim();
@@ -226,7 +215,6 @@ export default function App() {
     }
   };
 
-  // Load the published report feed. This does not claim to verify live grid status.
   const refreshPowerDashboard = async () => {
     setPowerRefreshing(true);
 
@@ -336,7 +324,6 @@ export default function App() {
     }
   }, []);
 
-  // Load the latest published power reports when the app opens.
   useEffect(() => {
     refreshPowerDashboard();
   }, []);
@@ -457,11 +444,15 @@ export default function App() {
         </main>
       ) : (
         <main className="subpage">
-          <button className="back-button" onClick={() => show('home')}>
-            <ArrowLeft size={18} /> Back home
-          </button>
+          {page !== 'chat' && (
+            <button className="back-button" onClick={() => show('home')}>
+              <ArrowLeft size={18} /> Back home
+            </button>
+          )}
 
-          {pageInfo ? (
+          {page === 'chat' ? (
+            <ChatInterface />
+          ) : pageInfo ? (
             <>
               <div className="page-title">
                 <IconTile><pageInfo.icon size={26} /></IconTile>
@@ -543,31 +534,7 @@ export default function App() {
     }
 
     if (page === 'chat') {
-      return (
-        <section className="content-panel">
-          <div className="empty-state">
-            <MessageCircle size={35} />
-            <b>Your conversations</b>
-            <p>Real-time messaging requires the backend connection.</p>
-          </div>
-
-          <div className="composer">
-            <input
-              value={chatText}
-              onChange={e => setChatText(e.target.value)}
-              placeholder="Write a message..."
-            />
-            <button onClick={sendMessage}><Send size={18} /></button>
-          </div>
-
-          {messages.map((message, i) => (
-            <div className="message-bubble" key={i}>
-              <b>{message.from}</b>
-              <p>{message.text}</p>
-            </div>
-          ))}
-        </section>
-      );
+      return <ChatInterface />;
     }
 
     if (page === 'sell') {
@@ -702,36 +669,21 @@ export default function App() {
 
           <div className="power-location-box">
             <h3>Your location</h3>
-
             <label>Country</label>
             <div className="browser-address">
               <Globe2 />
-              <input
-                value={powerCountry}
-                onChange={e => setPowerCountry(e.target.value)}
-                placeholder="Enter your country"
-              />
+              <input value={powerCountry} onChange={e => setPowerCountry(e.target.value)} placeholder="Enter your country" />
             </div>
-
             <label>City, town or area</label>
             <div className="browser-address">
               <MapPin />
-              <input
-                value={powerArea}
-                onChange={e => setPowerArea(e.target.value)}
-                placeholder="e.g. Gaborone, Broadhurst"
-              />
+              <input value={powerArea} onChange={e => setPowerArea(e.target.value)} placeholder="e.g. Gaborone, Broadhurst" />
             </div>
-
             <div className="power-action-row">
               <button className="primary-button" onClick={savePowerLocation}>
                 <Bookmark size={16} /> Save area
               </button>
-              <button
-                className="secondary-button"
-                onClick={useSavedPowerLocation}
-                disabled={!savedPowerLocation}
-              >
+              <button className="secondary-button" onClick={useSavedPowerLocation} disabled={!savedPowerLocation}>
                 Use saved area
               </button>
             </div>
@@ -739,31 +691,18 @@ export default function App() {
 
           <div className="power-status-panel">
             <div className="power-status-heading">
-              <div>
-                <small>POWER STATUS</small>
-                <h2>Status not confirmed</h2>
-              </div>
+              <div><small>POWER STATUS</small><h2>Status not confirmed</h2></div>
               <Info size={25} />
             </div>
-
             <p>
               BRITUME has not received a verified live outage update for this area.
               This does not mean there is an outage, and it does not confirm that electricity is available.
             </p>
-
             <small>
-              {powerLastChecked
-                ? 'Reports checked: ' + powerLastChecked.toLocaleString()
-                : 'No published report check has been completed.'}
+              {powerLastChecked ? 'Reports checked: ' + powerLastChecked.toLocaleString() : 'No published report check has been completed.'}
             </small>
-
-            <button
-              className="primary-button"
-              onClick={refreshPowerDashboard}
-              disabled={powerRefreshing}
-            >
-              <RefreshCw size={16} />
-              {powerRefreshing ? 'Refreshing…' : 'Refresh dashboard'}
+            <button className="primary-button" onClick={refreshPowerDashboard} disabled={powerRefreshing}>
+              <RefreshCw size={16} />{powerRefreshing ? 'Refreshing…' : 'Refresh dashboard'}
             </button>
           </div>
 
@@ -772,52 +711,27 @@ export default function App() {
               <div>
                 <span className="eyebrow">WORLDWIDE WEB MONITORING</span>
                 <h3 className="section-title compact-title">Published power updates</h3>
-                <p className="muted">
-                  Reports discovered from public websites. New results appear when the collector runs.
-                </p>
+                <p className="muted">Reports discovered from public websites. New results appear when the collector runs.</p>
               </div>
-
-              <button
-                className="secondary-button"
-                onClick={refreshPowerDashboard}
-                disabled={powerRefreshing}
-              >
-                <RefreshCw size={15} />
-                {powerRefreshing ? 'Checking…' : 'Check updates'}
+              <button className="secondary-button" onClick={refreshPowerDashboard} disabled={powerRefreshing}>
+                <RefreshCw size={15} />{powerRefreshing ? 'Checking…' : 'Check updates'}
               </button>
             </div>
 
-            {powerFeedUpdatedAt && (
-              <p className="muted">
-                Feed collected: {new Date(powerFeedUpdatedAt).toLocaleString()}
-              </p>
-            )}
+            {powerFeedUpdatedAt && <p className="muted">Feed collected: {new Date(powerFeedUpdatedAt).toLocaleString()}</p>}
 
             {powerUpdates.length > 0 ? (
               powerUpdates.slice(0, 40).map((item, index) => (
                 <article className="power-update-item" key={item.link || index}>
                   <div className="power-update-meta">
                     <span>{item.category || 'Electricity news'}</span>
-                    <span>
-                      {item.published
-                        ? new Date(item.published).toLocaleString()
-                        : 'Publication date unavailable'}
-                    </span>
+                    <span>{item.published ? new Date(item.published).toLocaleString() : 'Publication date unavailable'}</span>
                   </div>
-
                   <b>{item.title}</b>
-
-                  <p>
-                    {item.summary || 'Open the original source for more information.'}
-                  </p>
-
+                  <p>{item.summary || 'Open the original source for more information.'}</p>
                   <div className="power-update-footer">
-                    <small>
-                      {item.source || 'Web source'} · {item.country || 'Country not classified'}
-                    </small>
-                    <a href={item.link} target="_blank" rel="noreferrer">
-                      Read original update ↗
-                    </a>
+                    <small>{item.source || 'Web source'} · {item.country || 'Country not classified'}</small>
+                    <a href={item.link} target="_blank" rel="noreferrer">Read original update ↗</a>
                   </div>
                 </article>
               ))
@@ -825,10 +739,7 @@ export default function App() {
               <div className="empty-state">
                 <Info size={25} />
                 <b>No collected reports yet</b>
-                <p>
-                  Run the power-updates workflow in GitHub Actions.
-                  Reports will appear here after the feed is published.
-                </p>
+                <p>Run the power-updates workflow in GitHub Actions. Reports will appear here after the feed is published.</p>
               </div>
             )}
 
@@ -839,72 +750,35 @@ export default function App() {
           </section>
 
           <h3 className="section-title compact-title">Power information</h3>
-
           <div className="power-info-list">
-            <PowerInfo
-              icon={CalendarDays}
-              title="Planned load-shedding"
-              description="Published schedules and interruption times may appear in the reports above when discovered."
-            />
-            <PowerInfo
-              icon={AlertTriangle}
-              title="Unexpected outages"
-              description="Unplanned faults are listed separately from scheduled maintenance when the source provides enough information."
-            />
-            <PowerInfo
-              icon={MapPin}
-              title="Affected areas"
-              description="Affected streets, suburbs, wards and towns may be displayed when identified by a published report."
-            />
-            <PowerInfo
-              icon={Clock}
-              title="Restoration updates"
-              description="Estimated restoration times and notices may appear when published by a source."
-            />
-            <PowerInfo
-              icon={CheckCircle}
-              title="Restored electricity"
-              description="Published restored-service notices are shown separately from other electricity reports."
-            />
+            <PowerInfo icon={CalendarDays} title="Planned load-shedding" description="Published schedules and interruption times may appear in the reports above when discovered." />
+            <PowerInfo icon={AlertTriangle} title="Unexpected outages" description="Unplanned faults are listed separately from scheduled maintenance when the source provides enough information." />
+            <PowerInfo icon={MapPin} title="Affected areas" description="Affected streets, suburbs, wards and towns may be displayed when identified by a published report." />
+            <PowerInfo icon={Clock} title="Restoration updates" description="Estimated restoration times and notices may appear when published by a source." />
+            <PowerInfo icon={CheckCircle} title="Restored electricity" description="Published restored-service notices are shown separately from other electricity reports." />
           </div>
 
           {powerCountry.trim().toLowerCase() === 'botswana' && (
             <>
               <h3 className="section-title compact-title">Botswana Power Corporation</h3>
-
               <div className="power-provider-card">
                 <div className="power-provider-heading">
-                  <b>BPC customer support</b>
-                  <span>Official contact information</span>
+                  <b>BPC customer support</b><span>Official contact information</span>
                 </div>
-
                 <div className="provider-contact">
-                  <Phone />
-                  <div><small>Contact Centre</small><b>16266</b></div>
-                  <a href="tel:16266">Call</a>
+                  <Phone /><div><small>Contact Centre</small><b>16266</b></div><a href="tel:16266">Call</a>
                 </div>
-
                 <div className="provider-contact">
-                  <Phone />
-                  <div><small>Toll-free number</small><b>0800 600 147</b></div>
-                  <a href="tel:0800600147">Call</a>
+                  <Phone /><div><small>Toll-free number</small><b>0800 600 147</b></div><a href="tel:0800600147">Call</a>
                 </div>
-
                 <div className="provider-contact">
-                  <MessageCircle />
-                  <div><small>WhatsApp</small><b>+267 76 606 414</b></div>
-                  <a href="https://wa.me/26776606414" target="_blank" rel="noreferrer">Open</a>
+                  <MessageCircle /><div><small>WhatsApp</small><b>+267 76 606 414</b></div><a href="https://wa.me/26776606414" target="_blank" rel="noreferrer">Open</a>
                 </div>
-
                 <div className="provider-contact">
-                  <Mail />
-                  <div><small>Email</small><b>Contactcentre@bpc.bw</b></div>
-                  <a href="mailto:Contactcentre@bpc.bw">Email</a>
+                  <Mail /><div><small>Email</small><b>Contactcentre@bpc.bw</b></div><a href="mailto:Contactcentre@bpc.bw">Email</a>
                 </div>
-
                 <div className="provider-contact">
-                  <Zap />
-                  <div><small>USSD self-service</small><b>*192#</b></div>
+                  <Zap /><div><small>USSD self-service</small><b>*192#</b></div>
                 </div>
               </div>
 
@@ -912,16 +786,9 @@ export default function App() {
                 <MessageCircle size={22} />
                 <div>
                   <b>Free BPC SMS outage alerts</b>
-                  <p>
-                    BPC offers SMS notifications for outages and service notices.
-                    Customers select their city and area or ward when subscribing.
-                  </p>
+                  <p>BPC offers SMS notifications for outages and service notices. Customers select their city and area or ward when subscribing.</p>
                   <small>Subscription is managed by BPC, not by BRITUME.</small>
-                  <a
-                    href="https://www.bpc.bw/subscriptions/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <a href="https://www.bpc.bw/subscriptions/" target="_blank" rel="noreferrer">
                     BPC SMS subscriptions <ChevronRight size={14} />
                   </a>
                 </div>
@@ -940,11 +807,7 @@ export default function App() {
               </p>
             </div>
           </div>
-
-          <p className="muted">
-            BRITUME collects published power reports from public websites.
-            Collection is periodic and does not provide live grid-status confirmation.
-          </p>
+          <p className="muted">BRITUME collects published power reports from public websites. Collection is periodic and does not provide live grid-status confirmation.</p>
         </section>
       );
     }
@@ -965,7 +828,6 @@ export default function App() {
       return (
         <section className="content-panel">
           <h1 className="section-title">Settings & security</h1>
-
           <button className="setting-row" onClick={() => setProfileLocked(!profileLocked)}>
             <LockKeyhole />
             <span><b>App lock</b><small>Demo PIN setting</small></span>
@@ -992,32 +854,26 @@ export default function App() {
             <ChevronRight />
           </button>
 
-          <button
-            className="setting-row"
-            onClick={() => {
-              localStorage.removeItem('britume-weather-area');
-              setSavedWeatherLocation('');
-              setHomeWeatherData(null);
-              setWeatherData(null);
-              setWeatherLocation('');
-              setNotice('Permanent weather area cleared.');
-            }}
-          >
+          <button className="setting-row" onClick={() => {
+            localStorage.removeItem('britume-weather-area');
+            setSavedWeatherLocation('');
+            setHomeWeatherData(null);
+            setWeatherData(null);
+            setWeatherLocation('');
+            setNotice('Permanent weather area cleared.');
+          }}>
             <CloudSun />
             <span><b>Clear permanent weather area</b><small>Remove saved weather location</small></span>
             <ChevronRight />
           </button>
 
-          <button
-            className="setting-row"
-            onClick={() => {
-              localStorage.removeItem('britume-power-location');
-              setSavedPowerLocation(null);
-              setPowerCountry('Botswana');
-              setPowerArea('');
-              setNotice('Saved power area cleared.');
-            }}
-          >
+          <button className="setting-row" onClick={() => {
+            localStorage.removeItem('britume-power-location');
+            setSavedPowerLocation(null);
+            setPowerCountry('Botswana');
+            setPowerArea('');
+            setNotice('Saved power area cleared.');
+          }}>
             <Zap />
             <span><b>Clear saved power area</b><small>Remove saved electricity location</small></span>
             <ChevronRight />
