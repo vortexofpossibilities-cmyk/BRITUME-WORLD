@@ -1,69 +1,133 @@
+
 import React, { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
 import {
-  ShoppingBag, Clapperboard, PlusSquare, Upload,
-  Heart, MessageCircle, RefreshCw, LogOut, Image as ImageIcon
+  ImagePlus,
+  Video,
+  ShoppingBag,
+  Heart,
+  MessageCircle,
+  Send,
+  Trash2,
+  LogIn,
+  LogOut,
+  Plus,
+  RefreshCw,
+  User,
+  X
 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
-const panel = {
-  background: '#fff',
-  borderRadius: 18,
-  padding: 18,
-  marginBottom: 16,
-  boxShadow: '0 8px 25px rgba(38,54,92,.07)',
-  border: '1px solid #e8edf5'
+const BUCKETS = {
+  sell: 'sell-media',
+  create: 'create-media',
+  reels: 'reel-media'
 };
 
-const field = {
-  width: '100%',
-  padding: 12,
-  borderRadius: 11,
-  border: '1px solid #e5eaf3',
-  background: '#fafbfe',
-  marginBottom: 10,
-  font: 'inherit',
-  color: '#26334a'
+const styles = {
+  page: {
+    width: '100%',
+    maxWidth: 850,
+    margin: '0 auto',
+    padding: '16px 12px 100px',
+    color: 'var(--text-color, #252525)'
+  },
+  panel: {
+    background: 'var(--card-bg, #f0f0f0)',
+    borderRadius: 22,
+    padding: 18,
+    marginBottom: 18,
+    boxShadow: '8px 8px 18px rgba(0,0,0,.09), -8px -8px 18px rgba(255,255,255,.85)'
+  },
+  input: {
+    width: '100%',
+    boxSizing: 'border-box',
+    padding: 13,
+    border: 'none',
+    outline: 'none',
+    borderRadius: 14,
+    background: 'var(--input-bg, #ededed)',
+    color: 'inherit',
+    marginTop: 9,
+    boxShadow: 'inset 4px 4px 8px rgba(0,0,0,.08), inset -4px -4px 8px rgba(255,255,255,.8)'
+  },
+  button: {
+    border: 'none',
+    borderRadius: 14,
+    padding: '12px 16px',
+    cursor: 'pointer',
+    background: 'var(--button-bg, #e8e8e8)',
+    color: 'inherit',
+    fontWeight: 700,
+    boxShadow: '5px 5px 12px rgba(0,0,0,.1), -5px -5px 12px rgba(255,255,255,.8)',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8
+  },
+  primary: {
+    background: '#2457e6',
+    color: '#fff',
+    boxShadow: '4px 5px 12px rgba(36,87,230,.25)'
+  },
+  muted: {
+    opacity: 0.7,
+    fontSize: 13
+  },
+  media: {
+    width: '100%',
+    maxHeight: 420,
+    objectFit: 'cover',
+    borderRadius: 16,
+    marginTop: 12
+  }
 };
 
-const primary = {
-  border: 0,
-  borderRadius: 11,
-  padding: '11px 17px',
-  color: '#fff',
-  background: 'linear-gradient(115deg,#5c78e8,#765bd8)',
-  fontWeight: 700,
-  cursor: 'pointer'
-};
+function formatDate(value) {
+  if (!value) return '';
+  return new Date(value).toLocaleString();
+}
+
+function getExtension(file) {
+  const parts = file.name.split('.');
+  return parts.length > 1 ? parts.pop().toLowerCase() : 'file';
+}
+
+async function uploadFiles(files, bucket, userId) {
+  const paths = [];
+
+  for (const file of files) {
+    const extension = getExtension(file);
+    const path = `${userId}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+
+    const { error } = await supabase.storage
+      .from(bucket)
+      .upload(path, file, {
+        cacheControl: '3600',
+        upsert: false,
+        contentType: file.type || undefined
+      });
+
+    if (error) throw error;
+    paths.push(path);
+  }
+
+  return paths;
+}
 
 function publicFile(bucket, path) {
+  if (!path) return '';
   return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
-async function uploadFile(bucket, file) {
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error('Please sign in first.');
-
-  const extension = file.name.split('.').pop() || 'file';
-  const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
-
-  const { error } = await supabase.storage.from(bucket).upload(path, file, {
-    upsert: false,
-    contentType: file.type
-  });
-
-  if (error) throw error;
-  return path;
-}
-
-function AccountAccess({ onSignedIn }) {
+function AccountAccess({ user, onUserChange }) {
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
-  const submit = async e => {
-    e.preventDefault();
+  async function submit(event) {
+    event.preventDefault();
     setBusy(true);
     setMessage('');
 
@@ -73,12 +137,14 @@ function AccountAccess({ onSignedIn }) {
           email: email.trim(),
           password
         });
+
         if (error) throw error;
 
         if (data.session) {
-          onSignedIn(data.session.user);
+          onUserChange(data.session.user);
+          setMessage('Account created successfully.');
         } else {
-          setMessage('Registration submitted. Check your email to confirm your account, then sign in.');
+          setMessage('Account created. Check your email to confirm, then sign in.');
           setMode('login');
         }
       } else {
@@ -86,153 +152,282 @@ function AccountAccess({ onSignedIn }) {
           email: email.trim(),
           password
         });
+
         if (error) throw error;
-        onSignedIn(data.user);
+        onUserChange(data.user);
+        setMessage('Signed in successfully.');
       }
     } catch (error) {
-      setMessage(error.message || 'Account request failed.');
+      setMessage(error.message || 'Unable to access your account.');
     } finally {
       setBusy(false);
     }
-  };
+  }
+
+  if (user) {
+    return (
+      <div style={styles.panel}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <User size={21} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <strong>Signed in</strong>
+            <div style={styles.muted}>{user.email}</div>
+          </div>
+          <button
+            style={styles.button}
+            onClick={async () => {
+              await supabase.auth.signOut();
+              onUserChange(null);
+            }}
+          >
+            <LogOut size={17} />
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <section style={panel}>
-      <h3 style={{ marginTop: 0, color: '#293650' }}>
+    <div style={styles.panel}>
+      <h3 style={{ marginTop: 0 }}>
         {mode === 'login' ? 'Sign in to BRITUME WORLD' : 'Create your account'}
       </h3>
-      <p style={{ color: '#8792a6', fontSize: 12 }}>
-        Sign in or register to publish listings, videos and posts.
-      </p>
       <form onSubmit={submit}>
         <input
-          style={field}
+          style={styles.input}
           type="email"
-          required
+          placeholder="Email address"
           value={email}
           onChange={e => setEmail(e.target.value)}
-          placeholder="Email address"
+          required
         />
         <input
-          style={field}
+          style={styles.input}
           type="password"
-          required
-          minLength={6}
+          placeholder="Password (at least 6 characters)"
           value={password}
           onChange={e => setPassword(e.target.value)}
-          placeholder="Password (at least 6 characters)"
+          minLength={6}
+          required
         />
-        <button style={primary} disabled={busy}>
-          {busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Register'}
+        <button
+          style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14 }}
+          disabled={busy}
+          type="submit"
+        >
+          <LogIn size={17} />
+          {busy ? 'Please wait...' : mode === 'login' ? 'Sign in' : 'Register'}
         </button>
       </form>
-      <p style={{ color: '#c05b5b', fontSize: 12 }}>{message}</p>
+
       <button
+        style={{ ...styles.button, width: '100%', marginTop: 12 }}
         onClick={() => {
           setMode(mode === 'login' ? 'register' : 'login');
           setMessage('');
         }}
-        style={{
-          border: 0, background: 'transparent', color: '#5c70d4',
-          padding: '10px 0', fontWeight: 700
-        }}
       >
-        {mode === 'login' ? 'Create a new account' : 'Already registered? Sign in'}
+        {mode === 'login' ? 'Create a new account' : 'I already have an account'}
       </button>
-    </section>
+
+      {message && <p style={styles.muted}>{message}</p>}
+    </div>
   );
 }
 
-export default function WorldPublishSections({ section }) {
-  const [user, setUser] = useState(null);
-  const [checking, setChecking] = useState(true);
+function CommentArea({ table, foreignKey, itemId, user }) {
+  const [comments, setComments] = useState([]);
+  const [comment, setComment] = useState('');
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
-  const [items, setItems] = useState([]);
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState('');
 
+  async function loadComments() {
+    const { data, error } = await supabase
+      .from(table)
+      .select('*')
+      .eq(foreignKey, itemId)
+      .order('created_at', { ascending: true });
+
+    if (!error) setComments(data || []);
+  }
+
+  useEffect(() => {
+    if (open) loadComments();
+  }, [open, itemId]);
+
+  async function sendComment(event) {
+    event.preventDefault();
+    if (!user) {
+      setError('Sign in before commenting.');
+      return;
+    }
+
+    if (!comment.trim()) return;
+
+    setBusy(true);
+    setError('');
+
+    const { error } = await supabase.from(table).insert({
+      [foreignKey]: itemId,
+      user_id: user.id,
+      content: comment.trim()
+    });
+
+    if (error) {
+      setError(error.message);
+    } else {
+      setComment('');
+      await loadComments();
+    }
+
+    setBusy(false);
+  }
+
+  return (
+    <div style={{ marginTop: 12 }}>
+      <button style={styles.button} onClick={() => setOpen(!open)}>
+        <MessageCircle size={17} />
+        {open ? 'Hide comments' : `Comments (${comments.length})`}
+      </button>
+
+      {open && (
+        <div style={{ marginTop: 12 }}>
+          {comments.map(item => (
+            <div
+              key={item.id}
+              style={{
+                padding: 10,
+                borderRadius: 12,
+                background: 'rgba(120,120,120,.07)',
+                marginBottom: 8
+              }}
+            >
+              <div>{item.content}</div>
+              <div style={styles.muted}>{formatDate(item.created_at)}</div>
+            </div>
+          ))}
+
+          <form onSubmit={sendComment} style={{ display: 'flex', gap: 8 }}>
+            <input
+              style={{ ...styles.input, marginTop: 0, flex: 1, minWidth: 0 }}
+              value={comment}
+              onChange={e => setComment(e.target.value)}
+              placeholder="Write a comment..."
+            />
+            <button style={{ ...styles.button, ...styles.primary }} disabled={busy}>
+              <Send size={17} />
+            </button>
+          </form>
+
+          {error && <p style={styles.muted}>{error}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function LikeButton({ table, foreignKey, itemId, user }) {
+  const [liked, setLiked] = useState(false);
+  const [count, setCount] = useState(0);
+  const [busy, setBusy] = useState(false);
+
+  async function loadLikes() {
+    const { data, error } = await supabase
+      .from(table)
+      .select('id,user_id')
+      .eq(foreignKey, itemId);
+
+    if (!error) {
+      setCount(data.length);
+      setLiked(Boolean(user && data.some(row => row.user_id === user.id)));
+    }
+  }
+
+  useEffect(() => {
+    loadLikes();
+  }, [table, itemId, user?.id]);
+
+  async function toggle() {
+    if (!user) {
+      alert('Sign in before liking this post.');
+      return;
+    }
+
+    if (busy) return;
+    setBusy(true);
+
+    if (liked) {
+      const { error } = await supabase
+        .from(table)
+        .delete()
+        .eq(foreignKey, itemId)
+        .eq('user_id', user.id);
+
+      if (error) alert(error.message);
+    } else {
+      const { error } = await supabase.from(table).insert({
+        [foreignKey]: itemId,
+        user_id: user.id
+      });
+
+      if (error && error.code !== '23505') alert(error.message);
+    }
+
+    await loadLikes();
+    setBusy(false);
+  }
+
+  return (
+    <button style={styles.button} onClick={toggle} disabled={busy}>
+      <Heart size={17} fill={liked ? '#e33b59' : 'none'} color={liked ? '#e33b59' : 'currentColor'} />
+      {count}
+    </button>
+  );
+}
+
+function SellSection({ user }) {
+  const [items, setItems] = useState([]);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
   const [category, setCategory] = useState('');
   const [listingType, setListingType] = useState('product');
-  const [sellImage, setSellImage] = useState(null);
+  const [files, setFiles] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
 
-  const [caption, setCaption] = useState('');
-  const [video, setVideo] = useState(null);
+  async function loadItems() {
+    const { data, error } = await supabase
+      .from('sell_listings')
+      .select('*')
+      .in('status', ['published', 'sold'])
+      .order('created_at', { ascending: false });
 
-  const [postText, setPostText] = useState('');
-  const [postFiles, setPostFiles] = useState([]);
-
-  const loadAccount = async () => {
-    const { data } = await supabase.auth.getSession();
-    setUser(data.session?.user || null);
-    setChecking(false);
-  };
-
-  useEffect(() => {
-    loadAccount();
-
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => setUser(session?.user || null)
-    );
-
-    return () => listener.subscription.unsubscribe();
-  }, []);
-
-  const loadItems = async () => {
-    setBusy(true);
-    setMessage('');
-
-    try {
-      let result;
-
-      if (section === 'sell') {
-        result = await supabase
-          .from('sell_listings')
-          .select('*')
-          .in('status', ['published', 'sold'])
-          .order('created_at', { ascending: false });
-      } else if (section === 'reels') {
-        result = await supabase
-          .from('reels')
-          .select('*')
-          .eq('status', 'published')
-          .order('created_at', { ascending: false });
-      } else {
-        result = await supabase
-          .from('posts')
-          .select('*')
-          .eq('status', 'published')
-          .order('created_at', { ascending: false });
-      }
-
-      if (result.error) throw result.error;
-      setItems(result.data || []);
-    } catch (error) {
-      setMessage(error.message || 'Could not load content.');
-    } finally {
-      setBusy(false);
-    }
-  };
+    if (error) setMessage(error.message);
+    else setItems(data || []);
+  }
 
   useEffect(() => {
     loadItems();
-  }, [section]);
+  }, []);
 
-  const publishListing = async e => {
-    e.preventDefault();
-    if (!user) return;
+  async function publish(event) {
+    event.preventDefault();
+
+    if (!user) {
+      setMessage('Sign in before publishing a listing.');
+      return;
+    }
 
     setBusy(true);
     setMessage('');
 
     try {
-      let imagePaths = [];
-
-      if (sellImage) {
-        const path = await uploadFile('sell-media', sellImage);
-        imagePaths.push(path);
-      }
+      const imagePaths = files.length
+        ? await uploadFiles(files, BUCKETS.sell, user.id)
+        : [];
 
       const { error } = await supabase.from('sell_listings').insert({
         seller_id: user.id,
@@ -252,7 +447,7 @@ export default function WorldPublishSections({ section }) {
       setDescription('');
       setPrice('');
       setCategory('');
-      setSellImage(null);
+      setFiles([]);
       setMessage('Your listing has been published.');
       await loadItems();
     } catch (error) {
@@ -260,44 +455,160 @@ export default function WorldPublishSections({ section }) {
     } finally {
       setBusy(false);
     }
-  };
+  }
 
-  const publishReel = async e => {
-    e.preventDefault();
-    if (!user || !video) return;
+  async function removeItem(item) {
+    if (!user || item.seller_id !== user.id) return;
+    if (!window.confirm('Delete this listing?')) return;
 
-    setBusy(true);
-    setMessage('');
+    const { error } = await supabase
+      .from('sell_listings')
+      .delete()
+      .eq('id', item.id)
+      .eq('seller_id', user.id);
 
-    try {
-      const path = await uploadFile('reel-media', video);
+    if (error) setMessage(error.message);
+    else loadItems();
+  }
 
-      const { error } = await supabase.from('reels').insert({
-        creator_id: user.id,
-        caption: caption.trim(),
-        video_path: path,
-        status: 'published'
-      });
+  return (
+    <>
+      <div style={styles.panel}>
+        <h2 style={{ marginTop: 0 }}>Sell on BRITUME</h2>
+        <p style={styles.muted}>List your products and services for others to discover.</p>
 
-      if (error) throw error;
+        <form onSubmit={publish}>
+          <select
+            style={styles.input}
+            value={listingType}
+            onChange={e => setListingType(e.target.value)}
+          >
+            <option value="product">Product</option>
+            <option value="service">Service</option>
+          </select>
 
-      setCaption('');
-      setVideo(null);
-      setMessage('Your Reel has been published.');
-      await loadItems();
-    } catch (error) {
-      setMessage(error.message || 'Could not publish Reel.');
-    } finally {
-      setBusy(false);
+          <input
+            style={styles.input}
+            placeholder="What are you selling?"
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+            required
+          />
+
+          <input
+            style={styles.input}
+            placeholder="Category"
+            value={category}
+            onChange={e => setCategory(e.target.value)}
+          />
+
+          <textarea
+            style={{ ...styles.input, minHeight: 90, resize: 'vertical' }}
+            placeholder="Describe your product or service..."
+            value={description}
+            onChange={e => setDescription(e.target.value)}
+          />
+
+          <input
+            style={styles.input}
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Price in BWP"
+            value={price}
+            onChange={e => setPrice(e.target.value)}
+            required
+          />
+
+          <label style={{ display: 'block', marginTop: 14 }}>
+            <ImagePlus size={18} /> Add product photos
+            <input
+              style={{ ...styles.input, boxShadow: 'none' }}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              onChange={e => setFiles(Array.from(e.target.files || []))}
+            />
+          </label>
+
+          <button
+            type="submit"
+            style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14 }}
+            disabled={busy}
+          >
+            <ShoppingBag size={18} />
+            {busy ? 'Publishing...' : 'Publish listing'}
+          </button>
+        </form>
+
+        {message && <p style={styles.muted}>{message}</p>}
+      </div>
+
+      <div style={styles.panel}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3>Marketplace listings</h3>
+          <button style={styles.button} onClick={loadItems}><RefreshCw size={17} /></button>
+        </div>
+
+        {items.length === 0 && <p style={styles.muted}>No listings yet. Be the first to sell.</p>}
+
+        {items.map(item => (
+          <div key={item.id} style={{ padding: '14px 0', borderTop: '1px solid rgba(120,120,120,.15)' }}>
+            <strong>{item.title}</strong>
+            <div style={styles.muted}>{item.category} · {item.listing_type}</div>
+            <h3 style={{ margin: '8px 0' }}>{item.currency || 'BWP'} {Number(item.price).toFixed(2)}</h3>
+            <p>{item.description}</p>
+
+            {item.image_paths?.map(path => (
+              <img key={path} src={publicFile(BUCKETS.sell, path)} alt={item.title} style={styles.media} />
+            ))}
+
+            <div style={styles.muted}>{formatDate(item.created_at)}</div>
+
+            {user?.id === item.seller_id && (
+              <button style={styles.button} onClick={() => removeItem(item)}>
+                <Trash2 size={16} /> Delete listing
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function CreateSection({ user }) {
+  const [posts, setPosts] = useState([]);
+  const [content, setContent] = useState('');
+  const [files, setFiles] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+
+  async function loadPosts() {
+    const { data, error } = await supabase
+      .from('posts')
+      .select('*')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+
+    if (error) setMessage(error.message);
+    else setPosts(data || []);
+  }
+
+  useEffect(() => {
+    loadPosts();
+  }, []);
+
+  async function publish(event) {
+    event.preventDefault();
+
+    if (!user) {
+      setMessage('Sign in before creating a post.');
+      return;
     }
-  };
 
-  const publishPost = async e => {
-    e.preventDefault();
-    if (!user) return;
-
-    if (!postText.trim() && postFiles.length === 0) {
-      setMessage('Write something or select a photo or video.');
+    if (!content.trim() && files.length === 0) {
+      setMessage('Write something or add media first.');
       return;
     }
 
@@ -305,14 +616,12 @@ export default function WorldPublishSections({ section }) {
     setMessage('');
 
     try {
-      const paths = [];
+      const paths = files.length
+        ? await uploadFiles(files, BUCKETS.create, user.id)
+        : [];
 
-      for (const file of postFiles) {
-        paths.push(await uploadFile('create-media', file));
-      }
-
-      const hasVideo = postFiles.some(file => file.type.startsWith('video/'));
-      const hasImage = postFiles.some(file => file.type.startsWith('image/'));
+      const hasVideo = files.some(file => file.type.startsWith('video/'));
+      const hasImage = files.some(file => file.type.startsWith('image/'));
 
       let postType = 'text';
       if (hasVideo && hasImage) postType = 'mixed';
@@ -321,7 +630,7 @@ export default function WorldPublishSections({ section }) {
 
       const { error } = await supabase.from('posts').insert({
         author_id: user.id,
-        content: postText.trim(),
+        content: content.trim(),
         post_type: postType,
         media_paths: paths,
         status: 'published'
@@ -329,272 +638,309 @@ export default function WorldPublishSections({ section }) {
 
       if (error) throw error;
 
-      setPostText('');
-      setPostFiles([]);
+      setContent('');
+      setFiles([]);
       setMessage('Your post has been published.');
-      await loadItems();
+      await loadPosts();
     } catch (error) {
       setMessage(error.message || 'Could not publish post.');
     } finally {
       setBusy(false);
     }
-  };
+  }
 
-  const deleteOwnItem = async (table, id, ownerColumn) => {
-    if (!window.confirm('Delete this item?')) return;
+  async function removePost(post) {
+    if (!user || post.author_id !== user.id) return;
+    if (!window.confirm('Delete this post?')) return;
 
-    try {
-      const { error } = await supabase
-        .from(table)
-        .delete()
-        .eq('id', id)
-        .eq(ownerColumn, user.id);
+    const { error } = await supabase
+      .from('posts')
+      .delete()
+      .eq('id', post.id)
+      .eq('author_id', user.id);
 
-      if (error) throw error;
-      setMessage('Item deleted.');
-      await loadItems();
-    } catch (error) {
-      setMessage(error.message || 'Could not delete item.');
-    }
-  };
+    if (error) setMessage(error.message);
+    else loadPosts();
+  }
 
-  const toggleLike = async (table, column, itemId) => {
+  return (
+    <>
+      <div style={styles.panel}>
+        <h2 style={{ marginTop: 0 }}>Create something</h2>
+        <p style={styles.muted}>Share updates, photos and videos with the BRITUME WORLD community.</p>
+
+        <form onSubmit={publish}>
+          <textarea
+            style={{ ...styles.input, minHeight: 110, resize: 'vertical' }}
+            placeholder="What would you like to share?"
+            value={content}
+            onChange={e => setContent(e.target.value)}
+          />
+
+          <label style={{ display: 'block', marginTop: 14 }}>
+            <ImagePlus size={18} /> Add photos or videos
+            <input
+              style={{ ...styles.input, boxShadow: 'none' }}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+              multiple
+              onChange={e => setFiles(Array.from(e.target.files || []))}
+            />
+          </label>
+
+          <button
+            type="submit"
+            style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14 }}
+            disabled={busy}
+          >
+            <Plus size={18} />
+            {busy ? 'Publishing...' : 'Publish post'}
+          </button>
+        </form>
+
+        {message && <p style={styles.muted}>{message}</p>}
+      </div>
+
+      <div style={styles.panel}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3>Community posts</h3>
+          <button style={styles.button} onClick={loadPosts}><RefreshCw size={17} /></button>
+        </div>
+
+        {posts.length === 0 && <p style={styles.muted}>No posts yet.</p>}
+
+        {posts.map(post => (
+          <div key={post.id} style={{ padding: '14px 0', borderTop: '1px solid rgba(120,120,120,.15)' }}>
+            <p style={{ whiteSpace: 'pre-wrap' }}>{post.content}</p>
+
+            {post.media_paths?.map(path => {
+              const url = publicFile(BUCKETS.create, path);
+              const video = /\.(mp4|webm|mov)$/i.test(path);
+
+              return video
+                ? <video key={path} src={url} controls style={styles.media} />
+                : <img key={path} src={url} alt="Community post" style={styles.media} />;
+            })}
+
+            <div style={styles.muted}>{formatDate(post.created_at)}</div>
+
+            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+              <LikeButton table="post_likes" foreignKey="post_id" itemId={post.id} user={user} />
+            </div>
+
+            <CommentArea table="post_comments" foreignKey="post_id" itemId={post.id} user={user} />
+
+            {user?.id === post.author_id && (
+              <button style={{ ...styles.button, marginTop: 10 }} onClick={() => removePost(post)}>
+                <Trash2 size={16} /> Delete post
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function ReelsSection({ user }) {
+  const [reels, setReels] = useState([]);
+  const [caption, setCaption] = useState('');
+  const [file, setFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+
+  async function loadReels() {
+    const { data, error } = await supabase
+      .from('reels')
+      .select('*')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+
+    if (error) setMessage(error.message);
+    else setReels(data || []);
+  }
+
+  useEffect(() => {
+    loadReels();
+  }, []);
+
+  async function publish(event) {
+    event.preventDefault();
+
     if (!user) {
-      setMessage('Sign in to like content.');
+      setMessage('Sign in before publishing a Reel.');
       return;
     }
 
+    if (!file) {
+      setMessage('Choose a video first.');
+      return;
+    }
+
+    setBusy(true);
+    setMessage('');
+
     try {
-      const { data, error } = await supabase
-        .from(table)
-        .select('id')
-        .eq(column, itemId)
-        .eq('user_id', user.id)
-        .maybeSingle();
+      const paths = await uploadFiles([file], BUCKETS.reels, user.id);
+
+      const { error } = await supabase.from('reels').insert({
+        creator_id: user.id,
+        caption: caption.trim(),
+        video_path: paths[0],
+        status: 'published'
+      });
 
       if (error) throw error;
 
-      if (data) {
-        const { error: removeError } = await supabase
-          .from(table)
-          .delete()
-          .eq('id', data.id);
-        if (removeError) throw removeError;
-      } else {
-        const { error: addError } = await supabase
-          .from(table)
-          .insert({ [column]: itemId, user_id: user.id });
-        if (addError) throw addError;
-      }
-
-      setMessage('Like updated.');
+      setCaption('');
+      setFile(null);
+      setMessage('Your Reel has been published.');
+      await loadReels();
     } catch (error) {
-      setMessage(error.message || 'Could not update like.');
+      setMessage(error.message || 'Could not publish Reel.');
+    } finally {
+      setBusy(false);
     }
-  };
+  }
 
-  const signOut = async () => {
-    const { error } = await supabase.auth.signOut();
+  async function removeReel(reel) {
+    if (!user || reel.creator_id !== user.id) return;
+    if (!window.confirm('Delete this Reel?')) return;
+
+    const { error } = await supabase
+      .from('reels')
+      .delete()
+      .eq('id', reel.id)
+      .eq('creator_id', user.id);
+
     if (error) setMessage(error.message);
-    else setMessage('Signed out.');
+    else loadReels();
+  }
+
+  return (
+    <>
+      <div style={styles.panel}>
+        <h2 style={{ marginTop: 0 }}>Create a Reel</h2>
+        <p style={styles.muted}>Upload a video to share with the community.</p>
+
+        <form onSubmit={publish}>
+          <textarea
+            style={{ ...styles.input, minHeight: 75 }}
+            placeholder="Write a caption..."
+            value={caption}
+            onChange={e => setCaption(e.target.value)}
+          />
+
+          <label style={{ display: 'block', marginTop: 14 }}>
+            <Video size={18} /> Choose your video
+            <input
+              style={{ ...styles.input, boxShadow: 'none' }}
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              onChange={e => setFile(e.target.files?.[0] || null)}
+            />
+          </label>
+
+          {file && <p style={styles.muted}>{file.name}</p>}
+
+          <button
+            type="submit"
+            style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14 }}
+            disabled={busy}
+          >
+            <Video size={18} />
+            {busy ? 'Uploading...' : 'Publish Reel'}
+          </button>
+        </form>
+
+        {message && <p style={styles.muted}>{message}</p>}
+      </div>
+
+      <div style={styles.panel}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h3>Latest Reels</h3>
+          <button style={styles.button} onClick={loadReels}><RefreshCw size={17} /></button>
+        </div>
+
+        {reels.length === 0 && <p style={styles.muted}>No Reels yet. Upload the first one.</p>}
+
+        {reels.map(reel => (
+          <div key={reel.id} style={{ padding: '14px 0', borderTop: '1px solid rgba(120,120,120,.15)' }}>
+            <video
+              src={publicFile(BUCKETS.reels, reel.video_path)}
+              controls
+              playsInline
+              preload="metadata"
+              style={{ ...styles.media, maxHeight: 550, background: '#111' }}
+            />
+
+            <p>{reel.caption}</p>
+            <div style={styles.muted}>{formatDate(reel.created_at)}</div>
+
+            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+              <LikeButton table="reel_likes" foreignKey="reel_id" itemId={reel.id} user={user} />
+            </div>
+
+            <CommentArea table="reel_comments" foreignKey="reel_id" itemId={reel.id} user={user} />
+
+            {user?.id === reel.creator_id && (
+              <button style={{ ...styles.button, marginTop: 10 }} onClick={() => removeReel(reel)}>
+                <Trash2 size={16} /> Delete Reel
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function WorldPublishSections({ section = 'sell' }) {
+  const [user, setUser] = useState(null);
+  const [checking, setChecking] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (mounted) {
+        setUser(data.session?.user || null);
+        setChecking(false);
+      }
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user || null);
+    });
+
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const titles = {
+    sell: 'Marketplace',
+    create: 'Create',
+    reels: 'Reels'
   };
 
   if (checking) {
-    return <section style={panel}>Checking your account…</section>;
+    return <div style={styles.page}>Connecting to BRITUME WORLD...</div>;
   }
 
-  const heading = section === 'sell'
-    ? 'BRITUME Marketplace'
-    : section === 'reels'
-      ? 'BRITUME Reels'
-      : 'Create on BRITUME';
-
-  const Icon = section === 'sell'
-    ? ShoppingBag
-    : section === 'reels'
-      ? Clapperboard
-      : PlusSquare;
-
   return (
-    <div>
-      <section style={{ ...panel, display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Icon size={27} color="#6477d7" />
-        <div style={{ flex: 1 }}>
-          <h2 style={{ margin: 0, color: '#293650', fontSize: 20 }}>{heading}</h2>
-          <p style={{ margin: '5px 0 0', color: '#8792a6', fontSize: 12 }}>
-            {section === 'sell'
-              ? 'Discover products and services from the community.'
-              : section === 'reels'
-                ? 'Watch and publish short videos.'
-                : 'Share updates, photos and videos.'}
-          </p>
-        </div>
-        <button onClick={loadItems} title="Refresh" style={{ border: 0, background: '#f1f3fc', borderRadius: 10, padding: 10 }}>
-          <RefreshCw size={18} />
-        </button>
-      </section>
+    <main style={styles.page}>
+      <header style={{ marginBottom: 18 }}>
+        <h1 style={{ margin: '0 0 6px' }}>{titles[section] || 'BRITUME WORLD'}</h1>
+        <p style={styles.muted}>Share, discover and connect with the BRITUME WORLD community.</p>
+      </header>
 
-      {user ? (
-        <section style={{ ...panel, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <b style={{ fontSize: 12, color: '#34415a' }}>Signed in</b>
-            <div style={{ fontSize: 11, color: '#8792a6', overflowWrap: 'anywhere' }}>{user.email}</div>
-          </div>
-          <button onClick={signOut} style={{ ...primary, background: '#eef1fb', color: '#5368c9' }}>
-            <LogOut size={15} /> Sign out
-          </button>
-        </section>
-      ) : (
-        <AccountAccess onSignedIn={setUser} />
-      )}
+      <AccountAccess user={user} onUserChange={setUser} />
 
-      {user && section === 'sell' && (
-        <section style={panel}>
-          <h3 style={{ marginTop: 0 }}>Publish a listing</h3>
-          <form onSubmit={publishListing}>
-            <input style={field} required value={title} onChange={e => setTitle(e.target.value)} placeholder="Product or service name" />
-            <textarea style={{ ...field, minHeight: 85 }} value={description} onChange={e => setDescription(e.target.value)} placeholder="Describe your listing" />
-            <select style={field} value={listingType} onChange={e => setListingType(e.target.value)}>
-              <option value="product">Product</option>
-              <option value="service">Service</option>
-            </select>
-            <input style={field} value={category} onChange={e => setCategory(e.target.value)} placeholder="Category" />
-            <input style={field} type="number" min="0" step="0.01" required value={price} onChange={e => setPrice(e.target.value)} placeholder="Price in BWP" />
-            <label style={{ display: 'block', fontSize: 12, marginBottom: 10, color: '#71809b' }}>Listing photo (optional)</label>
-            <input style={field} type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setSellImage(e.target.files?.[0] || null)} />
-            <button style={primary} disabled={busy}> {busy ? 'Publishing…' : 'Publish listing'} </button>
-          </form>
-        </section>
-      )}
-
-      {user && section === 'reels' && (
-        <section style={panel}>
-          <h3 style={{ marginTop: 0 }}>Publish a Reel</h3>
-          <form onSubmit={publishReel}>
-            <textarea style={{ ...field, minHeight: 70 }} value={caption} onChange={e => setCaption(e.target.value)} placeholder="Write a caption…" />
-            <input style={field} type="file" required accept="video/mp4,video/webm,video/quicktime" onChange={e => setVideo(e.target.files?.[0] || null)} />
-            <button style={primary} disabled={busy || !video}>{busy ? 'Uploading…' : 'Upload Reel'}</button>
-            <p style={{ color: '#929db0', fontSize: 10 }}>Maximum video size: 100 MB.</p>
-          </form>
-        </section>
-      )}
-
-      {user && section === 'create' && (
-        <section style={panel}>
-          <h3 style={{ marginTop: 0 }}>Create a post</h3>
-          <form onSubmit={publishPost}>
-            <textarea style={{ ...field, minHeight: 100 }} value={postText} onChange={e => setPostText(e.target.value)} placeholder="What's happening?" />
-            <label style={{ display: 'block', fontSize: 12, marginBottom: 8, color: '#71809b' }}>
-              <ImageIcon size={15} /> Add photos or videos
-            </label>
-            <input
-              style={field}
-              type="file"
-              multiple
-              accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
-              onChange={e => setPostFiles(Array.from(e.target.files || []))}
-            />
-            <button style={primary} disabled={busy}>{busy ? 'Publishing…' : 'Publish post'}</button>
-          </form>
-        </section>
-      )}
-
-      {message && (
-        <div style={{ ...panel, color: '#5368c9', fontSize: 12 }}>
-          {message}
-        </div>
-      )}
-
-      <h3 style={{ color: '#34415a', margin: '24px 0 13px' }}>
-        {section === 'sell' ? 'Marketplace listings' : section === 'reels' ? 'Latest Reels' : 'Community posts'}
-      </h3>
-
-      {busy && <p style={{ color: '#8792a6', fontSize: 12 }}>Loading…</p>}
-
-      {!busy && items.length === 0 && (
-        <section style={panel}>
-          <p style={{ color: '#8792a6', fontSize: 12, textAlign: 'center' }}>
-            Nothing published here yet. Be the first to share something.
-          </p>
-        </section>
-      )}
-
-      {items.map(item => {
-        const own = user && (
-          item.seller_id === user.id ||
-          item.creator_id === user.id ||
-          item.author_id === user.id
-        );
-
-        return (
-          <article key={item.id} style={panel}>
-            {section === 'sell' && (
-              <>
-                {item.image_paths?.[0] && (
-                  <img
-                    src={publicFile('sell-media', item.image_paths[0])}
-                    alt={item.title}
-                    style={{ width: '100%', maxHeight: 260, objectFit: 'cover', borderRadius: 13 }}
-                  />
-                )}
-                <h3 style={{ color: '#293650' }}>{item.title}</h3>
-                <p style={{ color: '#78849a', fontSize: 12 }}>{item.description}</p>
-                <b style={{ color: '#536bd1' }}>{item.currency || 'BWP'} {Number(item.price).toFixed(2)}</b>
-                <p style={{ color: '#929db0', fontSize: 10 }}>{item.category} · {item.listing_type} · {item.status}</p>
-                {own && (
-                  <button onClick={() => deleteOwnItem('sell_listings', item.id, 'seller_id')} style={{ ...primary, background: '#f5eeee', color: '#a44b4b' }}>
-                    Delete listing
-                  </button>
-                )}
-              </>
-            )}
-
-            {section === 'reels' && (
-              <>
-                <video
-                  src={publicFile('reel-media', item.video_path)}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  style={{ width: '100%', maxHeight: 460, borderRadius: 13, background: '#111' }}
-                />
-                <p style={{ color: '#34415a', fontSize: 13 }}>{item.caption}</p>
-                <button onClick={() => toggleLike('reel_likes', 'reel_id', item.id)} style={{ ...primary, background: '#f1f3fc', color: '#596fd3' }}>
-                  <Heart size={15} /> Like
-                </button>
-                {own && (
-                  <button onClick={() => deleteOwnItem('reels', item.id, 'creator_id')} style={{ ...primary, marginLeft: 8, background: '#f5eeee', color: '#a44b4b' }}>
-                    Delete
-                  </button>
-                )}
-              </>
-            )}
-
-            {section === 'create' && (
-              <>
-                <p style={{ color: '#34415a', fontSize: 13, whiteSpace: 'pre-wrap' }}>{item.content}</p>
-                {(item.media_paths || []).map(path => {
-                  const url = publicFile('create-media', path);
-                  const isVideo = /\.(mp4|webm|mov)$/i.test(path);
-                  return isVideo ? (
-                    <video key={path} src={url} controls playsInline style={{ width: '100%', borderRadius: 12, marginTop: 8 }} />
-                  ) : (
-                    <img key={path} src={url} alt="Post attachment" style={{ width: '100%', borderRadius: 12, marginTop: 8 }} />
-                  );
-                })}
-                <button onClick={() => toggleLike('post_likes', 'post_id', item.id)} style={{ ...primary, background: '#f1f3fc', color: '#596fd3' }}>
-                  <Heart size={15} /> Like
-                </button>
-                {own && (
-                  <button onClick={() => deleteOwnItem('posts', item.id, 'author_id')} style={{ ...primary, marginLeft: 8, background: '#f5eeee', color: '#a44b4b' }}>
-                    Delete
-                  </button>
-                )}
-              </>
-            )}
-          </article>
-        );
-      })}
-    </div>
+      {section === 'sell' && <SellSection user={user} />}
+      {section === 'create' && <CreateSection user={user} />}
+      {section === 'reels' && <ReelsSection user={user} />}
+    </main>
   );
 }
