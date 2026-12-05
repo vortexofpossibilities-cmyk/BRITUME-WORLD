@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import {
   Search, Mic, UserCircle, MessageCircle, ShoppingBag, PlusSquare,
@@ -11,6 +12,7 @@ import worldImage from './assets/world-globe.jpg';
 import ChatInterface from './components/ChatInterface';
 import WorldPublishSections from './components/WorldPublishSections';
 import PrivateWorkspace from './components/PrivateWorkspace';
+import CoinBalance from './components/CoinBalance';
 import { supabase } from './lib/supabase';
 
 const shortcuts = [
@@ -42,13 +44,24 @@ function Header({ onProfile }) {
         </span>
       </a>
 
-      <button
-        className="profile-button"
-        onClick={onProfile}
-        aria-label="Open profile"
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          marginLeft: 'auto'
+        }}
       >
-        <UserCircle size={25} />
-      </button>
+        <CoinBalance />
+
+        <button
+          className="profile-button"
+          onClick={onProfile}
+          aria-label="Open profile"
+        >
+          <UserCircle size={25} />
+        </button>
+      </div>
     </header>
   );
 }
@@ -948,105 +961,105 @@ export default function App() {
 
   function renderSpecial() {
     if (page === 'saved') {
-  return (
-    <section className="content-panel">
-      <div className="page-title inline-title">
-        <IconTile>
-          <Bookmark />
-        </IconTile>
+      return (
+        <section className="content-panel">
+          <div className="page-title inline-title">
+            <IconTile>
+              <Bookmark />
+            </IconTile>
 
-        <div>
-          <h1>Saved items</h1>
-          <p>Your private BRITUME collection.</p>
-        </div>
+            <div>
+              <h1>Saved items</h1>
+              <p>Your private BRITUME collection.</p>
+            </div>
 
-        <button
-          className="secondary-button"
-          onClick={loadSavedItems}
-          disabled={savedItemsLoading}
-        >
-          <RefreshCw size={16} />
-          {savedItemsLoading ? 'Loading…' : 'Refresh'}
-        </button>
-      </div>
-
-      {savedItemsLoading ? (
-        <p className="muted">Loading your saved items…</p>
-      ) : savedItems.length === 0 ? (
-        <div className="empty-state">
-          <Bookmark size={35} />
-
-          <b>No saved items yet</b>
-
-          <p>
-            Open Browser and save a website to start your collection.
-          </p>
-        </div>
-      ) : (
-        <div className="power-updates-list">
-          {savedItems.map((item, index) => (
-            <article
-              className="power-update-item"
-              key={item.id}
+            <button
+              className="secondary-button"
+              onClick={loadSavedItems}
+              disabled={savedItemsLoading}
             >
-              <div className="power-update-meta">
-                <span>
-                  {item.content_type.replace(/_/g, ' ')}
-                </span>
+              <RefreshCw size={16} />
+              {savedItemsLoading ? 'Loading…' : 'Refresh'}
+            </button>
+          </div>
 
-                <span>
-                  {new Date(item.created_at).toLocaleDateString()}
-                </span>
-              </div>
+          {savedItemsLoading ? (
+            <p className="muted">Loading your saved items…</p>
+          ) : savedItems.length === 0 ? (
+            <div className="empty-state">
+              <Bookmark size={35} />
 
-              <b>{item.title || 'Saved item'}</b>
+              <b>No saved items yet</b>
 
-              {item.description && (
-                <p>{item.description}</p>
-              )}
-
-              {item.canonical_url && (
-                <p>
-                  <a
-                    href={item.canonical_url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Open saved website
-                  </a>
-                </p>
-              )}
-
-              <div className="power-action-row">
-                <button
-                  className="secondary-button"
-                  disabled={index === 0}
-                  onClick={() => moveSavedItem(index, -1)}
+              <p>
+                Open Browser and save a website to start your collection.
+              </p>
+            </div>
+          ) : (
+            <div className="power-updates-list">
+              {savedItems.map((item, index) => (
+                <article
+                  className="power-update-item"
+                  key={item.id}
                 >
-                  Move up
-                </button>
+                  <div className="power-update-meta">
+                    <span>
+                      {item.content_type.replace(/_/g, ' ')}
+                    </span>
 
-                <button
-                  className="secondary-button"
-                  disabled={index === savedItems.length - 1}
-                  onClick={() => moveSavedItem(index, 1)}
-                >
-                  Move down
-                </button>
+                    <span>
+                      {new Date(item.created_at).toLocaleDateString()}
+                    </span>
+                  </div>
 
-                <button
-                  className="secondary-button"
-                  onClick={() => removeSavedItem(item.id)}
-                >
-                  Remove
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-    </section>
-  );
+                  <b>{item.title || 'Saved item'}</b>
+
+                  {item.description && (
+                    <p>{item.description}</p>
+                  )}
+
+                  {item.canonical_url && (
+                    <p>
+                      <a
+                        href={item.canonical_url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open saved website
+                      </a>
+                    </p>
+                  )}
+
+                  <div className="power-action-row">
+                    <button
+                      className="secondary-button"
+                      disabled={index === 0}
+                      onClick={() => moveSavedItem(index, -1)}
+                    >
+                      Move up
+                    </button>
+
+                    <button
+                      className="secondary-button"
+                      disabled={index === savedItems.length - 1}
+                      onClick={() => moveSavedItem(index, 1)}
+                    >
+                      Move down
+                    </button>
+
+                    <button
+                      className="secondary-button"
+                      onClick={() => removeSavedItem(item.id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      );
     }
 
     if (page === 'notifications') {
@@ -1702,7 +1715,7 @@ export default function App() {
       );
     }
 
-        return (
+    return (
       <section className="content-panel">
         <h1 className="section-title">{page}</h1>
       </section>
