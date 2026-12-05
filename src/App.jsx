@@ -1,11 +1,10 @@
-
 import React, { useEffect, useState } from 'react';
 import {
   Search, Mic, UserCircle, MessageCircle, ShoppingBag, PlusSquare,
   Clapperboard, Globe2, LockKeyhole, CloudSun, Zap, Home, Compass,
   Bookmark, Settings, ShieldCheck, ArrowLeft, X, Send, Image, Video,
   MapPin, ChevronRight, Download, History, RefreshCw, Phone, Mail,
-  CalendarDays, AlertTriangle, Clock, CheckCircle, Info
+  CalendarDays, AlertTriangle, Clock, CheckCircle, Info, Sun, Moon
 } from 'lucide-react';
 
 import worldImage from './assets/world-globe.jpg';
@@ -151,6 +150,29 @@ function PowerInfo({ icon: Icon, title, description }) {
 
 export default function App() {
   const [page, setPage] = useState('home');
+
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('britume-theme') || 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+
+    try {
+      localStorage.setItem('britume-theme', theme);
+    } catch {
+      // Theme remains active for this session if storage is unavailable.
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(current => current === 'light' ? 'dark' : 'light');
+  };
+
   const [query, setQuery] = useState('');
   const [browserUrl, setBrowserUrl] = useState('');
   const [notice, setNotice] = useState('');
@@ -401,7 +423,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       <Header onProfile={() => show('profile')} />
 
       {page === 'home' ? (
@@ -1201,6 +1223,26 @@ export default function App() {
           </h1>
 
           <button
+            className="setting-row theme-setting"
+            onClick={toggleTheme}
+          >
+            {theme === 'light' ? <Moon /> : <Sun />}
+            <span>
+              <b>Appearance</b>
+              <small>
+                {theme === 'light'
+                  ? 'Light mode enabled'
+                  : 'Dark mode enabled'}
+              </small>
+            </span>
+            <strong>
+              {theme === 'light'
+                ? 'Switch to dark'
+                : 'Switch to light'}
+            </strong>
+          </button>
+
+          <button
             className="setting-row"
             onClick={() => setProfileLocked(!profileLocked)}
           >
@@ -1319,4 +1361,4 @@ export default function App() {
       </section>
     );
   }
-}
+      }
