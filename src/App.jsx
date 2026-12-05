@@ -879,11 +879,14 @@ export default function App() {
           </div>
 
           <div className="browser-tools">
-            <button
-              onClick={() => setNotice('Bookmarks will be connected later.')}
-            >
+            <button onClick={saveCurrentWebsite}>
               <Bookmark />
-              Bookmarks
+              Save website
+            </button>
+
+            <button onClick={() => show('saved')}>
+              <Bookmark />
+              Saved items
             </button>
 
             <button
@@ -1621,4 +1624,4 @@ export default function App() {
       </section>
     );
   }
-}
+            }
