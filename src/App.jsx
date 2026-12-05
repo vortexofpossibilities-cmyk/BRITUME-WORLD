@@ -11,6 +11,7 @@ import worldImage from './assets/world-globe.jpg';
 import ChatInterface from './components/ChatInterface';
 import WorldPublishSections from './components/WorldPublishSections';
 import PrivateWorkspace from './components/PrivateWorkspace';
+import { supabase } from './lib/supabase';
 
 const shortcuts = [
   { id: 'chat', label: 'Chat', icon: MessageCircle, detail: 'Connect and communicate with people.' },
@@ -176,6 +177,10 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [browserUrl, setBrowserUrl] = useState('');
   const [notice, setNotice] = useState('');
+
+  const [savedItems, setSavedItems] = useState([]);
+  const [savedItemsLoading, setSavedItemsLoading] = useState(false);
+
   const [profileLocked, setProfileLocked] = useState(false);
   const [pin, setPin] = useState('');
 
@@ -256,6 +261,161 @@ export default function App() {
 
     window.open(value, '_blank', 'noopener,noreferrer');
   };
+
+  // Load saved items belonging to the signed-in account.
+  const loadSavedItems = async () => {
+    setSavedItemsLoading(true);
+
+    try {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError) throw authError;
+
+      const user = authData?.user;
+
+      if (!user) {
+        setSavedItems([]);
+        setNotice('Sign in to view your saved items.');
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from('saved_items')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: true });
+
+      if (error) throw error;
+
+      setSavedItems(data || []);
+    } catch (error) {
+      setNotice(error.message || 'Could not load saved items.');
+    } finally {
+      setSavedItemsLoading(false);
+    }
+  };
+
+  // Save the website currently entered in the Browser.
+  const saveCurrentWebsite = async () => {
+    let value = browserUrl.trim();
+
+    if (!value) {
+      setNotice('Enter a website first.');
+      return;
+    }
+
+    if (!/^https?:\/\//i.test(value)) {
+      value = /^[\w.-]+\.[a-z]{2,}/i.test(value)
+        ? 'https://' + value
+        : 'https://www.google.com/search?q=' + encodeURIComponent(value);
+    }
+
+    try {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError) throw authError;
+
+      const user = authData?.user;
+
+      if (!user) {
+        setNotice('Sign in before saving websites.');
+        return;
+      }
+
+      const { data: existing, error: findError } = await supabase
+        .from('saved_items')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('content_type', 'web_page')
+        .eq('canonical_url', value)
+        .maybeSingle();
+
+      if (findError) throw findError;
+
+      if (existing) {
+        setNotice('This website is already in your saved items.');
+        return;
+      }
+
+      const title = new URL(value).hostname.replace(/^www\./i, '');
+
+      const { error: insertError } = await supabase
+        .from('saved_items')
+        .insert({
+          user_id: user.id,
+          content_type: 'web_page',
+          title,
+          canonical_url: value,
+          sort_order: savedItems.length
+        });
+
+      if (insertError) throw insertError;
+
+      setNotice('Website saved to your BRITUME collection.');
+    } catch (error) {
+      setNotice(error.message || 'Could not save this website.');
+    }
+  };
+
+  const removeSavedItem = async itemId => {
+    try {
+      const { error } = await supabase
+        .from('saved_items')
+        .delete()
+        .eq('id', itemId);
+
+      if (error) throw error;
+
+      setSavedItems(current =>
+        current.filter(item => item.id !== itemId)
+      );
+
+      setNotice('Saved item removed.');
+    } catch (error) {
+      setNotice(error.message || 'Could not remove this item.');
+    }
+  };
+
+  const moveSavedItem = async (index, direction) => {
+    const targetIndex = index + direction;
+
+    if (targetIndex < 0 || targetIndex >= savedItems.length) return;
+
+    const reordered = [...savedItems];
+
+    [reordered[index], reordered[targetIndex]] = [
+      reordered[targetIndex],
+      reordered[index]
+    ];
+
+    setSavedItems(reordered);
+
+    try {
+      const updates = reordered.map((item, position) =>
+        supabase
+          .from('saved_items')
+          .update({ sort_order: position })
+          .eq('id', item.id)
+      );
+
+      const results = await Promise.all(updates);
+      const failed = results.find(result => result.error);
+
+      if (failed?.error) throw failed.error;
+    } catch (error) {
+      setNotice(error.message || 'Could not update saved item order.');
+      await loadSavedItems();
+    }
+  };
+
+  useEffect(() => {
+    if (page === 'saved') {
+      loadSavedItems();
+    }
+  }, [page]);
 
   const savePowerLocation = () => {
     const country = powerCountry.trim();
@@ -1360,5 +1520,4 @@ export default function App() {
         <h1 className="section-title">{page}</h1>
       </section>
     );
-  }
-      }
+                  }
