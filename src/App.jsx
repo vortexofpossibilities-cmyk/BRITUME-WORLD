@@ -1515,9 +1515,10 @@ export default function App() {
       );
     }
 
-    return (
+        return (
       <section className="content-panel">
         <h1 className="section-title">{page}</h1>
       </section>
     );
-                  }
+  }
+}
