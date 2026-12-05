@@ -189,5 +189,6 @@ export default function SavedItems({ onNotice }) {
         </div>
       )}
     </section>
-  );
+      );
+  }
 }
