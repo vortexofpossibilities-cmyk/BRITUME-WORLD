@@ -4,7 +4,7 @@ import {
   Clapperboard, Globe2, LockKeyhole, CloudSun, Zap, Home, Compass,
   Bookmark, Settings, ShieldCheck, ArrowLeft, X, Send, Image, Video,
   MapPin, ChevronRight, Download, History, RefreshCw, Phone, Mail,
-  CalendarDays, AlertTriangle, Clock, CheckCircle, Info, Sun, Moon
+  CalendarDays, AlertTriangle, Clock, CheckCircle, Info, Sun, Moon, Bell, BookOpen, Trash2
 } from 'lucide-react';
 
 import worldImage from './assets/world-globe.jpg';
@@ -16,9 +16,7 @@ import { supabase } from './lib/supabase';
 const shortcuts = [
   { id: 'chat', label: 'Chat', icon: MessageCircle, detail: 'Connect and communicate with people.' },
   { id: 'sell', label: 'Marketplace', icon: ShoppingBag, detail: 'Discover products and services.' },
-  { id: 'create', label: 'Create', icon: PlusSquare, detail: 'Create and publish content.' },
-  { id: 'reels', label: 'Reels', icon: Clapperboard, detail: 'Explore short-form videos.' },
-  { id: 'browser', label: 'Browser', icon: Globe2, detail: 'Visit websites across the internet.' },
+  { id: 'notifications', label: 'Notifications', icon: Bell, detail: 'Your updates and personal diary.' },
   { id: 'private', label: 'Private', icon: LockKeyhole, detail: 'Owner and employee workspace.' }
 ];
 
@@ -177,6 +175,14 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [browserUrl, setBrowserUrl] = useState('');
   const [notice, setNotice] = useState('');
+  const [diaryText, setDiaryText] = useState('');
+  const [diaryEntries, setDiaryEntries] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('britume-diary-entries') || '[]');
+    } catch {
+      return [];
+    }
+  });
 
   const [savedItems, setSavedItems] = useState([]);
   const [savedItemsLoading, setSavedItemsLoading] = useState(false);
@@ -692,7 +698,7 @@ export default function App() {
                 </h2>
               </div>
 
-              <span className="section-count">06 SERVICES</span>
+              <span className="section-count">04 SERVICES</span>
             </div>
 
             <div className="shortcut-grid">
@@ -717,62 +723,6 @@ export default function App() {
             </div>
           </section>
 
-          <section className="world-banner">
-            <img
-              src={worldImage}
-              alt="Digital globe representing the connected world"
-            />
-
-            <div className="banner-overlay">
-              <span className="eyebrow">
-                ONE WORLD. MANY POSSIBILITIES.
-              </span>
-
-              <h2>
-                Go beyond
-                <br />
-                what you know.
-              </h2>
-
-              <p>
-                Discover websites, ideas and new opportunities.
-              </p>
-
-              <button onClick={() => show('browser')}>
-                Explore the web <ChevronRight size={17} />
-              </button>
-            </div>
-          </section>
-
-          <section className="discover-section">
-            <div className="section-heading">
-              <div>
-                <span className="eyebrow">START EXPLORING</span>
-                <h2 className="section-title">Discover</h2>
-              </div>
-
-              <button
-                className="text-link"
-                onClick={() => show('browser')}
-              >
-                Explore web <ChevronRight size={16} />
-              </button>
-            </div>
-
-            <div className="discover-feature">
-              <span className="discover-icon">
-                <Compass size={25} />
-              </span>
-
-              <div>
-                <b>Your world starts here</b>
-                <p>
-                  Search the web, visit websites and explore new ideas
-                  from one place.
-                </p>
-              </div>
-            </div>
-          </section>
         </main>
       ) : (
         <main className="subpage">
@@ -815,22 +765,6 @@ export default function App() {
         >
           <Home />
           <span>Home</span>
-        </button>
-
-        <button
-          className={page === 'browser' ? 'active' : ''}
-          onClick={() => show('browser')}
-        >
-          <Globe2 />
-          <span>Browser</span>
-        </button>
-
-        <button
-          className={page === 'saved' ? 'active' : ''}
-          onClick={() => show('saved')}
-        >
-          <Bookmark />
-          <span>Saved</span>
         </button>
 
         <button
@@ -1031,7 +965,94 @@ export default function App() {
       )}
     </section>
   );
-    } {
+    }
+
+    if (page === 'notifications') {
+      return (
+        <section className="content-panel diary-panel">
+          <div className="page-title inline-title">
+            <IconTile><Bell /></IconTile>
+            <div>
+              <h1>Notifications & diary</h1>
+              <p>Keep your updates and personal thoughts together.</p>
+            </div>
+          </div>
+
+          <div className="diary-compose">
+            <label htmlFor="britume-diary-entry">Write a diary entry</label>
+            <textarea
+              id="britume-diary-entry"
+              value={diaryText}
+              onChange={event => setDiaryText(event.target.value)}
+              placeholder="Write what happened today, an idea, or a reminder..."
+              rows={5}
+            />
+            <button
+              className="primary-button"
+              disabled={!diaryText.trim()}
+              onClick={() => {
+                const entry = {
+                  id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                  text: diaryText.trim(),
+                  createdAt: new Date().toISOString()
+                };
+                const nextEntries = [entry, ...diaryEntries];
+                setDiaryEntries(nextEntries);
+                try {
+                  localStorage.setItem('britume-diary-entries', JSON.stringify(nextEntries));
+                  setDiaryText('');
+                  setNotice('Diary entry saved on this device.');
+                } catch {
+                  setNotice('Could not save this diary entry on this device.');
+                }
+              }}
+            >
+              <BookOpen size={17} /> Save diary entry
+            </button>
+          </div>
+
+          <div className="diary-list-heading">
+            <h2 className="section-title">Your diary</h2>
+            <span>{diaryEntries.length} {diaryEntries.length === 1 ? 'entry' : 'entries'}</span>
+          </div>
+
+          {diaryEntries.length === 0 ? (
+            <div className="empty-state">
+              <BookOpen size={34} />
+              <b>Your diary is ready</b>
+              <p>Your saved entries will appear here.</p>
+            </div>
+          ) : (
+            <div className="diary-entry-list">
+              {diaryEntries.map(entry => (
+                <article className="diary-entry" key={entry.id}>
+                  <div className="diary-entry-meta">
+                    <time dateTime={entry.createdAt}>{new Date(entry.createdAt).toLocaleString()}</time>
+                    <button
+                      className="diary-delete"
+                      aria-label="Delete diary entry"
+                      onClick={() => {
+                        const nextEntries = diaryEntries.filter(item => item.id !== entry.id);
+                        setDiaryEntries(nextEntries);
+                        try {
+                          localStorage.setItem('britume-diary-entries', JSON.stringify(nextEntries));
+                          setNotice('Diary entry deleted.');
+                        } catch {
+                          setNotice('Could not update your diary.');
+                        }
+                      }}
+                    ><Trash2 size={16} /></button>
+                  </div>
+                  <p>{entry.text}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    }
+
+    if (page === 'weather') {
       return (
         <section className="content-panel">
           <div className="page-title inline-title">
@@ -1599,29 +1620,10 @@ export default function App() {
       );
     }
 
-    if (page === 'saved') {
-      return (
-        <section className="content-panel">
-          <h1 className="section-title">Saved items</h1>
-
-          <div className="empty-state">
-            <Bookmark size={35} />
-
-            <b>Your saved pages will appear here</b>
-
-            <p>
-              Bookmark storage will be added with browser and
-              account services.
-            </p>
-          </div>
-        </section>
-      );
-    }
-
         return (
       <section className="content-panel">
         <h1 className="section-title">{page}</h1>
       </section>
     );
   }
-            }
+}
