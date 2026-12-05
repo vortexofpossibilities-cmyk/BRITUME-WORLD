@@ -13,7 +13,9 @@ import {
   Plus,
   RefreshCw,
   User,
-  X
+  X,
+  Coins,
+  Lock
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
@@ -79,6 +81,17 @@ const styles = {
     objectFit: 'cover',
     borderRadius: 16,
     marginTop: 12
+  },
+  coin: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    padding: 14,
+    borderRadius: 16,
+    background: 'rgba(245,181,35,.13)',
+    border: '1px solid rgba(245,181,35,.3)',
+    marginBottom: 14
   }
 };
 
@@ -193,6 +206,7 @@ function AccountAccess({ user, onUserChange }) {
       <h3 style={{ marginTop: 0 }}>
         {mode === 'login' ? 'Sign in to BRITUME WORLD' : 'Create your account'}
       </h3>
+
       <form onSubmit={submit}>
         <input
           style={styles.input}
@@ -202,6 +216,7 @@ function AccountAccess({ user, onUserChange }) {
           onChange={e => setEmail(e.target.value)}
           required
         />
+
         <input
           style={styles.input}
           type="password"
@@ -211,6 +226,7 @@ function AccountAccess({ user, onUserChange }) {
           minLength={6}
           required
         />
+
         <button
           style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14 }}
           disabled={busy}
@@ -259,6 +275,7 @@ function CommentArea({ table, foreignKey, itemId, user }) {
 
   async function sendComment(event) {
     event.preventDefault();
+
     if (!user) {
       setError('Sign in before commenting.');
       return;
@@ -583,6 +600,29 @@ function CreateSection({ user }) {
   const [files, setFiles] = useState([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [coinBalance, setCoinBalance] = useState(null);
+  const [coinLoading, setCoinLoading] = useState(false);
+
+  async function loadBalance() {
+    if (!user) {
+      setCoinBalance(null);
+      return;
+    }
+
+    setCoinLoading(true);
+
+    try {
+      const { data, error } = await supabase.rpc('get_my_coin_balance');
+
+      if (error) throw error;
+      setCoinBalance(Number(data));
+    } catch (error) {
+      setCoinBalance(null);
+      setMessage(error.message || 'Could not load your B Coin balance.');
+    } finally {
+      setCoinLoading(false);
+    }
+  }
 
   async function loadPosts() {
     const { data, error } = await supabase
@@ -599,6 +639,28 @@ function CreateSection({ user }) {
     loadPosts();
   }, []);
 
+  useEffect(() => {
+    loadBalance();
+  }, [user?.id]);
+
+  useEffect(() => {
+    const refresh = () => loadBalance();
+
+    window.addEventListener('britume-coins-updated', refresh);
+    return () => window.removeEventListener('britume-coins-updated', refresh);
+  }, [user?.id]);
+
+  const hasVideo = files.some(file => file.type.startsWith('video/'));
+  const hasImage = files.some(file => file.type.startsWith('image/'));
+
+  let postType = 'text';
+  if (hasVideo && hasImage) postType = 'mixed';
+  else if (hasVideo) postType = 'video';
+  else if (hasImage) postType = 'photo';
+
+  const cost = postType === 'text' ? 1 : postType === 'photo' ? 4 : 7;
+  const canCreate = Boolean(user && coinBalance !== null && coinBalance >= 10);
+
   async function publish(event) {
     event.preventDefault();
 
@@ -607,8 +669,28 @@ function CreateSection({ user }) {
       return;
     }
 
+    if (coinBalance === null) {
+      setMessage('Your B Coin balance is not available yet. Try refreshing.');
+      return;
+    }
+
+    if (coinBalance < 10) {
+      setMessage('You need at least 10 B Coins to access Create.');
+      return;
+    }
+
     if (!content.trim() && files.length === 0) {
       setMessage('Write something or add media first.');
+      return;
+    }
+
+    if (files.some(file => !file.type.startsWith('image/') && !file.type.startsWith('video/'))) {
+      setMessage('Only image and video files are supported.');
+      return;
+    }
+
+    if (coinBalance < cost) {
+      setMessage(`You need ${cost} B Coins to publish this post.`);
       return;
     }
 
@@ -620,28 +702,20 @@ function CreateSection({ user }) {
         ? await uploadFiles(files, BUCKETS.create, user.id)
         : [];
 
-      const hasVideo = files.some(file => file.type.startsWith('video/'));
-      const hasImage = files.some(file => file.type.startsWith('image/'));
-
-      let postType = 'text';
-      if (hasVideo && hasImage) postType = 'mixed';
-      else if (hasVideo) postType = 'video';
-      else if (hasImage) postType = 'photo';
-
-      const { error } = await supabase.from('posts').insert({
-        author_id: user.id,
-        content: content.trim(),
-        post_type: postType,
-        media_paths: paths,
-        status: 'published'
+      const { data, error } = await supabase.rpc('publish_member_post', {
+        p_content: content.trim(),
+        p_post_type: postType,
+        p_media_paths: paths
       });
 
       if (error) throw error;
 
       setContent('');
       setFiles([]);
-      setMessage('Your post has been published.');
-      await loadPosts();
+      setMessage(`Your post has been published. ${cost} B Coins used.`);
+      await Promise.all([loadPosts(), loadBalance()]);
+
+      window.dispatchEvent(new Event('britume-coins-updated'));
     } catch (error) {
       setMessage(error.message || 'Could not publish post.');
     } finally {
@@ -669,12 +743,48 @@ function CreateSection({ user }) {
         <h2 style={{ marginTop: 0 }}>Create something</h2>
         <p style={styles.muted}>Share updates, photos and videos with the BRITUME WORLD community.</p>
 
+        <div style={styles.coin}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Coins size={25} color="#d99a00" />
+            <div>
+              <strong>Your B Coins</strong>
+              <div style={styles.muted}>
+                {coinLoading ? 'Updating balance...' : coinBalance === null ? 'Balance unavailable' : `${coinBalance} B Coins`}
+              </div>
+            </div>
+          </div>
+          <button type="button" style={styles.button} onClick={loadBalance} disabled={coinLoading}>
+            <RefreshCw size={16} />
+          </button>
+        </div>
+
+        {!user && (
+          <p style={styles.muted}>Sign in to see your balance and create posts.</p>
+        )}
+
+        {user && coinBalance !== null && coinBalance < 10 && (
+          <div style={{ padding: 12, borderRadius: 14, background: 'rgba(220,70,70,.09)', marginBottom: 14 }}>
+            <strong><Lock size={16} /> Create is locked</strong>
+            <p style={styles.muted}>You need at least 10 B Coins to access the Create feature.</p>
+          </div>
+        )}
+
+        <div style={{ marginBottom: 14, padding: 12, borderRadius: 14, background: 'rgba(120,120,120,.07)' }}>
+          <strong>Publishing costs</strong>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 8, fontSize: 13 }}>
+            <span>Text: 1 coin</span>
+            <span>Photo: 4 coins</span>
+            <span>Video: 7 coins</span>
+          </div>
+        </div>
+
         <form onSubmit={publish}>
           <textarea
             style={{ ...styles.input, minHeight: 110, resize: 'vertical' }}
             placeholder="What would you like to share?"
             value={content}
             onChange={e => setContent(e.target.value)}
+            disabled={!canCreate || busy}
           />
 
           <label style={{ display: 'block', marginTop: 14 }}>
@@ -684,17 +794,24 @@ function CreateSection({ user }) {
               type="file"
               accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
               multiple
+              disabled={!canCreate || busy}
               onChange={e => setFiles(Array.from(e.target.files || []))}
             />
           </label>
 
+          {files.length > 0 && (
+            <p style={styles.muted}>
+              {files.length} file(s) selected · Publishing cost: {cost} B Coins
+            </p>
+          )}
+
           <button
             type="submit"
-            style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14 }}
-            disabled={busy}
+            style={{ ...styles.button, ...styles.primary, width: '100%', marginTop: 14, opacity: canCreate ? 1 : 0.55 }}
+            disabled={busy || !canCreate}
           >
             <Plus size={18} />
-            {busy ? 'Publishing...' : 'Publish post'}
+            {busy ? 'Publishing...' : `Publish · ${cost} B Coin${cost === 1 ? '' : 's'}`}
           </button>
         </form>
 
