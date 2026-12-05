@@ -1,22 +1,65 @@
 {
-  "generatedAt": "2026-12-05T02:16:43.134707+00:00",
-  "total": 219,
-  "successfulFeeds": 21,
-  "failedFeeds": 7,
+  "generatedAt": "2026-12-05T11:01:55.191136+00:00",
+  "total": 244,
+  "successfulFeeds": 16,
+  "failedFeeds": 12,
   "countryCounts": {
-    "International / country unconfirmed": 174,
-    "Kenya": 8,
-    "Zimbabwe": 4,
-    "Tanzania": 1,
-    "India": 6,
-    "Nigeria": 1,
+    "International / country unconfirmed": 199,
     "Ghana": 17,
+    "Canada": 3,
+    "Nigeria": 6,
     "United Kingdom": 2,
+    "South Africa": 8,
     "Japan": 1,
-    "United States": 3,
+    "United States": 4,
+    "India": 2,
     "Namibia": 2
   },
   "items": [
+    {
+      "title": "Crash causes home damage, power outage - Minot Daily News",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQzFLVEF2QjhxbEVkM0FuZjJLMmJfd2pSVTExdzR2cUVYdTIwTmpKNzBCWWNxQ1ZvUTFIRW9LWTE3bUVIWmZmN1lLZmpFcGFIVTFIWEY0YzY5dF9oYWJDZC16dUJKeXlhdmJVRDlqUE1VSjVtT2QzUGRxZXZOaXRjUjZvZWpLWWgwQ2psS3dPMVVkdkV5c0JnTA?oc=5",
+      "summary": "Crash causes home damage, power outage Minot Daily News",
+      "published": "2026-12-05T07:31:24+00:00",
+      "source": "Minot Daily News",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Dumsor alert: ECG names areas to experience 2-day power outage in Volta Region - Yen News",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMzlpQndyR3M0RVQ0ZjRvZk02NldjUXFBNzhYX0N5SHU0X0wyS2RHWVdzZC1BQTlaMXhJTmxuTHEtZ1ZjS0RDaFhzam9jbWEzV1hGRDV4UG1PVjN3UURXalFfVjJaOUpDQ3dzMWMtMzBJWk1rdXZDVnJGc3VsZjNNSUZBSGY3dmd4WU9wOHY0RXgwMkREeFZFZDJwNjdwSTBnY3RMR252bGpzSjJLUV9SeXFR?oc=5",
+      "summary": "Dumsor alert: ECG names areas to experience 2-day power outage in Volta Region Yen News",
+      "published": "2026-12-05T07:25:02+00:00",
+      "source": "Yen News",
+      "category": "Power outage",
+      "country": "Ghana",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Power Outage in Kyiv on December 5: How Many Hours There Will Be No Electricity and Where to Check Current Schedules by Regions - Судово-юридична газета",
+      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNU3hLWUVfUlVpREdMc3V5UTZ0V3JtY0p3cUh3cXhjenNvcDZxS1RLWXZtNHVtUy00Rmx1MHdPbGhNcTd2SHUtd3RhMTBlcWttZm9GVHQ1RVJjNlNvS1YzazNwcVh2eWVDTUw1QlM1YXd0clhva3VzQUx3WGdrYzVrbEJVTnVoZFJ6aWdZTG9FdHBhMmRyMVp4NEhMOHJMYS1BVk1mUjA5RnVzQlhIYjlDc2ktRkpESFNVdlhiVU54dHcyRVFCcHNzZjBfNFEwT2tmM3ZfdFhXS3pBZXljb255Mk1UNXFTOERlNFlIb0FoX29iRVBN?oc=5",
+      "summary": "Power Outage in Kyiv on December 5: How Many Hours There Will Be No Electricity and Where to Check Current Schedules by Regions Судово-юридична газета",
+      "published": "2026-12-05T07:06:00+00:00",
+      "source": "Судово-юридична газета",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Power Outage Reported - Citizen app",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xR2R5U3czTmZNZ1ltekR5a0xBV1pIcHpvSWVZZ2tTQWV6N3JSUjFGZnJHdTVyaVpzTzc0NlNwbUtkVzhuVnRtRUlzNzZMWWpBamc?oc=5",
+      "summary": "Power Outage Reported Citizen app",
+      "published": "2026-12-04T21:12:19+00:00",
+      "source": "Citizen app",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
     {
       "title": "Power Outage Affecting Thousands Of Customers Near SF - Patch",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTV92ZzRnZlYtVmpBSVRhMk1sT200WjNNdkNKSFlzcUNJRUFMV0ZSdk1vU3NRQjRhck04LUZqLUJpR29NSDZSTlNuMXNqWnpMMFNSQVRwdTAxb3BVYksxWUN1UHNwNFlfeFh5VFN4VXBqeFlOUjRBcWJVbmdPVlVIeWJSOWpwRGlBUzlxcGluUGt0MlZIVGpDVNIBrgFBVV95cUxOYS10aS13Ymp5OFdRQTlyU083VWthYkpXNkx1R3ZPNU1nYzM3MXp4ZW9xdDhWTHZMMlpXb3RlMGlPMzJMNmtIYm5scUhiY3FDZWlHSUdhelhENk9oNDRBYTNIY0hjTkt6RlJ6N1hKNU5pQzJUMUxqMzI3d01WbE5ITkNSdkVLNEtwT09GVV9MY2lMT3BFMDVyTFVmTkVVYXcwc2o1c3JNRmtVNHpUR0E?oc=5",
@@ -62,15 +105,15 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Tamil Nadu Power Cut On December 5: TANGEDCO Announces Shutdown On Saturday; Check List Of Affected Areas - The Daily Jagran",
-      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOMnoyVjJZTjFaaVdQeFAtcGdOU3ZSSWZQbWNvSWFXd3FEMXBYU0lQNGZfSGI0dHNGajBNX3N2ak11d1RtY0FfQXIzTUJyZ2c1bEgwWXpFYWp3WE9WWU80d2hZUjAzZHZVRDVORllNT21hZVlWY1V5YnlXN2J4eVFDbFk4Y3FYR09zYnV3bTNSZXN1bXpmSXktNF9qczhvSi1oQzFFTDNWOWxFbGFoWkJjVlNEbThUUzBsWVprR3lCNUZicmpNbFNxTDBUUkRBUHJ6SWFlcW53YnQ4ZlV5cVJKOXdtZjI3TkZ2S3fSAfABQVVfeXFMT3dqaFV1NVUtZk9TcTgxQlo1QXh0TGcycF95eTEwdVN5aF9lVVpmSW95Z3NEaFNsWDNQenlKWGhJdU5MZngyWVI5Tzd6WVMzVDY5NXJzV3liLW5GclFFcmQ3V3gxS1o5UWt4RWxVSDZoUjdzSUg1dmtuZEFwUlQ1d3dSbzVoREdab2YyYU5fVHlWcVVKUnZnNWZaSVJCOTEybEh5U002dVBuLV94UHBpSWtyQW5TRHVqMkt3SGVqYnNTNEhScWxTM0ViZXd1aDhDX2VPXzg0ekxDd0NXMDVoUjJJRXNJa0gtQnoyRy1Dckxj?oc=5",
-      "summary": "Tamil Nadu Power Cut On December 5: TANGEDCO Announces Shutdown On Saturday; Check List Of Affected Areas The Daily Jagran",
-      "published": "2026-12-04T18:13:00+00:00",
-      "source": "The Daily Jagran",
+      "title": "A last minute power outage didn't stop holiday cheer and food bank donations in Corner Brook - Yahoo News Canada",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9lclQwYnFHZ1B5RHdYVXA3Yk5jbHFzaS1UYmd2ZXRwTEhKY3MyMU44Vms5eUZVZUduT2NDZl9sWWZzSFV6VFF1Zl9aYzlGTktad1dTSk1VRXUxWC1SWWZtQ1RXbFg4dHlfd2U1T2N3MEg2cWdfU3d2RGFaNA?oc=5",
+      "summary": "A last minute power outage didn't stop holiday cheer and food bank donations in Corner Brook Yahoo News Canada",
+      "published": "2026-12-04T18:10:28+00:00",
+      "source": "Yahoo News Canada",
       "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
+      "country": "Canada",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
     },
     {
       "title": "Power outage at Rock Island Arsenal leaves Government Bridge stuck open - KWQC",
@@ -78,6 +121,17 @@
       "summary": "Power outage at Rock Island Arsenal leaves Government Bridge stuck open KWQC",
       "published": "2026-12-04T16:45:00+00:00",
       "source": "KWQC",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Boulemane Province: Nine-hour power outage puts more than half the population to the test this Sunday - Fes News Media",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOazVyUERCMGlWU1hfdW1hS1hqY1g3QVB2QlVoZUVBU1haYjByQTAtUGhhLVBSQUZfZTJJZ0tGMUNyZkMzWGdzLUNTSXdBZ2VMc3gzaHJnaFZJSHR0TlpiMk84Nm1iYWtyOHNBenR4TlZ3S05LRzFJRHBMZVJkSGd5amZQSG8xdlMxWmgw?oc=5",
+      "summary": "Boulemane Province: Nine-hour power outage puts more than half the population to the test this Sunday Fes News Media",
+      "published": "2026-12-04T16:30:46+00:00",
+      "source": "Fes News Media",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -106,13 +160,13 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "KPLC Announces Power Outages in Parts of Nairobi County on Saturday - Nairobi Leo",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHIxV1hiN2l2OTRra0xFMzBfQ0xUd0ZUTXl2VGdRVjZPaXgxTTJQYnNHb200QW01cWV6Q3cyT0JCemZva1pra1Y3WEJiQ1RjZnc3S0Q4WjVRNTRDbVZxZ0pyd1NYcnZweXROb1lOSGs1NHpJZDNfTjlJM3F4R0pJSm1jR1hnS05JTnMwRVI1d2NHSjJSdGpNcTJmLXBBTnVjVGw3d05ib3U5RVJ0YXFtMg?oc=5",
-      "summary": "KPLC Announces Power Outages in Parts of Nairobi County on Saturday Nairobi Leo",
-      "published": "2026-12-04T13:59:16+00:00",
-      "source": "Nairobi Leo",
-      "category": "Power outage",
-      "country": "Kenya",
+      "title": "TCN Announces Six-Hour Power Interruption In Parts Of Lagos For Maintenance - TVC News",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUWdaU00tbEtRUmczTE8zRzBwTzgzSnYxNUVPdVZsVC1QTUREdjhlME1iSVBicFFYNVp0MjJjS082cFZFUTVWb3FUSFR2bUlKR1Zjem0zNkxyUVZXbWJnaUVHV3JDYVdKUG0tRFl0TGdpTVBjeGpka2M4ajZNNjljaFlEOHlzT1hJcHVtWTNlRXRlUnZVRnY3bzdENVl1SWN6?oc=5",
+      "summary": "TCN Announces Six-Hour Power Interruption In Parts Of Lagos For Maintenance TVC News",
+      "published": "2026-12-04T14:22:00+00:00",
+      "source": "TVC News",
+      "category": "Planned interruption",
+      "country": "Nigeria",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
     },
@@ -128,35 +182,13 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Zimbabwe nears full year without power cuts - Herald.co.zw",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTXNxMUs3b2pDMzR5RmVSZE90aUhkck9OS2dxTkdwMlpMUm93QldHd1pFa2xoOU5BSFJKaVNVQ3V0Y2F1TmVYcTlHcE9aOGVQdXUxci1JRGw1UWdCQXdqZjdYQ2oxSkVVUU9GZG0xMUQ5TEZFLWZqRkhIbmZtQU50bg?oc=5",
-      "summary": "Zimbabwe nears full year without power cuts Herald.co.zw",
-      "published": "2026-12-04T12:29:25+00:00",
-      "source": "Herald.co.zw",
+      "title": "TCN announces 6-hour power outage in parts of Lagos - The Guardian Nigeria News",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRHhrd3JwOE5TMzlaX3V1Q0lvMXp4U3pGem5sajFhX2tldm1aSTg0em8xWWtCTFdMcTFBdnBHbGxYMWdiRE1MVTBZMnc5bW10S2xUT2NaR0ZsVkM5M1VLRThvZ3dfVkpMU3FqOGNqSVlkbmxjdC1mcFhRMncxZnFGSDkweHRvZw?oc=5",
+      "summary": "TCN announces 6-hour power outage in parts of Lagos The Guardian Nigeria News",
+      "published": "2026-12-04T12:28:13+00:00",
+      "source": "The Guardian Nigeria News",
       "category": "Power outage",
-      "country": "Zimbabwe",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "TANESCO announces power outage in parts of Dar es Salaam - Daily News",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOEdKXzRENWd1YVpBQlBhakVvdlVhRl9TNmpyUFhRc0Z2V1FmZjBXUllGRzZNaktsc3BmbjJmTzZ0SFpzMXhVLUJnN01kWFBUUWl5Um5oQlptOW9wZnJlSHV5RmU4ZVVoTGJ2eGZMY0xodW1nTVVweXVSVl9yS3g0MXVfd2Y3bC03?oc=5",
-      "summary": "TANESCO announces power outage in parts of Dar es Salaam Daily News",
-      "published": "2026-12-04T12:17:21+00:00",
-      "source": "Daily News",
-      "category": "Power outage",
-      "country": "Tanzania",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "Chennai Power Cut On Dec 5: TANGEDCO Announces 5-Hour Electricity Outage On Saturday; Check Affected Areas And Time - The Daily Jagran",
-      "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQZFNONlg4eUFmWDBnVEF1SThpYVZRTVJEU0lTdWNfc0lqYkRURExIV21ETVktQ3lEZTVZRmF0bkZYSEVZMUszXzRRNnRHQkhlQ2p2X3pRVmNYZUFZYXhqT3hBNGt4UEJ3Y0RuNWh5WEtaMHFTbzRQdzZZVEhydXRMV0J1Q1haUTdtOFh6N3FYS1lrVjJnYllMQ18tanhkZ0tfWER2OHBJN2RyRkhOMjZremhuazhPMF9IV3BmYTF0NzRoS3NBTmdlbU9aNTRaR1hLc1hDWTNyLW5YQTNnUEVXR1JmUmZ0Q1ZyYmhpZXVadFlVN2E2WnfSAfwBQVVfeXFMUDl0R0otem5wck5mT3dHRTFESE5YdjV3NXZxWmdWU21oVldtTUtneDlaZ095TTVrUnBISURqVldBaWZqRzVzajBUd2RJNk5qT1JIMTlMZVhPUmR4RGJuT1hDVXNCcDg2cmNhVVZ5eHJpNUh3TndITC13WVRjYkJaQ191R3lVZktyNjE1ZUdLM0l1R0xJSTBpX1JscnZuc1pSdDdMMTJ5ZGhtcDJHZlROSXNJVUFGMHk2bGN3cjZXbVZmMldtbUFFMWRKRzg4bUhIZ3VpOU1jVXA3b3BiV0tNaGJxZFpzR0V6Q01LMGp0Vjd5UXdXaEhyeTdhaXZf?oc=5",
-      "summary": "Chennai Power Cut On Dec 5: TANGEDCO Announces 5-Hour Electricity Outage On Saturday; Check Affected Areas And Time The Daily Jagran",
-      "published": "2026-12-04T10:40:00+00:00",
-      "source": "The Daily Jagran",
-      "category": "Power outage",
-      "country": "India",
+      "country": "Nigeria",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
     },
@@ -170,17 +202,6 @@
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Zimbabwe Load Shedding Falls to Near Zero - 263Chat",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBIWUY5cnZwc1pKZ2NxcXNfYkdYdlhtVlN2Tkc2X0pnSkY1NmowRldqcklRN3h2S2NRdFhyVGhFRlZpbFk3VVU2bHltZlhSSjNIYVBWdzF6dmM2YkZwTy1DRE15RWdFT0R0NXIyY3Y5NjR6Z2tQ?oc=5",
-      "summary": "Zimbabwe Load Shedding Falls to Near Zero 263Chat",
-      "published": "2026-12-04T09:31:09+00:00",
-      "source": "263Chat",
-      "category": "Load shedding",
-      "country": "Zimbabwe",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
     },
     {
       "title": "Six-hour power outage tomorrow in Mitrovica, KEDS: Technical works being carried out - Bota Sot",
@@ -326,6 +347,28 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Parkway food pantry seeks donations after power outage forced it to discard food - KMOV",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSjl5MnFMMXdFc1dQeE1NZy1mSFJ5amxzSlZLZDk5VGE0a3VmamlzM2p0eHo2TVBMYTZFZEFzZEhGWjBhbl9oUXBNR19oVnlQYUo0UEFJYjVUZnVybDUtd1ljQ0Z4Zl92V2RaTF9Wc3prUm5xSGdwOU4wbDl1RDVraDNpaExxNkwyUjBwM3E5dF9xOGVmSWZvaDQxSk9KYng1YmpfSU91N1h2d2thUkJhU0hadmZ3S2NSdW12Ump4UTg?oc=5",
+      "summary": "Parkway food pantry seeks donations after power outage forced it to discard food KMOV",
+      "published": "2026-12-03T21:55:00+00:00",
+      "source": "KMOV",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Power goes out during hearing on energy supply failures. - Canal Solar",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1FT09pNG5FWjNZYmpjZlpZQTZLN1JINkRGMjY5WlctRXo2ZWY5YmVlY3QxcEZidWFqeXJIaEZPN1d2ZnFwOXhkOUxZbWViTzhsNHhNbVoyWV9wb2kxLXFRRUp1TUxJTkEwdVItZ3dpTGt1NGJqcVczVDFrYw?oc=5",
+      "summary": "Power goes out during hearing on energy supply failures. Canal Solar",
+      "published": "2026-12-03T21:23:04+00:00",
+      "source": "Canal Solar",
+      "category": "Electricity news",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Lagos Power Restoration Will Add 350MW -FG - https://thefact.ng/",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5Pbml4bkpqWkw1N3gzRWZnR0NocWNnV2ZEdW9DSjJjdEdLQzY4Ym95ZU8tVUF2SWdOVEFhejhsc2d3SXMyVUhZQ0NxRXZUdVVwcUdRYjlpM3NzMmNzeDZxMmh2MDZqZklSYUs2eUtn?oc=5",
       "summary": "Lagos Power Restoration Will Add 350MW -FG https://thefact.ng/",
@@ -337,11 +380,22 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "GN declares territorial state of emergency to deal with Rankin Inlet power outage - Nunatsiaq News",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUE2NVlDbGpQUGdkNWp2U2dJU0JDWHFNb3hkWC1xSlhaSVVlNmRPeDJxdF8xdFBGX1RLWW1fZW9CeHNhSEZSbXJKbjVKOUpydXpPT3ZSTEt6dGs3dDlFdWhnbXlZNXgweXIxZlVIak9Ba1ZONEF5b2FHWFozaEJ4aWlWTm5GS1BvVGRDaG95R2pUTHhMNGh6OXZZUmN4SE5FMkV3N1Q0UUJMT0paNUxQVW1NS1hxdVhOSkEycA?oc=5",
-      "summary": "GN declares territorial state of emergency to deal with Rankin Inlet power outage Nunatsiaq News",
-      "published": "2026-12-03T18:11:00+00:00",
-      "source": "Nunatsiaq News",
+      "title": "ABU Announces Planned Power Outage On 132kV Kaduna–Zaria Transmission Line - Education Monitor News",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdGJSUFVCODZ5blR3eS1VZW0yR29mU3Z6RDdEYW9walN2RFdpT21QOWNUVHpucjRhVmpQaUk4S3RCdUZiV01lbHJsaGIzeVhIU0xaa1RHSUlTU08ySlp5Q3dSNlRmSk9PWFVrSGhCTGVGNVRmVTRSWGVoSEczMFc3amt1Q1Npd1c3S2Z0MzhrODdtRnhaRGpUUkVaNzVBd3BkMEdBVnp4QzVTMmU1?oc=5",
+      "summary": "ABU Announces Planned Power Outage On 132kV Kaduna–Zaria Transmission Line Education Monitor News",
+      "published": "2026-12-03T20:37:59+00:00",
+      "source": "Education Monitor News",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Nunavut declares state of emergency in Rankin Inlet over power outages - CTV News",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOMDl1SzlST3o5dld1SXFTRktaLW9US3FFMllldGFzU3F3N2NlaEM2dF9tNk5Vd1I2SC1hanNzNTNpVjZJUTVNUDhEMmZyRTl1dmxGeUVYd2lIYjVoNWNEd2NaQ1VxNzNCWGJpYUlndVhHQWZ0SDVVRC1yd0x3dEV3TDdvN3BlMmQ4cWZVYkpiVGhTVFc1T19NaXF5SndRcnNudU5TZUpERmZpQllnN1E?oc=5",
+      "summary": "Nunavut declares state of emergency in Rankin Inlet over power outages CTV News",
+      "published": "2026-12-03T19:54:17+00:00",
+      "source": "CTV News",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -353,17 +407,6 @@
       "summary": "NV Energy gives additional details about midtown Reno power outage KOLO | 8 News Now",
       "published": "2026-12-03T18:01:22+00:00",
       "source": "KOLO | 8 News Now",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Tamil Nadu Power Cut On December 4: TANGEDCO Announces Shutdown On Friday; Check List Of Affected Areas - The Daily Jagran",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQTGVUUzFXRk9GdFNQWC1VWVR4SkVjX3h5aF80ZTI2cDdTMkNuMDFpVHZWM05PbE1IRmJjZnlxRnV1bVZvWkd1RUdGcmtyXzYwTmJtd3BPS3JVZHpRc1hCWl8wTWZnZGRGa3NEb3NUZks1S1l2MW1RUWdkVWJZTF9CSS1mb2FKRU5zVERRWDRSdmczMGhvRUp2YjB4NVo1X2gyMFgwQXduTEJpeUZCNTNGNzgwNnprV3B2dGljdWRobnN2dU9odDJtSDczak50bFRQaEpoLWFhZUt5bUZDbU1kcTlpZ2x2N03SAe4BQVVfeXFMUEM4ZUFqV1FaWHo0SXZDVllLYnN3Mjh3dUNOUEFzVXFCRWQ5eXhSQTg2akhiVmJaZnRpeHFMZ0lXcVN6WDZVOUw4VHFBQVVvcnZldU92TGt3UTYyUVNpX3ZyNlo0aVBmRWxQLXJuUlBIUktxY2dQcHFiT084TEg0djVIREdxSDZTclZudm9WcTE3MkQ4RUFfbHJ1Vkd4OVljblBXbHc2UTdvOThoeFR2MnEtUjUtb2VMdzItNHB1TG1vN05ONkdySVpsdHQtY1hTbXlYSkxzR2dwVms1ZnhhekdVZllXQXZVSlJ5NG5MZw?oc=5",
-      "summary": "Tamil Nadu Power Cut On December 4: TANGEDCO Announces Shutdown On Friday; Check List Of Affected Areas The Daily Jagran",
-      "published": "2026-12-03T17:14:00+00:00",
-      "source": "The Daily Jagran",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -392,22 +435,22 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Kenya Power lists areas in 4 counties to face up to 9-hour blackout on Friday, December 4 - K24 Digital",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUzRyM3BReHJiLThnVi1sWmVCaHd6Xy1YbWRyZzdqdUZXMmYwS20tZUZ5OVVhS0F4VTRUVmdaZWphRHFHSHBib0VudWZza0pWVkFzR2hoT2ZoNklfTE1MMzJhdUdZYXdId0VhTVdOSTdrX1ZxTWV0WGh0VlE1WXFmaXdVdmRkTzNKMXpUTzRFTFpOeWNFR3N3MjE4N0NMY3pCdmJjaTRLUmRjdzJFTjdWSlQ3dw?oc=5",
-      "summary": "Kenya Power lists areas in 4 counties to face up to 9-hour blackout on Friday, December 4 K24 Digital",
-      "published": "2026-12-03T14:55:18+00:00",
-      "source": "K24 Digital",
-      "category": "Power outage",
-      "country": "Kenya",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
       "title": "Over 20K Impacted By Mass Power Outage In Baltimore County - Patch",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbWZpZmxEZ3NNcml0VHlsVDgwVDdtRTZLMTVHY0NmS1ZUTnhROEkzei1UM0VPWVhmNFhJbnBQVHZKTFV5T3RHYjJoQmg3SGFkLUJNYTVMNUx0Z0F4Yi0tVUhwd3ZTZlZQTVBkSnIwdlVVRUNod1oyNlMwN0ZKM3JvRXFLRU5YWW9taVRUYVJXd9IBqAFBVV95cUxOUTdwcU1zTk1wb1o3YzVFVXNEODlrV00wQ3ZGdkJDOEhzcGtPQXlpclVXOVRfMWZmZm4zcHhGTkVHY2pCLVIwLUhNdEhzdnNTTWk0eEZjVDZVRWJfYU1taFVHX3dON1Y3UVpSX184LWpuaUZNY0ZoZ29CUVhJbVdKNklVWEJWSlUtcENjdFBWQXlQVmU2dGNtakZ0RUVqVlhEQkVxQjdtYVk?oc=5",
       "summary": "Over 20K Impacted By Mass Power Outage In Baltimore County Patch",
       "published": "2026-12-03T14:44:12+00:00",
       "source": "Patch",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "BGE: Wildlife likely behind Baltimore County power outage affecting 35K customers - Yahoo",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTFQ4aVBCWkpoMnVMUlZtLU1UalB4bkNkZDM3bGFGX2tWS0o1Zk1YeTJJX3JvZ3BLaFFYUkNxVE5SLU0xTmNXZG5GMFFLdTBXM2VZRVdodGdhYllrRVBENFNhNnBHVmdpZ2tVSF9mS0QxeWZNR1J2MlBJZHFaQjQxUHRlRVJVX3EwbE1oR3pHdzdZX2c?oc=5",
+      "summary": "BGE: Wildlife likely behind Baltimore County power outage affecting 35K customers Yahoo",
+      "published": "2026-12-03T14:32:00+00:00",
+      "source": "Yahoo",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -469,12 +512,12 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power outage at the Beaver Valley Mall closes Center at the Mall until further notice - Beaver County Radio",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYU1pZXV0ZlNwTFlsZjJncjdCVk9LeGFPSldyYkpzZXVvS2VNZkJOenVPY1lSTUFweE5McWFDWmRqYklKQXlYczRNRndkU2NPSTkxN053akxubkk3a3pTQmJOYklFWXBqcmdvTGJhc3FqOHpESTZvZ0xCVmhyYnJ1cHZmNVB5NnlLNDdaOGpIVldBM1RRcEx0R0V1VlkyWFFWekdTTXRhdDZlOUtCekthR0F3SVVuanVOSUg4b2NB?oc=5",
-      "summary": "Power outage at the Beaver Valley Mall closes Center at the Mall until further notice Beaver County Radio",
-      "published": "2026-12-03T12:10:41+00:00",
-      "source": "Beaver County Radio",
-      "category": "Power outage",
+      "title": "Ekurhuleni power restoration underway after lightning strike hits Mapleton pump station - EWN",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZF9qZVZxeHdCclJkWldnVklyTUFOUlJQdksyNDB5WkdMaWs0cWs2Wmg3Ul9KV3JoU0tKRmxkLWR3dHozZTFlSVlvYWJPS211Y3IzdTJ6Z0RIMURTLVVmVVk4ZENJWk5YYm5PTHg4UUZVTk5zU3FZRzJLUVVRZFNja1JJU0c2WWs2X1I2d2J4XzhKOXNSa0hWOEk3LVJKUGQtQ01zUXZodzJLVEpHS0FkMTB3?oc=5",
+      "summary": "Ekurhuleni power restoration underway after lightning strike hits Mapleton pump station EWN",
+      "published": "2026-12-03T10:36:03+00:00",
+      "source": "EWN",
+      "category": "Electricity restoration",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
@@ -502,6 +545,28 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Ventersdorp faces prolonged power outage on December 3 - The Citizen",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMzFPdG9xZ3h3UExMUXVxSm1NZ1lyaGtZOW1JVGJBYUlzZlN3bUgtcjlPVndmYmtRVHdIa2VPZ09fbGJVOTBRQkU0SFFfOGJYZkZXRnJlUUZOelhtU3VJRjZrWHcyNXVJOVM3SEJqUldFZFRYa0t3cjE2TmxTZXZna05kaEI1VXJDQjR0Q1I1WWZRazI0b1N6d3RvTW0zTkFscVNXY3F3Z1F2YWw2OXo4dFlKWHFzSF96NXc?oc=5",
+      "summary": "Ventersdorp faces prolonged power outage on December 3 The Citizen",
+      "published": "2026-12-03T09:30:15+00:00",
+      "source": "The Citizen",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Vitia presents new hospital logos as Mitrovica family medicine centre suspends services over power outage - Nacionale",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTzMxZFBuNUptakVHcUJiZEd2bU5UZk1leGVQaUJPRGZyT0tydGFTaWZNc09nS1hkSXg0VmdQYlo4a0NaUjZVT1JmUjU0ZWxKVUROd2o1NFFOaWNOb09HUGRONl9SalJYWGlNTTdfSTREcnlYYndQblNXOWJ3RGVRcFU3QUZiVkpjcjdJbkw0UTI1MGpRMjJsaUZsalhpYXYzV0w0VjRZWQ?oc=5",
+      "summary": "Vitia presents new hospital logos as Mitrovica family medicine centre suspends services over power outage Nacionale",
+      "published": "2026-12-03T08:39:38+00:00",
+      "source": "Nacionale",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "UPDATED GPA releases updated load shedding schedule through 8 am - guampdn.com",
       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWGpZdzlLQ0twZWRfVnNWbTR2eHQ1TEswMDU1OTVocjBPcG9XTm9vR182TkxaejNvZUEwZG5ldl9yWW45UWU4c1ZobDZqX1NrbXhtZ2lXeXoxSktod1dKVFA1SkZrRDBTQzd5RXY2RGZvekFWdU5ORTVGZmFRWXpkZGdrQUY0VTlaWjB6NUtYdWttaXZYcTlDbTNKOGI5ZlhHZWh4OG43a1RtQnJJWC1uY09xRTNIYUZoRmN1bF81bkpCSlJzSnRDWDNsYWh0dVktZzNyM3A3Zw?oc=5",
       "summary": "UPDATED GPA releases updated load shedding schedule through 8 am guampdn.com",
@@ -518,6 +583,17 @@
       "summary": "Opinion cartoon: Power outage Jacksonville Journal-Courier",
       "published": "2026-12-03T06:26:54+00:00",
       "source": "Jacksonville Journal-Courier",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Power outage on December 3: how many hours there will be no electricity in Kyiv and where to check current schedules - Судово-юридична газета",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNdm4yNkIxX3pDNWdpemtmVEhfdGhKTG5hOENoc0RiZFdvUzVRSm9jaU1UcDc5bTlEbExvaGZqNmpGWE5FdjZDUTIwV3Jfbklnc1J2TWNsZ291UnE5aUtjcmFKTmEzT2t0aGxNM2dZdXJsZWRoYk8xRmtFUC1UcG9xcXNvQ21DN2VHMktlYjRwWndHLXViWm1ZMFBUNkpsQmpyY0hqRW4zd2ZxdFBXUlhTN19XdEVDQWVQZjJnY01BVlhxLUZzOFY1VjBCdmVNU3VLR2I0QlFUZ0UySUxHSEZibHRR?oc=5",
+      "summary": "Power outage on December 3: how many hours there will be no electricity in Kyiv and where to check current schedules Судово-юридична газета",
+      "published": "2026-12-03T06:12:00+00:00",
+      "source": "Судово-юридична газета",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -601,22 +677,22 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Rankin Inlet, Nunavut, facing yet another power outage - Yahoo News Canada",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1qUnFLTmdUd3RiTmQ5MEVrbTdIb0RwVnFzZ3YtTUxzY3M2NE40RmU3RzNKNWk1TTR4cXRMZXhMOUN3NmxPNThOVUZVcV9IcEJpY08xYUVMb0E2WVljN1VmQnlJblNGUGs5N1h3WThlRDlXaVJ4QUIyeXJRM2g?oc=5",
+      "summary": "Rankin Inlet, Nunavut, facing yet another power outage Yahoo News Canada",
+      "published": "2026-12-02T21:13:51+00:00",
+      "source": "Yahoo News Canada",
+      "category": "Power outage",
+      "country": "Canada",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
       "title": "UW Health’s East State Street clinic closed Wednesday after power outage - MyStateline",
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9POHQ2ZTZmZVlxZWdySmxINHVhSkoxSVVNbW1LeHBFLW1EMWFqVnU3emZlQnAyWkcyQXFYSDg3UHQzb08wRXBIa2hHYy1kRmllOV9FTzduZWotc3RnRXN1VUgwVjBCMWlpTzNEb3hlZmFKb3R1d0RxZEJfWFRlS0HSAYQBQVVfeXFMT05PeXR5ZUVQeThzaFVaMDdnbW01bWdMdTdVcW1DSU92Um9uc2VuWnBWMjk3c2V1SzAxM3J4YVdrSzZia0ZjazlSay0zMXFnWGRkWklEbmJqMHBtbnB2NUMwRU4tY3pUOThJbzRpZDA1UzF1cHYzR3prWFI5Z01ueWdfbEIt?oc=5",
       "summary": "UW Health’s East State Street clinic closed Wednesday after power outage MyStateline",
       "published": "2026-12-02T20:22:29+00:00",
       "source": "MyStateline",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "UW Health’s East State Street clinic closed Wednesday after power outage - Yahoo",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNGhyc0EtdUlHeTZGMm5DSWNxdHVUVFBJM0ZhNXhlOVZyMUk5Z2dHaGs4NnhkYmppOEZWdmU0T3F3bm9TSnNWRHhWWHBfMFRGUTVTNk5VQlRDUXVnZEdyWHhhR0JYLWpxSmN2TGJXdXdVbC1BTDIzd0pxNlRRQU9RNkQ5Sm4?oc=5",
-      "summary": "UW Health’s East State Street clinic closed Wednesday after power outage Yahoo",
-      "published": "2026-12-02T20:22:29+00:00",
-      "source": "Yahoo",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -645,6 +721,17 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Hamlet still waiting on info from power corp. as Rankin Inlet braves day 5 of power outages - CBC",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOcDZWNXhrZUx6bVJ1akVSTWxTWExjM1FaQlFucm1NZDhPcXJ5d0U0b24wUThsM0k0bTc4UWNhblFHNHBjY3dDR2hNQlI2X0J5aWVHTmR5RVNoVFhLZEpEeHFuOHFwSzIyYUJ5S1FjbjdzRXEyMXhQVUlfN2RnTWpxU0hSTm9QS00ta1ZtVjNNd3RFejI1emVHeVNjaHZZZzJzdi1kN2phQ200Z1FiNnZOZUpXbFRUY1lxQjZVRzRiejdJb0ZRUnh3MGpOSzBoNmt5X0Zj?oc=5",
+      "summary": "Hamlet still waiting on info from power corp. as Rankin Inlet braves day 5 of power outages CBC",
+      "published": "2026-12-02T18:49:23+00:00",
+      "source": "CBC",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Shelby overnight power outage affects hundreds of customers - Shelby News Reporter",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYWVDd294Uk96bmNReVpEalQtR1Vla19WcTVfcDlEVThPRmIwMzdHaklDN3hfTEZtSnV6Ym5jWFREUEQwVDR6NnF0eExJWTJYSjhNZjduRWlzQjY4RzNCUVFScjRfeXJySWRzSWhTVXpHOUZrVC1oT1VrRUJMMG1LcTN5TEF3dw?oc=5",
       "summary": "Shelby overnight power outage affects hundreds of customers Shelby News Reporter",
@@ -667,17 +754,6 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power Outage Delays Nine Flights at Portland Jetport - Wisevoter",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcGhLekRxb0FRRzhOemRFQjlYcDJhQk9SOEhCcWRQV3hDaDNQcmN1NkJQUUVCYzZuaDk1SlZIazZmSkV1R0pxY1psakJkZnhCSFlIbWw1eEI4TmRNYmdjMUpVcnR6OFpCdFlkc0NGS1RJRzZJWS1zYmp0YnRRMTA5VzVnWjV2MjFMbHNqb3BMXzJvby1jd2RkZnpIV0NSX1RpZWlGV2ZR?oc=5",
-      "summary": "Power Outage Delays Nine Flights at Portland Jetport Wisevoter",
-      "published": "2026-12-02T16:29:51+00:00",
-      "source": "Wisevoter",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
       "title": "Power outage briefly delays several flights at Portland jetport - The Portland Press Herald",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONUUxQlNTQ1RvYlBUQ2tNLTFSRVZ1M0Z5Y1I5QU9JWlFmd2RyQ0RhUm12am9EbDV4RDZQUnlIaXJzMldHd1Q3NTZ6ZEN1NkxIRHhjWkllRHFabm1aOWZYLTBJTEgyVDg4V2RmN19lc0pfaGh2aGFVYXJEZXN5cW5IZHR6STJEdWRkZnJ0ZXlZdmJZTlB2allHNlk5YlpMNkNZdmxkNmFR?oc=5",
       "summary": "Power outage briefly delays several flights at Portland jetport The Portland Press Herald",
@@ -687,17 +763,6 @@
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Power cuts hit Karnataka assembly thrice, including during Priyank Kharge's speech; muddy water in washro - The Times of India",
-      "link": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQdEl1dFZ5MllmdEd1T18zbzBycFJnbVJjemVHNGotUDh0cC1icjhNTEtjb2loNnZmWGI4LThSNVZOVC0zVW9fQ1NVYjBMQVF0Mk1QejNvbE9tM1BLVUdoU3ZDd01ha3JMZ3FOOG45R1REVjNvTTZZbHB4OVdaN09yXzZWVmIzbjZLNUw2dmZFY21IQnVvb2RPTGt4a0l6MGNRRFV1cDRFNU9IZkdPZTNwcURuakJIY3gza2gyMzNhR1p5THduckhFWGlteFRNUnhBeFQ0bjNLQXQzYW5GRUZBYkNYLW91NzBmekVIUXdHbHAyV3RZQXQ0dWlrS2xpU1dOajJtS1JMTnJ0ZlBMdFYxQTZBamlWckJoTzJqSnRVdjJGZ0w1ZXgxeTRlaGlaVVVXamhmb0k3cFUyX1dPeXN3UHd4MG1JVE9GUWFTa1lkYWQ1NHPSAdgCQVVfeXFMTmFGLUtIUFBtcm9yMFV1ZU54bFd1dG0wQno5TzA2RGk1WmpXc3JMVE4xNVBQY2RvVmpuZjdKbWxPTzZCUzVMM1M3eThyeGFCNFlrUV9EYkRqZ2p4NnFLZEpHUWtWODh4OW9QUFhZZWVOVzFBWURXT3ptTWhOdXRDOTlFM1VUdTNRNXZPZWp6Njl3anU0SGlINWc0Nko4eEIxSTJoZWY3d2c2dXFDbndMelVYSXhHSTE2cF9xZFd0RllrckpHSTd2aXJfOVh5Q1B6aFFSSFhkWFI3WFNtUFc0QUY4RGdjcnM3YXpYcnVXTEtzdXJhT0JsT3hTbTVCalZLa2lKOEZFd1ZjR082aXpGd0k5SWVPc0VRNGRNTTRLemNBRi1RVFZ4dTJyaEdaOWl1NklHS3dGZmtfZkp2bWl2RXZFYndySTBUT0dPLUJsSVBWdnQ5bnZ5NTM?oc=5",
-      "summary": "Power cuts hit Karnataka assembly thrice, including during Priyank Kharge's speech; muddy water in washro The Times of India",
-      "published": "2026-12-02T15:18:00+00:00",
-      "source": "The Times of India",
-      "category": "Power outage",
-      "country": "India",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
     },
     {
       "title": "Thanksgiving power outage hits more than 1,400 residents in Gasconade County - Gasconade County Republican",
@@ -717,28 +782,6 @@
       "published": "2026-12-02T13:44:15+00:00",
       "source": "TechRadar",
       "category": "Electricity news",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Power outage affecting key parts of Lawrenceville - Atlanta News First",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQT01EY2duMG9GN0c0dVZfaUpKbHBrOElqUUdmcmlOc2xlZExlc05DYnA0RlpvUmpneVlUbnE3STZNNzZJLUtHcjFIWF84QzFGUzl4YzRma1Z1R1VKR05CMkRGR1BwOG9hcU9jOFB3Y2ljRDI5MXJKMTAzbkdKS0hCQmxrSksyY0RpX1NDdHBsNHl1eWNWWlE?oc=5",
-      "summary": "Power outage affecting key parts of Lawrenceville Atlanta News First",
-      "published": "2026-12-02T13:28:00+00:00",
-      "source": "Atlanta News First",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Portland Jetport flight departures delayed due to power outage - NewsBreak: Local News & Alerts",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOR3NqZ2lkZl9iQUF3QlhtdnFvdW1qWU5VYUJKWS0yT0h0cG1JNkpXQXNrSndtWF9fcTQ0THRIM25BM3ZzT0EyMlBTU25POWx0M2hOU3FrWnUyM3ItaVJlS01Lbk9mYmw1ZDJOSzF4MDdtOWtnN0x1MUhrT21PZDloWUROWFQ0Vml5RnhUblZfb0FZaDA1dFpXVmFzU054bmpEZGZJZmVzdENGam1lOWYzME9ReUtfTGl6ZzllNlhTMnFoLUlDTWc?oc=5",
-      "summary": "Portland Jetport flight departures delayed due to power outage NewsBreak: Local News & Alerts",
-      "published": "2026-12-02T13:19:11+00:00",
-      "source": "NewsBreak: Local News & Alerts",
-      "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
@@ -810,28 +853,6 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power outage paralyses Ruwa - NewsDay Zimbabwe",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Nc1ZqM3daUWQtWTBpQkdJY3YycnZ0LXl4TnVIZFRxaUl3WlcyOHF1RjJJWXVmNjFzRFJQaFNGZWNCam0zRG9uZk5WQk9DbUNxSXBnYXFERmlBQWd5Uk83MV93dU9LMEpn?oc=5",
-      "summary": "Power outage paralyses Ruwa NewsDay Zimbabwe",
-      "published": "2026-12-02T11:32:57+00:00",
-      "source": "NewsDay Zimbabwe",
-      "category": "Power outage",
-      "country": "Zimbabwe",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "Power outage delays departing flights at Portland Jetport - NewsBreak: Local News & Alerts",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOWd5bXNwRlN6U05Wam13c1UzTkRvRHhhSXZPd3E5SUhnWGUwYmhjMkhMTUpPTDFfS3FwNmZ6UUZZdGp5NWRtSmVvY2ZwSFJVX1RObnA3X1RPY0hLZjFGeUJZSkdyY2RnRE90dXpjY1JhQTZ1ZEJrZkR1azI2M00xUkNWM2dsbW5uOUlCT1UySURRc09RN2w0R2wwbFJrNlFGekM4dS1pSmtQVEh1TEZGazJBQjhvU1VGcG03SnlJMA?oc=5",
-      "summary": "Power outage delays departing flights at Portland Jetport NewsBreak: Local News & Alerts",
-      "published": "2026-12-02T11:23:02+00:00",
-      "source": "NewsBreak: Local News & Alerts",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
       "title": "Power outage delays departing flights at Portland Jetport - newscentermaine.com",
       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRzdvVnBPdkU2WHFQckZkeFJpWU8wMDJXUDBENUNJY1RORWJjOTRNR1ZsVHpNUzZjbFlPSWREa20zdWU4NC03bk9vWThsUG9qbzROMmVBaWRaMlVaQUxCWGxHTzFnNk1EeWlsdC0tbUk0SE84TnVnU1JTQlVJT2pEc1JscnZaU0R2M2JiSlhoQ1hGd3hmQjFKa0JYenhlV3ZyZmNnS1BrNjE4UTVTTXl5MUxhSDBUMkFXdF9rUm4yRVJyR2FWN2ZHanNOMThPWGw5Tno3WnFPNjZUdw?oc=5",
       "summary": "Power outage delays departing flights at Portland Jetport newscentermaine.com",
@@ -852,6 +873,17 @@
       "country": "Ghana",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "SA Airports Prepare For Nearly Four Million Festive Travellers After OR Tambo Power Outage - African Times",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdklMWXRqWFdXLUtLdjNocU1SY082ajVid1c0WVlSZFBJRjNuMHlDeV9CczhGMldBY01OdWgyVWF3dXdJcWhqWWgxMXJyd0ZLNWlyalBTMHktazJUM21NaWZDQkZaQWViR3hQYS1qUXJiRWhxbEl3YVhwYWpWekRieXFCdXZxejhBNFpoekFMbEJOVE9UZHZ2V0U1QnI0QnR4VVlVRVF2RG1PZWVTMEZwWFBtSk1kSHc?oc=5",
+      "summary": "SA Airports Prepare For Nearly Four Million Festive Travellers After OR Tambo Power Outage African Times",
+      "published": "2026-12-02T08:15:33+00:00",
+      "source": "African Times",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
     },
     {
       "title": "Ghana power deficit denied as electricity exports are cut - NewsGhana",
@@ -882,17 +914,6 @@
       "published": "2026-12-02T06:10:07+00:00",
       "source": "openPR.com",
       "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Govt promises no load shedding in 2027 despite Kariba water cut - Pindula News",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNXJTZFBYZXRqV24tblgwR3AyZkRpQWVoYldPWkdENlJXVXZ5TjFWem9rQ3pLSUNBUllwalVlb1dfc3B6ZjlQeG1kTU5vRVg0UUVOQUFhamxtOW9xTGVMWk5VUFRWLW1oUG1FbkFiSV96bmF1V2loZGU1dDBjTVV5OVlfVE5LZzVwX09NYnVtd1U0OWFSNTlqZ0otd2ZzLW0yNmVpNQ?oc=5",
-      "summary": "Govt promises no load shedding in 2027 despite Kariba water cut Pindula News",
-      "published": "2026-12-02T06:10:06+00:00",
-      "source": "Pindula News",
-      "category": "Load shedding",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
@@ -1008,11 +1029,11 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power outage slated for Green Hill area - timesdaily.com",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRWJHOUxFdTdlZEdXSHdfRDM0VzZZSVlUdGVJVl9ramRvMjVPdUhtcG1Qcl9pS3RrMkdQNlZSUEYxMUdYWTJIZ0hVbGJpSTFUbjUtcUI4Z1RTbDBHWDZMSElCcjREUGhmLUw2c0NQT2JucnpqZ1ZEdW1OS09BLTU5dTBVNlpyQk9EbFVWWFN4TkZ5Qk5VQU90dmlVYzcyV1Z5T21GRGdwSVZGMnJLaDR4ME1OcTNsMVVLbklkbVFtWVdqTHE0cHc?oc=5",
-      "summary": "Power outage slated for Green Hill area timesdaily.com",
-      "published": "2026-12-01T21:30:00+00:00",
-      "source": "timesdaily.com",
+      "title": "Thousands affected by power outages in New Brunswick and Nova Scotia due to strong winds - arabcanadanews.ca",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaFhHR0V4MVV3dk56WFZKbi1fd0lRTzE4Y1ZTN3o1VVpJZXNLTDNORTB6Q3RJLWdyMjV0ZEhKU0pjeDJvVXBldi1PNF84ZnFlRjV5VVV6XzU5d1lTZ2lPb1FGcHd2LXA1VnprMmlpMTVwS3ExaW1tUE9BLUJWZV9JcVpsMzY3Vm9JU0hTUG01X0hXNWg1Ui05RDlxQzBQZW1MMnVHWlM5V290bkZNNkRSdG1pMUFYR1MwZ1Y3VngxcUZCNTg?oc=5",
+      "summary": "Thousands affected by power outages in New Brunswick and Nova Scotia due to strong winds arabcanadanews.ca",
+      "published": "2026-12-01T21:25:48+00:00",
+      "source": "arabcanadanews.ca",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1041,22 +1062,11 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Kenya Power lists parts of 5 counties to experience power interruptions on Wednesday, December 2 - K24 Digital",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVzhaT255UUxfQTQ5cGR5ZUtDYldaYnVIVGJDZzZLeHFxWWFJdDMyc2Q5eHYyME8xMDdKRFNJZW4yb0dBUVBrVzV4ODdCN0lTQjZFZXAxQU1QQmFneWctRnRNNVdVN2hvc2M3NXl2MnkySmY3TWUyTFM1MkxZV3RvS25iTTA5T2FXcldYclhmUnQ3ZG10Ynd0M1FxQ0VENmpYRkhscEQ1eHIwR1hRSzRkTWpJZWNQZEhvMUgxMw?oc=5",
-      "summary": "Kenya Power lists parts of 5 counties to experience power interruptions on Wednesday, December 2 K24 Digital",
-      "published": "2026-12-01T18:36:22+00:00",
-      "source": "K24 Digital",
-      "category": "Electricity news",
-      "country": "Kenya",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "Power outage affects more than 2,000 in Lauderdale County - FOX Carolina News",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdjhoVVNyTjVxdW9lQ1lrZEotd3pvTzB6dFZ5cHBDRDd1TjIxeWJ5VUJEMXJ5eVB2eXlsNWRhUGxSckhjdnhoZFZtVUNQSFAtc0NsdnZwWVA3bkl3eDl2T281MnA3OTZpaG41QzEwd2tUM09tZVFJMnZhZXBsdnd1ZDlhU0VjTXRUb1lwZWY0YUQzRWV4UVZWOGxiSXBuSmJM?oc=5",
-      "summary": "Power outage affects more than 2,000 in Lauderdale County FOX Carolina News",
-      "published": "2026-12-01T18:11:00+00:00",
-      "source": "FOX Carolina News",
+      "title": "AEP reveals cause of power outage that prompted Kaffie Middle School's early release - Yahoo",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPSVVMQkdXT1dSYXZ2Q1F1WHBVamRBa0NheHBlMUxlRkpES0djWWZhSzEtY0Z3cldPQkYxbkpaRXJhTGJYTVN2UzZYWVhJT2pfeVJOVXp6TWV2bkFhSnlVWVNJRzJITXdTY3VJQzBLaXFxVDlFa0FuNTN5Y002Zm0weldydUhaZw?oc=5",
+      "summary": "AEP reveals cause of power outage that prompted Kaffie Middle School's early release Yahoo",
+      "published": "2026-12-01T19:43:45+00:00",
+      "source": "Yahoo",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1068,6 +1078,17 @@
       "summary": "Power outage affects more than 2,000 in Lauderdale County WTVG",
       "published": "2026-12-01T18:11:00+00:00",
       "source": "WTVG",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Power outage affects more than 2,000 in Lauderdale County - FOX Carolina News",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdjhoVVNyTjVxdW9lQ1lrZEotd3pvTzB6dFZ5cHBDRDd1TjIxeWJ5VUJEMXJ5eVB2eXlsNWRhUGxSckhjdnhoZFZtVUNQSFAtc0NsdnZwWVA3bkl3eDl2T281MnA3OTZpaG41QzEwd2tUM09tZVFJMnZhZXBsdnd1ZDlhU0VjTXRUb1lwZWY0YUQzRWV4UVZWOGxiSXBuSmJM?oc=5",
+      "summary": "Power outage affects more than 2,000 in Lauderdale County FOX Carolina News",
+      "published": "2026-12-01T18:11:00+00:00",
+      "source": "FOX Carolina News",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1173,6 +1194,17 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "OR Tambo power outage investigated as festive season travel rush approaches - TimesLIVE",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPM25Qd2hDd1hSZ3g1eTZaakhmTEExUGhVRDZ1bmFWTjkxeHRZQ0p3eWc5b09VZGdSRHYwWFNpTnY5Y3hPWlg4VFVqZ3dnTEtFUThSY0RPNzQ3QUlKOFVBV1dNY3NENjJyNnMyQy1jMGp6VmtXdTRTanJwOFVKaW1leTFETWZ4Z3gwd0J4QVNPQVgxaFNUTi0wcFItZ1B3RnpPQ2diaUFBWkI1MEtlaVY5M3FsRUxuWjJzcnI2ano1aWxwMzR1Ui1FUU9ydG0xdw?oc=5",
+      "summary": "OR Tambo power outage investigated as festive season travel rush approaches TimesLIVE",
+      "published": "2026-12-01T16:58:38+00:00",
+      "source": "TimesLIVE",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "MSP experiences power outage Tuesday morning - Valley News Live",
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRHBDbUVRRjBpcUZldlRnTGo4ODhhWnhsUWJqRE01Skh1MURYQ3A2NnNDaWdXSE9aWUI3Y1BqZkxnd2otY2lHelh6SXYwb2JHUGx0cVcwTVhYV1BtMXRTTDFOV0dEX3RQNTRFVnl1VFROTEpWUnZIRVlCZVNjck53UjZiUE5Ea0lubzBSdFBrLXjSAaQBQVVfeXFMTWFub1JQV1ZBQmNVOFVmMXV5b0JkSU1HSVVnWnFtOVJETlZQRHdVUDJNUGFRSlVTOVdIUXhvcUNlWERuUFRSLXhSbmVtd0lkdzlIMUxlMmdRRmxZY2hMWndlakFfX3Q3alFyYWxJUkV4WU84QUdIdTh3UEtlaFA1Vk5nTnRBZVB6NzlhMzJReUQ4b2t2MTIyTkN2QW9sOFFjUXBhU3I?oc=5",
       "summary": "MSP experiences power outage Tuesday morning Valley News Live",
@@ -1189,39 +1221,6 @@
       "summary": "Turkey Day event aids power outage victims mtairynews.com",
       "published": "2026-12-01T16:14:00+00:00",
       "source": "mtairynews.com",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Turkey Day event aids power outage victims - The Daily Reflector",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNa3luTkNMWE5IeVh1NERiV0x1ZUdDT3gzZjBnNUItSWR3aGYydDFfXzF5a3RxaGtzV210NEhPVFJNNll6LUZ4LXIxZE50LTZhdnhBTnE5aGNzMDNDdnNLUFVJQ0lnekR3VXkwT3ZLeEN2ZGUxLVEtY3VnVV9aZWh3ck5HMnBlcEtHVDhwQnRVNmQzaG9mWHhvUENzYkk1RlhjLXBPNHE0bUFMQmQwMjdmMmhSQTc2dUQ2azRDYjMyLVZQalM3cEE?oc=5",
-      "summary": "Turkey Day event aids power outage victims The Daily Reflector",
-      "published": "2026-12-01T16:14:00+00:00",
-      "source": "The Daily Reflector",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Power Outage Hits Minneapolis Airport Delta Counters - Wisevoter",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRjIwa182U1hYcUFwNGZHRmRyT19GNFRrV1g4a3pOZE0zMHIyTDBvSC1ENDdhSHV1NEZrLXFWTk5Cc1BTZUJ2NHJiQThzbEMxdFVNLVJ2SjQzOG0xSWRMLVZGaTFXck15UklUYUU0aUJfUFlFQTVvOFlsc1hIZlFiVm4wWVdOS2FNNUZOXzJVaUg4ZW54R0k2S1o1RWQxMWhZOVpmSF9ocw?oc=5",
-      "summary": "Power Outage Hits Minneapolis Airport Delta Counters Wisevoter",
-      "published": "2026-12-01T15:39:57+00:00",
-      "source": "Wisevoter",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Power outage affects about 4,200 Seattle City Light customers in Burien Monday - NewsBreak: Local News & Alerts",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQW5QMk4zWnZ4YVFWQ01lb0hiX2poLUVzR3Utd3RtaWlPSDRpSUw2VnotZldsZ2FqU1BqRWJRYVJrVkVTTkxyU1BmQ3FJRS1yUzZsSUJHLU12OXRNTGdMWGdYTzloYWZoUFpGQWp4SjN5OG94dkJ6Z0ljYktFUXpWcnkyU2c4MzJTXzNUZEtWTloxV0cyOVZkcndJU3FlbGwtSk5tUnJZcHdKWFZSWkREY3d3a2tZa0VIenRYdEpONFZMNHptOVJxeVY0VUNadFB2bm9MaE5fZUJsazdx?oc=5",
-      "summary": "Power outage affects about 4,200 Seattle City Light customers in Burien Monday NewsBreak: Local News & Alerts",
-      "published": "2026-12-01T14:51:58+00:00",
-      "source": "NewsBreak: Local News & Alerts",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1294,33 +1293,77 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "What a power outage could do to your Thanksgiving and how to keep your feast safe - Kentucky Today",
-      "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQRzY3Y3VyRTg0ZVh3a3Z6VjlmNDhZZWI3TElVMlVYS2NXUW5mZUpEcEpiS1ozU1d1NndGVFpoanBzN0FGaUVhUF9jemNJMFM4LVNzTWNoMFN4SVFCVk1KRHB3cjVhbTdVWTBxZTlxUXFGSmR2OWpEMUxqN1dQTEtPcUJMWWt4RFgyYmtMeXR5eUlrWDE2NU4yOV83QzN1eVN2WTBVZkF3VTlZZy16S2g2SUtlM0xpYkZvRXZUT3V0bWVCTUUyZ2cxTWZIeGpsMXJsSVNUaGdjSm01SklKbUprYVFpQUFGVkM3WFFoUEVZSVh5MUxodXVpcFF4V0NjREV1LXFiYk51MXl4akRaci1seGQ1STNkNG1FbzI0THBxMlRsZDQ?oc=5",
-      "summary": "What a power outage could do to your Thanksgiving and how to keep your feast safe Kentucky Today",
-      "published": "2026-12-01T07:34:57+00:00",
-      "source": "Kentucky Today",
+      "title": "Power outage delays Brown Mogotsi’s bail bid in Pretoria Magistrates Court - EWN",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQk9leGszMUFzT3dOb1cxZFBBcUhOZm9rZDA5UVNSV2h6UHU4bFB4djZ3R3BiRmJvYXc4T2tuVGFaNUFUT2hmM1hDYUd3alNDdGVKSlR1VlFGZmNpMjByRWcxUWs0R0plcTlmZWtzUkZDbkhmOVZoRUxkbnUwRU8zTV9mX2RQM1BtdGw4dVhlWUVlU3NfbFhfTWZvRDF3R2lodkVVRXpFeXhCTzQ?oc=5",
+      "summary": "Power outage delays Brown Mogotsi’s bail bid in Pretoria Magistrates Court EWN",
+      "published": "2026-12-01T10:03:19+00:00",
+      "source": "EWN",
+      "category": "Power outage",
+      "country": "South Africa",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Pretoria court hearings halted by transformer power outage - Sowetan",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZDk2QWtZWFVvRnJBVlV5VUR5RjdGakkxWE4zRVlXcFpjQUw2X3BRaWNZdTZycTU1RXhOUktCb21WTHUySTVWM2ItR1NfSExfWlR5SXpsdTRPZmJpSVJDYk9SRW9HclEzd1lIOFBycExPcnI5U0Z6bTAwTzZ1RGh0S05mNGx6V0xueEhFQXpyUHFDZ0gwYXlfMkxsUFg1ZU1DNzJF?oc=5",
+      "summary": "Pretoria court hearings halted by transformer power outage Sowetan",
+      "published": "2026-12-01T08:56:44+00:00",
+      "source": "Sowetan",
+      "category": "Power outage",
+      "country": "South Africa",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Power outage delays Mogotsi’s bail application until December 8 - IOL",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNTXVFdlZPZ0pSVmRraFpvaU1tZWV1cWxiWXZBT0VTNTI4bEJLWmVlTGlEZkwxSFJHbTc5c3U2WmxtTXdJcDdJc0ZXR0hmN1ZHakpMSVl0UlhqSllrd2d3aTRKMWw3NHdVd1NYVWR3MVNOdXY0NXU3QTNZcVBZbVlKOFo3eHVhUmlEOWszRTYwUlFUclZRTGJQZEd4bXNMNHRaM2RMVml1cWxOMTNUSGd4SjBOTE0?oc=5",
+      "summary": "Power outage delays Mogotsi’s bail application until December 8 IOL",
+      "published": "2026-12-01T08:51:00+00:00",
+      "source": "IOL",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Kenya Power Unveils New Plan to Address Evening Blackouts - Kenyans.co.ke",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUWdXTTVvY3lIcWxCa3BwTEFsblRtNTJEVk1EaDIyTm4xSTlKQVVkcUdVMXFjMnJtbjF6Y3BYd1VmUmJIWVdkUnFMRlVTM2FxUTM1UXNZWVdfb3gxUWdBMkJ1TVozNDc5YjFOQmdIVUR4ZkQyZGxDaU41QjlHRWZXdFBlZkphWU5IYmdTRlE1VUZWYVFDa1kzbU90Ni1faUI2cDI4WW1HTTNoZw?oc=5",
-      "summary": "Kenya Power Unveils New Plan to Address Evening Blackouts Kenyans.co.ke",
-      "published": "2026-12-01T05:11:59+00:00",
-      "source": "Kenyans.co.ke",
+      "title": "Mogotsi’s bail application postponed after power outage in court - News24",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQd2dESXB3dFpadTYxVVFtdDhxU0F2TGVHWWM2OV9UTHN6dk1QT2ZmQXFYcFoyRTNjRmhGQkNvOUh3cU0waktUVVBxSDRYNVhnMVkyblc0NHlVejN6d3EzcTFFSF9yMnZGLUNnYUJzTDRWU0FFQWhoOW8zRXZSaWlQdEhSR0Fwa3lXSVhreEY4TU0tSFpzbDI0MmxSOXoxemx3MnAzNXEwVnhHbUl5OC1FYmdVV296TDZuR1pIcndCVzhnWTNrZU5ITA?oc=5",
+      "summary": "Mogotsi’s bail application postponed after power outage in court News24",
+      "published": "2026-12-01T08:40:21+00:00",
+      "source": "News24",
       "category": "Power outage",
-      "country": "Kenya",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power outage reported at Templeton Elementary School - WJLA",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNEU1QTgwclh1VzJ1RjViQUxZdElNVTh4U3B0S21pcm8xTnV0QWRKUTNvYmtieUZlcmV0SkZSZUxDSkQyOEZKX0Q5SkhRWC1SRkVFX1l2XzZ5Z19sMXN6RzNDb2dzQlRFeDhVX1JjYXZwTGxLZWJvbW5yeTg4dWxOc2xFc3JFcjE0c2t3aE9LSGtVQUZHRXJrQTFOVE9TaHNGbUxDWkVUZHBNSC10XzVzdGljQkM?oc=5",
-      "summary": "Power outage reported at Templeton Elementary School WJLA",
-      "published": "2026-12-01T03:05:10+00:00",
-      "source": "WJLA",
+      "title": "El Niño Power Outage Preparation Guide (2026–27 Winter) - PowerOutage.us",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFA4TEpqWnVoVmpMM25adFljWndGRnVXV29GQjF4YUNpOVhDUmdvYmd3QzdqckJidjlEc1A4LUkwNExUMkt4TnItNklOTC1uXzNGWEhLVkFKclBTOEFOYlItV3RBeFhUVWNuRWtkWjl6NEYzbHBtczFmcE5wcDc?oc=5",
+      "summary": "El Niño Power Outage Preparation Guide (2026–27 Winter) PowerOutage.us",
+      "published": "2026-12-01T08:00:00+00:00",
+      "source": "PowerOutage.us",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "load shedding nawabshah disrupts telecom networks - NewzTodays",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVGFUN0FwRGwzYnZwcVBmTHFHWHBWcGhjU00wZ0ZfRjczSG9lZG02M3U1alNzUzF3WWJmOVRPVG5ZdlJtdHg0bVl0eDZDQ01hSGt4NHBZWFNIQVlRS1BVeFQzZ05WengtTThPTHk5eUlxOU4wT3Jra0dVbENRaWNwTw?oc=5",
+      "summary": "load shedding nawabshah disrupts telecom networks NewzTodays",
+      "published": "2026-12-01T07:38:42+00:00",
+      "source": "NewzTodays",
+      "category": "Load shedding",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "What a power outage could do to your Thanksgiving and how to keep your feast safe - Kentucky Today",
+      "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQRzY3Y3VyRTg0ZVh3a3Z6VjlmNDhZZWI3TElVMlVYS2NXUW5mZUpEcEpiS1ozU1d1NndGVFpoanBzN0FGaUVhUF9jemNJMFM4LVNzTWNoMFN4SVFCVk1KRHB3cjVhbTdVWTBxZTlxUXFGSmR2OWpEMUxqN1dQTEtPcUJMWWt4RFgyYmtMeXR5eUlrWDE2NU4yOV83QzN1eVN2WTBVZkF3VTlZZy16S2g2SUtlM0xpYkZvRXZUT3V0bWVCTUUyZ2cxTWZIeGpsMXJsSVNUaGdjSm01SklKbUprYVFpQUFGVkM3WFFoUEVZSVh5MUxodXVpcFF4V0NjREV1LXFiYk51MXl4akRaci1seGQ1STNkNG1FbzI0THBxMlRsZDQ?oc=5",
+      "summary": "What a power outage could do to your Thanksgiving and how to keep your feast safe Kentucky Today",
+      "published": "2026-12-01T07:34:57+00:00",
+      "source": "Kentucky Today",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1338,11 +1381,22 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Fresh power outage hits Tongatapu as TPL warns unauthorised reconnections could cost lives - Kaniva Tonga News",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOY1N1SVRYRXZ2bHdCVmhDdjRjSjkxTFNuMDdGcHFUUHJTR2tHb2RiS1dicFlKb2lBNWtReXd5ZTJ1anVST1JrcWdiUmx3VEhWaHJvdDBmdkNoT0xoaUtqZHZyRlo2UjJIaE9Rc0FwUHFXc0lKUkpZWXVRM1BqVWs0ZmdZNlk3b1VPMUVYVlFfNEtLYUZCTWRYLXRQRzVOTS1VeFN2TXhjUU01MlB2VGpXRUFpRVRrZ0JtNHVtUWFoRjVWeFk?oc=5",
-      "summary": "Fresh power outage hits Tongatapu as TPL warns unauthorised reconnections could cost lives Kaniva Tonga News",
-      "published": "2026-12-01T01:14:37+00:00",
-      "source": "Kaniva Tonga News",
+      "title": "Notre Dame campus hit by partial power outage - Observer Online",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbVFFcW9DYk9iTlg2SDJYc3dmRjh0RjJ5bi1kQzNoY3k3bkdwclVTX2VSc21EZE4tQUVpSkpfS3ppNGpUeDlyU3htR1VUYTJJeXFhd2Z1cGs0YlZHTmluazdyWVA0aGZPX0dsUVkyUU0wUll2ZjNBWkNQVmdrbHh4ZU1nYlJUTncwRVFJSmZ3MlY3cHdjMU1j?oc=5",
+      "summary": "Notre Dame campus hit by partial power outage Observer Online",
+      "published": "2026-12-01T01:55:24+00:00",
+      "source": "Observer Online",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Penn State regional campus opening delayed due to reported power outage - WHP Harrisburg",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxORnVIRlpZQWtsRzFtYlpNZ3pUNWNUWEVjeXZPbEk3XzNkUUY4U3hCSzFVZHNuM3dCajk0am05cEMtaV92Y0hhWWJaeW5zdVJvdVN4eDRFRlhzdGZoYnYxVGdjODdPbUlwNk9WOGZRM1FfYWV5NDRGVWlGd0N4TTl3YUNHVVM1LUJGZVZNQ25vdnoxZlRBdEJHRjZBUjJ4eFZjRUdGUm4zeUtTVWhrczEyaUdtQ1czdE5IalpUcVJhWjBxTllwM1otSjEyM0c5VkZMSXVPRXVkRi1ldGxHYmU3RDJyZ2FDUzNLQm5fa3NjVQ?oc=5",
+      "summary": "Penn State regional campus opening delayed due to reported power outage WHP Harrisburg",
+      "published": "2026-12-01T01:07:38+00:00",
+      "source": "WHP Harrisburg",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1389,6 +1443,28 @@
       "source": "NewsGhana",
       "category": "Power outage",
       "country": "Ghana",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Power outage forces Rankin Inlet to find ways to stay warm - Nunatsiaq News",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSTBUdG1mMDl1TzRWYVRoMXZIZzFiTXU4U181T2lsQURBQXVZUkd2Y0M3RWtoOE9NclJRZ3NFU3ZIYzlUYzliWFZPZ2I2UldHLUdHNXF6RUVOcXlWRk5DT1dsMG1qRTYxMHVIS2YtOGZPLTY0eGhuY3Bfb1ZiT3l0dmktOG9iMnZwZUlQTXcwWVBzQWxvZ3lHSWVGd2U0QQ?oc=5",
+      "summary": "Power outage forces Rankin Inlet to find ways to stay warm Nunatsiaq News",
+      "published": "2026-11-30T21:21:00+00:00",
+      "source": "Nunatsiaq News",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Power outage to hit 24 Johannesburg suburbs - The South African",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzlhS1dfWlpJRVNoUUpSb0FlLXJyeEpILUdZTkFIa0RNZ2pFRjRYNkl5dk1MT0xCM3E4Z0ZUWTVMUGgtWl9TWHFnQ3laeVVRNkJra0ZVcWV0anM0bzdteEpJNURTVFFWekJlZEtKemdmdG15TmFUd1FWLVpMdlhMUEQ1NmJ5Nm5q?oc=5",
+      "summary": "Power outage to hit 24 Johannesburg suburbs The South African",
+      "published": "2026-11-30T20:18:05+00:00",
+      "source": "The South African",
+      "category": "Power outage",
+      "country": "South Africa",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
     },
@@ -1448,17 +1524,6 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Car Crash Triggers Major Power Outage in Woodburn - Limapagi",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBvZDk3eWgzWmM2RGpIYV8tNE55V0pDVC1oLThySkh3MFctcEpNYVFacUlXVk9TbTJEWU1Vck9wemVYcnhGczBIWVZUZ0NKTWdMejZkNTBrYUtoZzVhY3I4RzQ2V20?oc=5",
-      "summary": "Car Crash Triggers Major Power Outage in Woodburn Limapagi",
-      "published": "2026-11-30T18:13:00+00:00",
-      "source": "Limapagi",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
       "title": "Power Outage Hits More Than 40,000 Customers in St. John's - cwibc.co.id",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LSF81dlZVNENGU1JUMWtSQTNSdmRRY0plbWsxV2hVUmhCQlpiR0duZTJhblNsSF96OWVHaDk1eV9jQ1BjOWpOUVJ1RDdRVFJUYXZEM05VNUpObEVYWnJPRlV4TE4?oc=5",
       "summary": "Power Outage Hits More Than 40,000 Customers in St. John's cwibc.co.id",
@@ -1468,17 +1533,6 @@
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Kenya Power lists parts of 10 counties to experience power interruptions on Tuesday, December 1 - K24 Digital",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMTZSVGx1T01HU0h2Ykh6cEltNDk2elQzVU5Jb2FmRy1vM2YwUEwwNW1tTHFac0Q4SmJ0QUVpdUhFU25PQTJkWExOdlZBdV96amVJTWI5Y2k2UnBOTnZxc0hYd1F3ay1uZXdQU1RnR1NKcHo0YVdkZkg5bG5ocUp6Y0ZiQ2VLS0dCbTMwVVNoSHNfdjVwQmZMMHBNSElVUHY5ZFd3UUxCN0lVaWpqYzlacW5HNmRJc29aeDZN?oc=5",
-      "summary": "Kenya Power lists parts of 10 counties to experience power interruptions on Tuesday, December 1 K24 Digital",
-      "published": "2026-11-30T18:02:35+00:00",
-      "source": "K24 Digital",
-      "category": "Electricity news",
-      "country": "Kenya",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
     },
     {
       "title": "Power Outage Reported - Citizen app",
@@ -1525,6 +1579,17 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Power outage forces the suspension of 71 hearings at the Santo Domingo Courthouse - De Último Minuto",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPTG9EODlLM3JqNFY4Z2tXNHh0TmE5NE8zYVpIU09BcjczRzlmQmtYM1RldkZEYUIweE5yemZQdmlndjF5TW1JZEVOUFZTcjBVWllmM0VEbThMa0M1TG1zeV90ZmZxdXZUQm9CbXNJajlFMHY1dEZzVnpZQVB1dUZ1MTBfY1VwVHJtOFJCMFU3OGt3S2NkQ1lvenlzTlhvbUJEZ3gzTDN3ekx2ODNmZ1Vhb3hXdGgzNzg0dkZnTUNZdzhZUEpWRmlhdnpnYw?oc=5",
+      "summary": "Power outage forces the suspension of 71 hearings at the Santo Domingo Courthouse De Último Minuto",
+      "published": "2026-11-30T14:39:28+00:00",
+      "source": "De Último Minuto",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Power outage delays Penn State York classes - PennLive.com",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQm5iWkl3UU82Rkg3eHlFSFlmSnNVYXB5anZxZGtlNmEycVI5NFdKVjJUc0xpa3pTbEpUdUlMRnJsRnJkWVZCMmx5Sm1MTWU4OVE3VkpHUnloX0M5TUo3ZGZIYlNCNnRfeWhkaENXZk1TZ2YwWnN0NnBvRUNJUzZ0VnA3Q0dhejVwRXNSVW9zWdIBowFBVV95cUxQNWtPemd4UWVTRnVpUU1rc0lJYnJmenhMT3pUTUwtZGhHUFRMc0VkQlhtdnZ1WmFUWDdlYkJKZWdUclJ2b3BhRVlybTFHY3dWYkJqLXFHN0IwX0lZRjJwZ3Y2dFRvSlNZZ1BNdm5ndGV0eGRYYTdvb3k3MUhPMzBSd3VyeThQX3hjY2N4VDA0NnR6VFhjdzJObmI4WkVKby1lU0gw?oc=5",
       "summary": "Power outage delays Penn State York classes PennLive.com",
@@ -1547,12 +1612,78 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Power outage reported at Templeton Elementary School - WJLA",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOekxFSVRPbVNub2V4TV82amhsc0tYYV9nZ0g3WC0zMWxNS0JMaC1FZmN1S1NnRWliZzBVMHFIaUp0bW1DWkN2MmJTWkdtTHQwc3FMOGgyV3dvYW5lM09UdXBoXzVHNmNBLWRkTzZXQmE3SW1RanNZTWhRUDgyVW5uOE92MHFtbDU2cjhRcFZnS0k5MzhacXR5OVdEWFdQYnozWGxoYW1mLVlfUno0?oc=5",
+      "summary": "Power outage reported at Templeton Elementary School WJLA",
+      "published": "2026-11-30T13:22:07+00:00",
+      "source": "WJLA",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Track power outages in your area with the ABC7 Chicago Power Outage Tracker - ABC7 Chicago",
       "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9EUVNnSFdnc0g4V1RzSVFrRjgwbVNHNDRQUXYxenJ5TERuN0pEb1B0QzlmUndaaG8yTkx5cEI5Y0lfbTJhS09KeNIBmwFBVV95cUxOVEw4TG40d3lNMmNOYmg1NlpKc1ZJTHhfQkZ3cUdDdUIwVldwVl90eWxWS3UwQXFGbUV5Q2JPdjJySENKYUNoSkRSRllNaU9uU3ZBVnV4T29rcDZLRHoyaS1TQlpOZ1RRLTczeXMtOVM2Z2VxNkt0ZTVBdVlseHhIalctRjEtdGlOdkVoWEFWS3dyTUw2UE5UeHZ2TQ?oc=5",
       "summary": "Track power outages in your area with the ABC7 Chicago Power Outage Tracker ABC7 Chicago",
       "published": "2026-11-30T13:17:13+00:00",
       "source": "ABC7 Chicago",
       "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Classes delayed at Penn State York after power outage - ABC27",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONm5YYkp3eUJwN1ZKQlo0bzJpVkh3ZXRnTTdWSjNHdkduc2NHelZUN1NVTmpjYkxQUHBNOVN1aWViaHp3SWhQb29KT2pPcW9FOUxpNWNqaHgzVWswQVhER3ZlUFlUY3I1ZS01QVdjTVhtRC1WZkpKdGhya1lYWXNiakk0MkhHMGhWcUFyUmpFclrSAZYBQVVfeXFMTVFjaHdJN21Yb1FlQzh3ZXBMYWxPMWxVRTQ4dzE5N3VOSzJ6TDNmeGlmd1RiYXhIZVJBRE9sUm1vZ0xPZjE4eFhNZ1ltZ2I0ZlBOaTNzV25UU0xQTlhEaWRmLXNSTE91UGNYQTlERFV6MENwVUVuMk9MZ09BSmZZbERxckZMUzVTcXR3OHlXc3REZGVnOXBR?oc=5",
+      "summary": "Classes delayed at Penn State York after power outage ABC27",
+      "published": "2026-11-30T13:14:05+00:00",
+      "source": "ABC27",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Johannesburg power cuts: The hidden cost to residents - https://explain.co.za/",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQWh4ckRINWh2UGc4ZWxMYTVJUDJYbTJtb1VyZk5QTldlZDMxTER6Z18xQkNBdU8yUkQ3UXdCWklrNjJ0dDc4LS1DRmU0STFRTFlCN21heWxDVUpheHgtanF0NVJHMjdSbGJySTl5WmFVTmJKQTVaaHFacUQyRFh2ZHFqSWw5MmF2dF9LV0RMclU1alRmb0QwQjl3cHFmdEE?oc=5",
+      "summary": "Johannesburg power cuts: The hidden cost to residents https://explain.co.za/",
+      "published": "2026-11-30T13:00:12+00:00",
+      "source": "https://explain.co.za/",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Eskom announces a 10-hour power outage in parts of Gauteng on Tuesday - The South African",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUkZrSi1qZC1iLV9idE1QcU5jZlRCNnNvN0VLMG5VbTVyT21UU01pdEw0ejU1SnV2VWlXQzZUYlg3NkNFTWMtbWM1R3hyMWtIdVE0Nmo1d0NSMTZ4b0xwd0RiTHp0bXZSRVZkdEx1cXhoaGhZX0ZTRkx2eWhUakFKcm90SER2TzZQZ3RaZXpSelduSGdTUHp6MERUcGxjVmdocWhmNFc0elBwc2FDdVE?oc=5",
+      "summary": "Eskom announces a 10-hour power outage in parts of Gauteng on Tuesday The South African",
+      "published": "2026-11-30T12:37:35+00:00",
+      "source": "The South African",
+      "category": "Power outage",
+      "country": "South Africa",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Jalingo, environs to experience two-day power outage - Daily Post Nigeria",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWHJtTHNBOWxTZVdQVTBpV21xdXNIZ0pfdFpiT2NTOHVpX2FiaFJhZDhKUGYzTUpEc3pQRTVhWF93SG9wdHh5RDdYWVFZOUx2R1dfT3lqckNJSDhvb29fSUVoV0dCRWg5SUp0czBKbER2OUZPSWtQZi14V1cwTEhKeG1OdzdfdUhEQVhlbw?oc=5",
+      "summary": "Jalingo, environs to experience two-day power outage Daily Post Nigeria",
+      "published": "2026-11-30T11:11:36+00:00",
+      "source": "Daily Post Nigeria",
+      "category": "Power outage",
+      "country": "Nigeria",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "The media room at the International Criminal Court experienced a power interruption minutes before the trial of former President Rodrigo Duterte began on Monday, Nov. 30, 2026. Read more: https://www.gmanetwork.com/news/topstories/nation/1011217/icc-media-room-suffers-power-outage-ahead-of-duterte-trial/story/ - Facebook",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTGZaZVVMeTFIbHNtNHR3Z3FaVDlzRXlDQmhiZVFLT2RRck55TnVMRDBQRFpYT1IwMXVsQW1RX3NULW9WVWxVQnpaNXFWZF9yWWJ3c29oWWtEUFdIX08ySlJxbC1lMHluTzRvTTdEQXk2N3N3cTlyeVF3cDlhaFpiVElRZzBoaTByUENrWU94T0FVOE5lSTB0R194X2pqRW44R3FFTHZHMDdfa1N5MFZJam5EazY2X3FQcElmR2U1V3BidFd2UDE3WnlPOVpqa2I5VzJ3?oc=5",
+      "summary": "The media room at the International Criminal Court experienced a power interruption minutes before the trial of former President Rodrigo Duterte began on Monday, Nov. 30, 2026. Read more: https://www.gmanetwork.com/news/topstories/nation/1011217/icc-media-room-suffers-power-outage-ahead-of-duterte-trial/story/ Facebook",
+      "published": "2026-11-30T10:19:46+00:00",
+      "source": "Facebook",
+      "category": "Electricity news",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
@@ -1580,6 +1711,17 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Suspects robbed store during power outage, police say - Atlanta News First",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUXZXWm9vYUo3dkc2OVVjZndOejluWmdXMTNqSS1qUlV6eUJtQ0VHbW9nZm9HRUVsdEZFaXJVT1V4RlBSNElXc2pwQ2xWV19SZUZ3NkVsbllFTXpGYTBYZU9GV2VORjBOMEx6emRxSnhFeTQ1VnNxRGZrT29udVdiNGNZazZaVDRGTkh0TnZvZS1RNjhKNUk1WlgweXF0dkVOd2RtWVF3?oc=5",
+      "summary": "Suspects robbed store during power outage, police say Atlanta News First",
+      "published": "2026-11-30T09:00:00+00:00",
+      "source": "Atlanta News First",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Blackouts hit thousands of homes as Perth bakes in 34C heat - PerthNow",
       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaHRhczFFZFAyNFlSUHBGTEdmcFYzSGZVSXAyU0FzQTVwZlNOTmNELUdZbUJ0Y25MUlRualpmOXZWei1rRFRlR1A2OVdLbU8zb3hMVGp5aXNENjdZV0QyYUZsS2hMZnhRejBYaVQ5bmhZbkJUb3F3MnE4aHlscTY3Q2VKLUItY3hCOFcwenJ4bWk3ckluN3BFUXpnT2tkdUNhV05sV01wVy1CWXlyZHlPTGRSZVlncVpGUS1Sd1FMUFVlNWta?oc=5",
       "summary": "Blackouts hit thousands of homes as Perth bakes in 34C heat PerthNow",
@@ -1600,6 +1742,17 @@
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Eskom surpasses 560 days without load shedding - South African Government News Agency",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNOFVIZUFDbkFuWGtjSklMZVM4VVlDQlVlYmlKdjQ3RjNvUHE3b3E3RVBycy1PWTdWTVNvS3pNdkJvYU9wX2NUaFVKR0pLSkJzdHRCLWkyTmtZdU5EVTgtVGRXLVhtM1NRczlvYThMdEVNcEVITGdjZ2owN21KbTFEeDNzdFNSXzJQRUROaHBR?oc=5",
+      "summary": "Eskom surpasses 560 days without load shedding South African Government News Agency",
+      "published": "2026-11-30T07:34:46+00:00",
+      "source": "South African Government News Agency",
+      "category": "Load shedding",
+      "country": "South Africa",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
     },
     {
       "title": "ECG announces power outages in parts of Ashanti Region and Tema on December 1 - Yen News",
@@ -1657,17 +1810,6 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "2 men allegedly rob store during power outage, Atlanta police say - Atlanta News First",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUU4xMXBHbUVuajROTFllYWpVM0MtSXhEekVjY1pMR2sxQU5zbUFCbTFSN2doQUhNMWUzQ3poRkpiUEx2VzdqaHpRUzhhVkE5RTE5ZWtCTlhlNVY1RkM0ak5jOXVwS0diZHFvVjhkcU43UVJVcDZlcmpEanBLLW5WM2s3Tk5zSlplS1dsaHdDeFhvVVJRSWczY0pzTXoyaURMbGwwWXNOWkxCZ0w2b2fSAcIBQVVfeXFMTllMNUJiM1M1MllxeS1DWVhjZHhzLTNKWlE1NEdYV1ZCczc2eEo3XzlCVG85NDR1YTV1LTBJbFJvczVJZklHeTVob1ZNaUtTNnk0TEFOVV9mQkM5SEx4YXZtVVhwRTdpRU5ndzEwUXdxLTlkYm8xQTdiV3pRU2FWeGZQdTJoQ2hSTjgxQUZ3T1hWcEhuRXNEUW9tVVVxeUVVNWxMOUI3UW9zSXR0U2VkbzdkOWxHc1o2YXNqV0N3dE5NVEE?oc=5",
-      "summary": "2 men allegedly rob store during power outage, Atlanta police say Atlanta News First",
-      "published": "2026-11-29T20:34:00+00:00",
-      "source": "Atlanta News First",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
       "title": "Koziars Christmas Village reopens for the weekend following power outage - WFMZ.com",
       "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNMUxWUDlHaldfZ29yNHJxOHlxRnZRbUtUWU96UjFxSTdLQlA3OTZ5ZXNVLWVvaGhkV3NsVUJ5SVEwQTF6NHRDLWtXWEt1alhtUXZmeGhQUVFzRGRYNGlPNTI1c1Q0Y3cyczMtd1d4TWpoaEc1QTE4alpqNnBGeGNRV1M4aFlCZndTUFNQd2pWak5MRXJJUkgtSDhXbkNxRnJOdEh0TlRmNlNVd2xoNE1DVmJpbnFobG1HQ0Flc1UxZ0JaZWd3TFFncE0wbVQ0MERHS3dWYTRvMXhlU1FZZlE3N0RPajRPVFlIaE9MX1lnSWk?oc=5",
       "summary": "Koziars Christmas Village reopens for the weekend following power outage WFMZ.com",
@@ -1690,15 +1832,15 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Parts of Bengaluru to face power cut on Nov 30, list of affected areas released - Inshorts",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbGU2am1yVmJQNFIwMzliQ3RENl9icGFnZnNFRlVKQi1TN2hVSkRvNl9VUGdPUWFVUzdQb25SR1ZZUUh3c2NzY1d5NHV5VVFSaThKbDBjYlJhcGlvTElxc25YX3JEVmFsYXdFSU9rcjdGbzhJS1l5R0N0R20xQkVqTVdtMVB2OVBSYW1VdXMzT1prUzZrX3BQY0gzOTZuYmxLREtqRnV4RTROM2tKa25lMEdicDg0NkxzWjFSazVpaw?oc=5",
-      "summary": "Parts of Bengaluru to face power cut on Nov 30, list of affected areas released Inshorts",
-      "published": "2026-11-29T17:24:41+00:00",
-      "source": "Inshorts",
+      "title": "Power outage affects thousands of SMUD customers in south Sacramento - FOX40",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA0SERPZ2J4N3NJM3dZa3FXTUJlZ2ZDb3FWOGxJaDZhMUt2SmJvaDRNX3c1WlNnSTFlMzZqZFdlcDlvRWF1UjAwaWc4d0poR0hUNXE5R0dsLTVoMUpaOURZQkJsaU5BTWduWFBwZjRyeFhfRXVvcGhYRjlR0gF_QVVfeXFMT25HaXlJdkd0NXZ1TGgybDE2SWd0Y20zV1RFMXRCN0N4ZzhrV2JmMEdoUGpVMENjSnNXUkhWMmZvVDdGQmRlUTduUkk4YXZNNHVXd295RzhJV044MTRyZkRQbTRlLU1zaXNndjR5bjlQTjAzd0xpSktVb0FScTZoNA?oc=5",
+      "summary": "Power outage affects thousands of SMUD customers in south Sacramento FOX40",
+      "published": "2026-11-29T18:05:14+00:00",
+      "source": "FOX40",
       "category": "Power outage",
-      "country": "India",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
     },
     {
       "title": "Power is being restored and the aftermath of massive storms is being addressed in the United States: nearly one million people are without electricity - Українські Національні Новини (УНН)",
@@ -1723,17 +1865,6 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Parts of 3 counties to face up to 9-hour power outage on Monday, November 30 - K24 Digital",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOek1WSzN0SnVhUTdqdWRiM2dCSXp3WEp1d2VrWWszcTRpekFfRXJBTjJHT00xdUYxa3BlZ1hPcThocUhDQklyTXVqOFpKSVRQTVA2RTRKR3gtNkhMaXRkVWtTQ2lNOExOM1BYNUo2NW81bV9LQWtvT3pJZWhHYm9BZHY4UkI1Wm14YXd1NXh4TlNzSE9tTEl6N2xBc2VmM2dHZHc?oc=5",
-      "summary": "Parts of 3 counties to face up to 9-hour power outage on Monday, November 30 K24 Digital",
-      "published": "2026-11-29T15:12:35+00:00",
-      "source": "K24 Digital",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
       "title": "Dumsor: ECG announces 6-day power cuts in parts of Ghana from Nov 29 to Dec 4 - Yen News",
       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbklXbjNXSnJzMjVSVU9oVm5IVnZuNWlWN2tfOWJXZzdVVzJBNFNwV01zUml5TEpoLVd1TjNUdm1xbWJUaTk0bjRJMXdJX25GVVVEYnR6OTlRYW52RjNjbmRJSFgwd0F4RHZtaldsbGxsQ3lTcjg3SzNSMWdJLWM3MFRhT2dBQVExQXBmQi1hd25veXowY0FWUnJUVldBZ01iNk91TmxDREE?oc=5",
       "summary": "Dumsor: ECG announces 6-day power cuts in parts of Ghana from Nov 29 to Dec 4 Yen News",
@@ -1745,12 +1876,34 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "Midstate power outage update as of 11pm - ABC27",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX2c5N1pFNVdrZ1E0Mkt5ZUpxcUowcW1fRFNRSGdhYTlha1dnU2dkVGZkNFZiM09EdlVxMlNPbWpROF9iTGRzVnRjaW4wUW9EaVpuM1VDaENlY0hoM1c2UlI0OG5IaF9uZmp0UDZtbmZFSmVPV3lxVG5yeWJwMVcyWGMxMA?oc=5",
-      "summary": "Midstate power outage update as of 11pm ABC27",
-      "published": "2026-11-29T04:42:35+00:00",
-      "source": "ABC27",
+      "title": "Kalu Signs N100m Power Restoration Contract In Abia - LEADERSHIP Newspapers",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4zM1NVdHVYckVudUxubXFtV2ZpTm1COUNzZVJtdy1VNGVXOWVjaDVBU3lqREdySllHSlFsZEZDY0xlUXJ5ZEpQVDN6SW5jbUFobjZoUzVYSDFoeG0yYks5VUh4VjBCX3RXUWVlck1jakpJRWV6a2VoTkVkV0lROWc?oc=5",
+      "summary": "Kalu Signs N100m Power Restoration Contract In Abia LEADERSHIP Newspapers",
+      "published": "2026-11-29T09:36:28+00:00",
+      "source": "LEADERSHIP Newspapers",
+      "category": "Electricity restoration",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "TCN announces two-day electricity outage on Katsina-Daura line for railway project - Nairametrics",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRkNKcENkWDdtdTJBYUY0NGxIaVVnb1VRdHlHVFg0bTAxUExOSy1fRlhQUGFMTDFzSHN6MUF6TEc3dEVoVDBKSUNhU2dueWhMSHE3U0lraGp2NlczdGNsZkRRWXAtbUkwb2l6QXdmNjJBRUpmczhNeVBTTUVkeHNNbjYzb2ZFRXdIa0pmTlBhSmNEMUlOZ0NEVlQxZGRXTS15RWZoWHYwTmU2RzluVmFrSVRTaURQQm53X2Nv?oc=5",
+      "summary": "TCN announces two-day electricity outage on Katsina-Daura line for railway project Nairametrics",
+      "published": "2026-11-29T06:46:41+00:00",
+      "source": "Nairametrics",
       "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Sabah Electricity targets full power restoration on east coast by today - The Star",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeU1ESElCZmUwY2VMbW5SX2RHb1g1ZVVqTV9uc3dqWFZSTW9UTVYweXVQR2N5emlfcDhJTUVxckRCLWpfbXQwY0pFTExfZ3pLU1lHNTRHa0JEckMyNm0zS3hJaUxyc3FaU29yU29uYlA5ODA0NHVDNTBTRGtVQm9LUnJKVmkyRk5EVlVLUlIzSXNLd3pXdkZZQ19HaFFpMXJ3Mk1rVkgxeXpVR3VZQ0hEeTliUXBvQjlSLWtjTEh3?oc=5",
+      "summary": "Sabah Electricity targets full power restoration on east coast by today The Star",
+      "published": "2026-11-29T06:38:00+00:00",
+      "source": "The Star",
+      "category": "Electricity restoration",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
@@ -1789,35 +1942,35 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "IESCO announces power outage schedule for Islamabad, Rawalpindi and other areas - Pakistan Connect",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1ISUx6Y0Q1eFl2Vm5CYnFCWHZ5cUhra2VkQmR4dFdxeUF5RFRoRGtCV1Q4WTVtLWNlZG1raUk0NlR6NTNiWWFGYlAzYlJqWUhRSVFTNWtsd3pRTlgzaGI3SFNxNGJPVFZNZVMwTmdhVm5NUE5VZGdmMUNSUQ?oc=5",
-      "summary": "IESCO announces power outage schedule for Islamabad, Rawalpindi and other areas Pakistan Connect",
-      "published": "2026-11-28T15:48:43+00:00",
-      "source": "Pakistan Connect",
+      "title": "TCN announces 10-hour power outage in parts of Abuja - Peoples Gazette Nigeria",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVjNDbXYzUlUyX3FsWkVsV1N6NnliN1NfSG9CTmI1bkY3Qk1HdTJvUGZidkRFYkl2YURXUS1oQXlEbDE3OXIwQ2hWemlDaVFzSFdJR3l5NHcwT3pHSWNwdnI0UjJWWldYdGpOSmJDNFRYNWxjN2pJVXVRSFR3SG9xaWh3?oc=5",
+      "summary": "TCN announces 10-hour power outage in parts of Abuja Peoples Gazette Nigeria",
+      "published": "2026-11-28T14:35:35+00:00",
+      "source": "Peoples Gazette Nigeria",
+      "category": "Power outage",
+      "country": "Nigeria",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "N.J. live power outage tracker: 15K still without power as Thanksgiving storm leaves state - NJ.com",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOFk2aWZ3TWVpbmJHampWN3QyYkxlWWRpTVZkYTZCaWZCejByLWNsMTUyUkJ0T1JiZzFzb1l6UTYtY2hoaVZXU0tCV052dUhiMTJPLWpaTGNwX19RbnBRYndiN3kxZ1FLZXIyRGdveElfaWQ2ZG5oQUtWSmItdzN2eGxiSmhtT2Z6YmdHeXF3TlZWV0tPcDdIY0VjRXNHX3Axa2dtUmI3QjItaUU1WjhPa0hjNnRvNDlQVE9NWm1qa1l2ajEtNXc?oc=5",
+      "summary": "N.J. live power outage tracker: 15K still without power as Thanksgiving storm leaves state NJ.com",
+      "published": "2026-11-28T14:11:00+00:00",
+      "source": "NJ.com",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "N.J. live power outage tracker: More than 170K without power as dangerous Thanksgiving storm pounds state - Yahoo",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaHVTQTd2TWhVSUcwOXByd2lJNGs5SnVZVlc2OWV4YU4tbWhtcXJ3cGlsTk9uTFJTN25MZzRETGVjX2xjSFctMDVTMEpBRTk1dlZ5M0VvZ3hIcXJ6T1ZBRlFNYlExTTlqN1plTzVLdnRJa2I5cXBQWFdaZzZ1ODNaaWEzcXVzeFBmWmdMend3?oc=5",
-      "summary": "N.J. live power outage tracker: More than 170K without power as dangerous Thanksgiving storm pounds state Yahoo",
-      "published": "2026-11-28T14:41:22+00:00",
-      "source": "Yahoo",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Kenya Power lists 4 areas set to experience power interruptions on Sunday, November 29 - K24 Digital",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSWI4T3hoTG5QaWRrZ0xMa2pGVE5GVS1RTktsemN0V2xEZGtaSGw1dGhyeEdBRGdIdEJRLTJMT21yNERpaEtMOHJNUlFqLXlxZzhoTFlHbDhQZ0t0TU5UNl81aGs4Z2lsVWJtcmJFOWc1Qk5tOUtKR3htNkNkSWdnMllGTmZiQ3ZESmVUd2d5TUxNLTF6WlhNZGRkTlNLM0xab3U2bnlEcjY0RUlBMWYw?oc=5",
-      "summary": "Kenya Power lists 4 areas set to experience power interruptions on Sunday, November 29 K24 Digital",
-      "published": "2026-11-28T14:09:24+00:00",
-      "source": "K24 Digital",
-      "category": "Electricity news",
-      "country": "Kenya",
+      "title": "TCN announces 10-hour power outage in parts of Abuja, Niger over maintenance - TheCable",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWHJhZWI4SUJfV01BVlljeTZNZ3ByYVB6ek1jSmw2cm9DS0U1eXZ0SzNYdUdPMXJZU0plSWlpU3ROMzFMdW5JM0RENHczUlhGbkJxT25OVHJHUGdqOF9hamRIazhoR3p2d3NVN09NOWZBOGcxaE44clljM1VkRlhabEItNTBSLXdHX21ELXl1WVQwZmRqS2thVTNwVDNSZDZwUXc?oc=5",
+      "summary": "TCN announces 10-hour power outage in parts of Abuja, Niger over maintenance TheCable",
+      "published": "2026-11-28T12:48:00+00:00",
+      "source": "TheCable",
+      "category": "Planned interruption",
+      "country": "Nigeria",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
     },
@@ -1866,33 +2019,22 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "Kenya Power Announces Planned Electricity Outage in Ruiru Kimbo on Saturday - Ghafla!",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRzBlWjhjazFzTDIwb25iZkdVM202a3RyQ1A1dlNiT0k0SUhJMU1UYmZqY0lNdjcxNkVSM2hqRzF5SWtoM2g0Y1JyMUdXYnJNVGFDOXE1SVRudVE5eUNBQ1gweFJubk9OZDRZVHJrZGhCeWluTlF1V1JWRFRVajEyRk9PMUZaUGMwQ0FNOXpjVFU5eUxXcmIzS2Vjc2FZZEVEY1VZ?oc=5",
-      "summary": "Kenya Power Announces Planned Electricity Outage in Ruiru Kimbo on Saturday Ghafla!",
-      "published": "2026-11-28T05:58:31+00:00",
-      "source": "Ghafla!",
-      "category": "Power outage",
-      "country": "Kenya",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "Holmdel, Colts Neck Address Storm Cleanup as Power Restoration Continues Across Monmouth County - TAPinto",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNaGdpQ1FVNldMSUFGOWRQNlU5S1oxaHpDeWU0a1FBRUEtaUFZLWhWZzhFY0MzMDZDNjUxTVEwVVZ2VnEzLWpDeWcxaWtraDFGTTRxeldMcDA3SllhZVN0ZUdkeGZaVzFfYkJEb2NMTDc5VGh5OFR1RDkyWTVVcjR4dzJrV1pKVkRzVVdWX052M3ZJbm9kdUIzTTBnZWRtejJjeURQYlFfcEtiSmRzdmtreUljWGhVa2wwak1wbkpONW1hd0s4aENKYjhMblBITDlOYmt1RU90WjZpZ2ZEYkpYTDdwMnpaanF4WXZjWGkwOVowbjNtUWRkeVVVbzZqN2s5N0V3?oc=5",
-      "summary": "Holmdel, Colts Neck Address Storm Cleanup as Power Restoration Continues Across Monmouth County TAPinto",
-      "published": "2026-11-28T02:28:53+00:00",
-      "source": "TAPinto",
-      "category": "Electricity restoration",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
       "title": "UPDATE: RPU map shows end of power outage - KTTC",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV1JSSHpkb21aQVNTSG93Q3h2ZU5VSFNXLWdGSy0tVUVNVHZGd3pPaFBzWFoyNVlUbWV1c1pnUHdwOWsyS1ZVT1hzeDFQckpUNVc1cVRaUHZ4RjRYMUtwdm9zVnF3YURKTEd2MEtvdE5kMzZLOGZ6eGZfeGtUNXpvbktSMVBVakl3OUVzLWZ1S3Rkd9IBpgFBVV95cUxNc2JLcEhvUVRkV2hGS3Q3ejZIcTJtR1FiMGd1M1N4YmpfeHllYnR4czlJYVBJZ2t5UW16ZXVLc0kyQjdVTWVkcDhFRWo2T3NpSkR1d2JpZTNIUVFqVHJJVUxCMzlBY0ZGOXZGS3NGZENiN1JmT0gtb3ltYkFYa0xFTHdFR0R0azg1VGJnUkNQX2o4d3NtaTRxRlpBSC1LeGU3dFBtTFNB?oc=5",
       "summary": "UPDATE: RPU map shows end of power outage KTTC",
       "published": "2026-11-27T21:39:00+00:00",
       "source": "KTTC",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Hydro-Québec announces overnight power outage for 6,000 customers in Dorval - CityNews Montreal",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONnAyU0pJQnZ5cWh2aE5JODExeTBDV1lNZkV4OGZvanJnbTVPYm9qZVlYbC1MdlhyUUtvQnVBX250TWcydHhJbTEwTGZzUktfa0dHTmQzQlh2b3NwZDVkY0JvUl9EVHlndXBTR01BcXQzaURlSDlZbHQwbGlDblJmd1VzOHdMeXFqVXFMTGQ0a1VYVlRMRENZR0RzTURRVGM?oc=5",
+      "summary": "Hydro-Québec announces overnight power outage for 6,000 customers in Dorval CityNews Montreal",
+      "published": "2026-11-27T21:34:29+00:00",
+      "source": "CityNews Montreal",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -1943,6 +2085,39 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Power outages reported across Ontario during freezing rainstorm - CTV News",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTG1fZ21NczktTVpmUzB2WVc4aGFNaWswbGJnR3ZGM010V0FwUE9tWVQtQ0VvQnFwQ19wbldDbGN2VzVWdEh3LWFqU1BNbERDa2hBSW9Hd1h0aFM2LTR0ZkpkVmJKZWJfc0hpNmZvWHZsUDVnRWNEVldGNENWZzB4bDh4WFZzV3lzM0ZQZHNOU2hVTDExbDR0VVlFUC1zVFVHd0dnRnRyZ2Y?oc=5",
+      "summary": "Power outages reported across Ontario during freezing rainstorm CTV News",
+      "published": "2026-11-27T16:57:44+00:00",
+      "source": "CTV News",
+      "category": "Power outage",
+      "country": "Canada",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "OR Tambo International Airport power outage impacting its domestic terminal - EWN",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMXpFSXNaMnpRX3hlT2E2ZjZVM3BYWjJ4ckdXOXhzVHB0ZU56ekhMVURsNmpiN0paZ0F5RUM1anNjcmItRXRfVDNNNHB1MHdwbzFJZWpuQjFwN0FjbmRYZTNRUFNRdnpRNElvbUc1aWM3akNYRm82cjZsU3VVcXZmZE1hb05mV0lRMHdqcmlFWWJWSU5XbUt6em9tR1NzSnM?oc=5",
+      "summary": "OR Tambo International Airport power outage impacting its domestic terminal EWN",
+      "published": "2026-11-27T16:56:38+00:00",
+      "source": "EWN",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Electricity restored at OR Tambo International Airport's domestic terminal - EWN",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZVpnSjY1LWtuTmZ1YzMxZ2xtYVZCUnlMY0g4UUF5MnBMdUNLeVQ1ZDUydGhBU2NXbjRxWnpuUzIxNUw4ZWo3Z2lUUnVDOG1uUXlpVVQ1bXZkRDA0X01oNTZxR3NPbE5yZGpvcHp5V2dTMGdfaTNMQ2tZM3dTMDhIRTBBMkphUUJUUE1IWVZnUlRHcHpEaTVQQ0VBWng?oc=5",
+      "summary": "Electricity restored at OR Tambo International Airport's domestic terminal EWN",
+      "published": "2026-11-27T16:56:37+00:00",
+      "source": "EWN",
+      "category": "Electricity restoration",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Power restoration efforts down to manageable numbers in West Virginia; winter weather advisory issued for highest elevations - WV MetroNews",
       "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPX0tkSmpJcFU4ZXBjeXlRVllzbnJKV2wteUhuRHJnTS1FejZIWnlJZlh4ZlJtWGJDYjR0ak9fODdwR1lQbmcxZHdDU2txcjkxVVhYald3MWxRUEJFS3NRQUhJcm55Z09xVTFTeHBweXQ0TFFQMTJValVfTk8tbG93MVUwSXE0UGYyVF94ZzRBYmplRVlSSDI0S3lCQUN6NkF3M3VNNVEzMUlfWWxNdzdwQ3NRWVltWk5IQVk5Mzc5eG9MRzRua2dnY09NOUhQbHpCbDFYZzBZc2dvUkdtaWlfZ0ZsaU1JekV5NWJ4OTdZRVk?oc=5",
       "summary": "Power restoration efforts down to manageable numbers in West Virginia; winter weather advisory issued for highest elevations WV MetroNews",
@@ -1954,22 +2129,22 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "2,600 customers to be affected in overnight planned power outage this weekend - Grand Haven Tribune",
-      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNTVQ3YkZGQWpuS0kyOUNpWXVxRHNpakVxRXloeTZRWlY1TW9FWHhUcUI3UkR0YXBRU195WnFqaXM4eVYzSWVnV0U2UlNRQlVBclNWRUxZNzZsOUR0ZC1jNUhyS1ZyN25GNF9kWTQzY0RnMW51b21lcktmN1NNVVlwa2UxN1MxSk5LaThDRU9LenF2WXp1Q05DOXNVVmxuRVFpOVQzWGFxSFJ5VUhTLWh3VTkyRm81TUhPVlhvMWpFYXNTTDBPVDF3SjBsNkR3QWRnQ3R2d0NOUzV6a3hRNTctZU82QzdxV1Bub2x1YmhIbU1YZUpucHlRMnlpUjcwU0lwaE1aZVotN01mZw?oc=5",
-      "summary": "2,600 customers to be affected in overnight planned power outage this weekend Grand Haven Tribune",
-      "published": "2026-11-27T14:52:00+00:00",
-      "source": "Grand Haven Tribune",
-      "category": "Power outage",
+      "title": "Power Outage As TCN Shuts Katampe Substation For Maintenance - https://thefact.ng/",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPem5kSmZRXzBnbFk0UGZjM09uYkdRYUhGdWNTY1hxV1g3UHBiSFg3ekY3dGNxMTBKWXktVG5QNjYyU2JFbXJMbm43SWFvM2phQl9JcWVfRnFZVzlxeFREeHNBRGNaNkQxM0xzOEpTdm5NQ29lNWdmd1Q0dkEyc290OUdDNmlsZTQ?oc=5",
+      "summary": "Power Outage As TCN Shuts Katampe Substation For Maintenance https://thefact.ng/",
+      "published": "2026-11-27T16:23:19+00:00",
+      "source": "https://thefact.ng/",
+      "category": "Planned interruption",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Don't make these carbon monoxide mistakes during a power outage - AOL.co.uk",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZTFGMkh4STdURlBCR042SnMwc0wtVjAyLWZXSm5ZdktZSkdiZTc4UWN4VldYZXBoc2Vmb0hwZjVFaFB2dFJlZWtUd0lTNUx4V09IV2NVam05d05nNW42Q0M4X19idGhoU0R5MzdZQldZRFh5THdEXy1sRkJOaWsxRGQ5cEgwOXI4TFE?oc=5",
-      "summary": "Don't make these carbon monoxide mistakes during a power outage AOL.co.uk",
-      "published": "2026-11-27T13:24:41+00:00",
-      "source": "AOL.co.uk",
+      "title": "2,600 customers to be affected in overnight planned power outage this weekend - Grand Haven Tribune",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNTVQ3YkZGQWpuS0kyOUNpWXVxRHNpakVxRXloeTZRWlY1TW9FWHhUcUI3UkR0YXBRU195WnFqaXM4eVYzSWVnV0U2UlNRQlVBclNWRUxZNzZsOUR0ZC1jNUhyS1ZyN25GNF9kWTQzY0RnMW51b21lcktmN1NNVVlwa2UxN1MxSk5LaThDRU9LenF2WXp1Q05DOXNVVmxuRVFpOVQzWGFxSFJ5VUhTLWh3VTkyRm81TUhPVlhvMWpFYXNTTDBPVDF3SjBsNkR3QWRnQ3R2d0NOUzV6a3hRNTctZU82QzdxV1Bub2x1YmhIbU1YZUpucHlRMnlpUjcwU0lwaE1aZVotN01mZw?oc=5",
+      "summary": "2,600 customers to be affected in overnight planned power outage this weekend Grand Haven Tribune",
+      "published": "2026-11-27T14:52:00+00:00",
+      "source": "Grand Haven Tribune",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -2009,6 +2184,61 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
+      "title": "Help 'literally invisible': Passengers fuming after another OR Tambo blackout leaves travellers stranded - The Citizen",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPU20ydGF2ZlJFN1V4Y2ltRXFCa3dVU1lraU8xS0xlUzFJczZQYWtSMjNFMVNVX01KZG1mN0JZeVlUTG5ONVZNWnlJTTFqdElQWXliWHllbFdTUnFMeS1UYjltbWFjMXdkcXNjckFTNS1kcDUwRURVZ054ZHpPWXN3T3dOMzNxWS1vOHRaZmNRb1V1MnJkYWo0QUJMbGlwbHNTdUFHbkFMbU5fcnF5ZFIwY0hZRVd0a093bzhxb0JYMA?oc=5",
+      "summary": "Help 'literally invisible': Passengers fuming after another OR Tambo blackout leaves travellers stranded The Citizen",
+      "published": "2026-11-27T08:00:00+00:00",
+      "source": "The Citizen",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Track power outages in your area with the ABC13 Power Outage Tracker - ABC13 Houston",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPamxjUmh0WFZQRkFIMEdEMnVkdWRuYVk5Nmdwc1lTNnctT0psM213V1RpeTBpQ2dONG5hYjhaNDhoa0pNS0RUc3E3dkZIQl9oQU9Mbll2Tlo5bmFtdjZEejI1b3B0Q1RLVGZ5LXVVLS04Y0Y2MnRmZkhwaWFFSnR3eF81Sk7SAYoBQVVfeXFMUHpOWXpvcUk5TUU0b3Nhb0tZSHozTjBRbFgxcXdkYWVfYS13alM3RExSdlg5UEttNEtzMW9sN2hJNzY3aFlZV1FVdkNyM2tjdDUyOFUtQnN3dGNiNjJQNGp6NE1wUk1nTjBOMXRpNFpnWHJBWFhIRXhhWkc1VEtPeWlVc2hHQlp6V2dn?oc=5",
+      "summary": "Track power outages in your area with the ABC13 Power Outage Tracker ABC13 Houston",
+      "published": "2026-11-27T08:00:00+00:00",
+      "source": "ABC13 Houston",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Delays expected at OR Tambo after power outage - Time Out Worldwide",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPazBfb0liY3BGbTdIQkZNbWZvT3EwSjFIRHNaZWhDUDZudV9JQVpjdlFRWmtlZnFHRFFreFFCenhyMGc2OFZaQ0pMSHA5LW1zeWVZUy1qUHVLZWRtMTNFTWRUMGRiZ3VBdWd3czRCTzE5dmVQVU1ITlNEZ0hGaFIyN0l4VmtUVENrN2JvdnRKNmtFTXdHeWNleWdDbw?oc=5",
+      "summary": "Delays expected at OR Tambo after power outage Time Out Worldwide",
+      "published": "2026-11-27T07:36:28+00:00",
+      "source": "Time Out Worldwide",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Power outage at OR Tambo sparks travel chaos fears ahead of December peak - Moneyweb",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQT3ZlQzg1LTZacC03MU1kV2ViWmF4YTBxdEVKZFVkY0xKek5yeFZDZEZyZFRmTU9FY0QyRXdacFNfakFuOEk4V0dnRVNwVE5kNlJOSEhBVGxQZEZiVjhNM184cE55blF3UEk5MlpyZmVmaFJ3dTJzQjZOOUpSOFhwZGg0TEltUXk2d0pfRUJQdU5WY3dJaEdidlNEbHBvMm9YQWU1eWRuNGpuMHMxYVp3VlpqNlVLSTNyZ2FZ?oc=5",
+      "summary": "Power outage at OR Tambo sparks travel chaos fears ahead of December peak Moneyweb",
+      "published": "2026-11-27T07:30:27+00:00",
+      "source": "Moneyweb",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "OR Tambo power outage leaves passengers stuck in long queues - Joburg ETC",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaU11WWhYNHJPaWlBT1NMUUt5dlY2U190Szh3QWJJWjlseGhGWmFVNDAwM19EOEdEZ1hYSzFScGRYVjdiM3VXWGZMODJqVThjSjNyOVVwbjdVUGI4STVSM2NnSVVpZmxXV3I5T2lmbk8zTUd4aG1OWnBWNkxfUVhGelYtd2NGdzF6dEdpZVpMNzhxVzRIQTVz?oc=5",
+      "summary": "OR Tambo power outage leaves passengers stuck in long queues Joburg ETC",
+      "published": "2026-11-27T07:11:35+00:00",
+      "source": "Joburg ETC",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "ECG Explains Cause of Power Outages in Greater Accra, Western and Ashanti Regions - Yen News",
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMngxVUpkRGZDT2VENkRRQ1huSk5nQUtKU0ItaDJHRlEzekZuc2NtX2I2UGQtaXpqTThFbUUyaHFyd3BiTlJyTzRsZVdOSk03UGx5UzRBckRSeGlTQWJkYk5tMVRER2w3d0Jadk1TUXY0VFdnaDFjWjdkbWJ1ZENQS01uXy1iT2pPODVtRUoxTU13LUk0VTFWVnVLemJHdw?oc=5",
       "summary": "ECG Explains Cause of Power Outages in Greater Accra, Western and Ashanti Regions Yen News",
@@ -2018,6 +2248,28 @@
       "country": "Ghana",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Blackout at South Africa’s largest airport leaves passengers stranded in queues - MyBroadband",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZXo3UzZWdEJlMThrS250dmNIQm9FMVVDRTZ6SmxwOVJ0ZjZqdVdCSlM5ODNXelFxdlQxQUdYVVRMX0UtYS1oT2RqazY1X2J2WkRPd2xiaTZDU0ppM05ZOUlOM041Z002Z2N3V2ZZU2MyUVFvTkdjSS1TSEE3MDJ3aTBmakZ4N21oSHIwX201dVlXWm5fbFpLeWFUbFdiNV9FSUk4NkRVOVV1SWlUb0taNVFB?oc=5",
+      "summary": "Blackout at South Africa’s largest airport leaves passengers stranded in queues MyBroadband",
+      "published": "2026-11-27T06:18:33+00:00",
+      "source": "MyBroadband",
+      "category": "Power outage",
+      "country": "South Africa",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Power outage hits domestic terminal at O. R. Tambo International Airport - IOL",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUTFJOE1PN0I4T3hja0FTazhITzNwTTlEbnBPRm01Nk93dTBhbHVVT2E3LVd1dkxkTzZxRkdRMTJ4VWdlb2hBVl81LUM2MC1zUmJGZHZobmpEcFVHRlJ6Nm5YS25PSE5BZDV2UTNVQnY0Zlp5bURZYXFabG1aS2RrMXgzUjlrcUlJclkxYUVQemhnRnJURUtKWDhGV25pRWNRaVNMVDRiVEJDTl9nMWpFdjNxWWxWT0M0RFE?oc=5",
+      "summary": "Power outage hits domestic terminal at O. R. Tambo International Airport IOL",
+      "published": "2026-11-27T06:14:37+00:00",
+      "source": "IOL",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
     },
     {
       "title": "\"It's a Black Friday indeed\": South Africans react to power outage at OR Tambo - Briefly News",
@@ -2042,11 +2294,22 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "Power Outage Meals: Refined No-Cook Pantry Dining - DC Life Magazine",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVmloZ0x5dVpvTUk2SmI3ejgyUWRFM1ZQRjhPY0R0bm9CMThOZWdUOVB1QzJKUkkyWm1iQ0JCMktSZnlJaVdNU2kyQ1VHakt2dDBXU3o3OVJNc1VXaTA2RVZUMDZvbGttazJfdlZLOFluUWVOellib1gyVXVnVjlOVEZIeGQzM2ktMGc1alp3?oc=5",
-      "summary": "Power Outage Meals: Refined No-Cook Pantry Dining DC Life Magazine",
-      "published": "2026-11-27T02:33:30+00:00",
-      "source": "DC Life Magazine",
+      "title": "Power outage hits airport check-ins at OR Tambo - TimesLIVE",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMk5TMW0wOTdaXzNUSVI4OVJRaGpNOE5BMVBmeTJHLTZZeXhJTHc5akE3MTVYc18tQ1JwVlZEb1A4TTN2S1U1OFFNeXJ0ZHFieHJsUnJYczRZZ25HZTVENmZId19oakpDYWt1QndDeGttdDNJN3liN3JmSWtiZjRNbzhPaDZITURfLUlrTXh3cm1POGRrYXlsVVN3MUtGMUVZU0FNZ0tfbVc?oc=5",
+      "summary": "Power outage hits airport check-ins at OR Tambo TimesLIVE",
+      "published": "2026-11-27T05:36:24+00:00",
+      "source": "TimesLIVE",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Downed hydro pole sparks power outage for 1,000 Cambridge customers amid gusty winds - CTV News",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWDlxX1VUckc2LWtlZGJUbkRXVDlHN180M2VSekNHOXh2VUhEUU9rcUt0ejNudXJlTmJXWjFLNThmOFZWSTVWQWx6Vnp0N3o2czk2OGF4SUsxWlJwUjVjcVJoSXdVS1MxWUg4dHQ2Q0Z6UVYzTjlISmhONW1OaVZTTFpJOHZxV1dTenFQNUE5Yk53b05hWTIyLTU1NUpvVDN3Tk1WSW9QU1JIV1ZZQTFrWkl6Z3I5ZWM2NnlLXzJ2Wjcwd0E?oc=5",
+      "summary": "Downed hydro pole sparks power outage for 1,000 Cambridge customers amid gusty winds CTV News",
+      "published": "2026-11-27T03:24:00+00:00",
+      "source": "CTV News",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -2064,6 +2327,17 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
+      "title": "Blackout in Sabah's east coast: ERS temporary tower arrives in Ranau as power restoration efforts begin - The Star",
+      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPUTJMWW11UDZpZWYwUkZ3R2Fjb1QyOTJTc2ZoakFUX2lFQU1BS0NObGh2NjNYLWk2YXJOLW95YTI2OFhqeXlEdVIzUkh0RUZsNVdZZnJqUmZDQ3lpZU90Q0VMZzV3ZkhTOFNrYjl1a3pOVlRNeWtRNXYtZU1fbHBaUFFxR1RtNnJLV05mVHp6eU0xM2ZhU01IZnNKWi1qQXd4MTlFcHhXUFUtMnpXcEx6bU5hTkZBSmZoZGwzQVFJbjg2SGJ3NlRHMVVmNGpETG95X1haekdmSHoxNDBnNUVVU3hqRmVXeU9hX1RydlBieXZBZ1ZQby0yRGhKbjB2cjgzRjJncEhibGFWZjlHZW11dWhhZzdZb0tOQjZfTg?oc=5",
+      "summary": "Blackout in Sabah's east coast: ERS temporary tower arrives in Ranau as power restoration efforts begin The Star",
+      "published": "2026-11-27T00:24:00+00:00",
+      "source": "The Star",
+      "category": "Electricity restoration",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Thanksgiving Storm Batters US East Coast: Power Outages, Flight Cancellations - SBS 뉴스",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9TQ3JIWkxnaWJySEFTS2E0cmI0dHE4QzZTNjc2b0dWUzFSX25PVDJHNnNmY2hrQWJ4bnBaNm91TGxhSnVvYXNuUTBKV2pJaHNIQXBsNkp1WXlVYmRDZ3R3UmtPMzZfVDFnNmdHNlRn0gFmQVVfeXFMUE9KaGxaZUwtYmN1dk9ReTdzUnFuSldKTl9WbjdIbEJ6V2IzbmhrSENfUnNhc1dvOTlfclMtVXN0U0o2RDdiLWxTZWZTUFp4NkV2dGdzTjdYbVFPNFFlemgxRUZDUWNB?oc=5",
       "summary": "Thanksgiving Storm Batters US East Coast: Power Outages, Flight Cancellations SBS 뉴스",
@@ -2075,22 +2349,11 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Large-scale power outage hits Russian-occupied Crimea, disrupts transport - The Kyiv Independent",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbEEyR01MdER4Y1YzOFl5dThWc3dmVFN5SERMZ0dsQVNDSC1Ca1czUFg3YXdiaTcwc2RGUDgyRExYU1pKM3FFYUYtSEZPdU9XaWpMd0NsWU5CVW95bGZUZmZoR0g3aS1YeWhCSWkydnJPOVhMMlNTWkhTZVN6UkRlZGhpaGxHb2RibmYwc1VxVHQ4MEZzTFJ4U0VnMERMLWJScTNJ?oc=5",
-      "summary": "Large-scale power outage hits Russian-occupied Crimea, disrupts transport The Kyiv Independent",
-      "published": "2026-11-26T15:05:36+00:00",
-      "source": "The Kyiv Independent",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Keeping the power on in a blackout - News.com.au",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOYnlfb09UeG15aElSQmRVbm1lT1RJOS1CRWFQQmhLZFJiVmEwZVc4TVpFMnZ4alRDYXl1REFGS242cEdDdGRWSnlpZEx6Z2s1OXFXV1FORXE5SW9pbzAxU3FzNU0xV3ExWkhtRXlROGdxRFl3SnVEUUdxdjRJQjZheWdLQ2xucl9aM0hsM2RhMm95YjFLMXhwOXc2QlpiSDlwa21iQUR3VW91Ylc2Rjdmb0RxQUFUOFFvWXc?oc=5",
-      "summary": "Keeping the power on in a blackout News.com.au",
-      "published": "2026-11-26T13:47:51+00:00",
-      "source": "News.com.au",
+      "title": "Sabah SPM candidates not affected by power outage, says state Edu Dept - The Star",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOYVo3R1BFMk9jbDNpbTNOWE51SktCa2xnZDRiNE10c3o0djlEeWlFV0NMQmJEWnd1WXN1UVVVemlDVnB3RXlqQ3dNdDVMeElMX3UxS0VQMERaMHhaamZENXZTMGQzX2t4aS0xV3JZaGhDejF4Nlc4TkdhMlhSYUZIc1JfbWNhUElBSW5nYWUyX21IMTBJTnVJeEtYaFZyWmR2ZDhMdDNmVXZ0dXAyM3Y0aXhwdVEtVXpjLTQ5R3c5TFEtRFYyUHZuS1BIYU9vekh4T1NoeXEtbnAxUUtQRExMVmFvQ09xLXZzb2VqV2x3?oc=5",
+      "summary": "Sabah SPM candidates not affected by power outage, says state Edu Dept The Star",
+      "published": "2026-11-26T14:57:00+00:00",
+      "source": "The Star",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -2141,6 +2404,17 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Thanksgiving power outage update in Virginia - 6:30 a.m. - Yahoo",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYVo4TUtNeVZOa0VhbXB3MzNCMllXNzVKelZPNHowMUlVZGJ6NFY1eU1fUWVyRTE2ZUFoV0lyZUc3Nm42ZGR3ZGE3S2hMdHpWQmdOaTBmZ0NjUmlXSUc3blNVa3FWU2ltU1cxa3B2cW1hNEd2cG5GeDFnQkllY0lwV3lKMUliM1NoRGxsOWp3?oc=5",
+      "summary": "Thanksgiving power outage update in Virginia - 6:30 a.m. Yahoo",
+      "published": "2026-11-26T08:00:00+00:00",
+      "source": "Yahoo",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "Fort Irwin Power Outage 2026 [Image 3 of 8] - DVIDS",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1GRTJTMWhWellIcWtseHFBcDh1S1ctLWtmNEdud1hlMHkxMTN3Vmp1S25xYU53Q0JJNkJxUnZBZ0NjQlJaQWk3SndERkx0Z3pQUXB1VXNaQXFKeVg1U2VBbEVoUEYydXJjdG5HTVV3bVhjQjU2VGRB?oc=5",
       "summary": "Fort Irwin Power Outage 2026 [Image 3 of 8] DVIDS",
@@ -2174,6 +2448,17 @@
       "countryEvidence": "No reliable country identified"
     },
     {
+      "title": "Power restoration continues in Vryheid and Paulpietersburg - The Citizen",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQa2VBMG01TWM3eUNRYW45T0ZrbHRjMWE1SG5WY0pZSnJ6RVlrcFpVQzdFc01pWWlvRXo3VDkzWlNvMXR4WHJmdUxrSjgzVzB6UlhjYkhOTk9LVXJYZXZhblVoY3dickU3MFJ1Sk5KU2dwYkxYRC1Fd1FCM3l3TERRZF9aRWlhcU5oTElzYUlObWcyVmtvWU1UWm8zVENYLVJaT1N6MVduTDJ0bFVybGtSazFFWUZvUHc2OWh3Rk5iVlZrU2pvb2wyWGEweVNxV2JVbmcyeUhUcngyZw?oc=5",
+      "summary": "Power restoration continues in Vryheid and Paulpietersburg The Citizen",
+      "published": "2026-11-25T15:08:21+00:00",
+      "source": "The Citizen",
+      "category": "Electricity restoration",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "First Alert: Storm brings slippery roads, strong wind and power outage potential Thanksgiving night - WCAX",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVjFBQkJYY1JnTjlRYms5b0lrYWEzb2ZoTFF5STE2VDNFS29pa0ZtY2dXcXRFWXhQMk1YZl9YUGpSVVh4TDhzRXdwSjJOVzdmZ29YWUZPQjNfVUJLSlF6OWtrS3l5ZWJFSEs3RWJSYUlfLXl4cXQwRGp2dEptNDlHSFlndzczdHk0cTJjSlJTdUxjbXNOQ00zREx5MU1YRjd1RzRJS0o4VXBFZ3ppRTlz0gHDAUFVX3lxTE40U0NWV0drMmtjVTYxVjZDYzJjNVl5NGZvbU1wRG9zNEE4ZTRNVTFMSFVUSkdSblF5RlI1UldoUWI4RUF4ZzM5b0JNRllhbkNvdW1EenhoLWtGQ0VhWU9qRmRNYVI4Qko5SXNVRVh6cDZWWVhDS0RZRjhMSFZnaFNQeHpMckViU215cWZnYTh0emNsMkJUaVZoSHppaDNxSzZ6RjBIcWItVG5OVGRCSlozUGRhcHAxQUhXTWpZSy0wYkNXSQ?oc=5",
       "summary": "First Alert: Storm brings slippery roads, strong wind and power outage potential Thanksgiving night WCAX",
@@ -2185,15 +2470,26 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power outage hits large parts of southern Harare - Pindula News",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQR1Q3OWdkM0VJVk1FcHFOSkZLVlpDdkVKdWtZS21nT29PZkVRbVFZRWx6YUwwMmdaTE04WUIxdkFtUWRWU25zNUJvNHFvbEx2bTBqZkYtcUppZEpYYnZGR3ctT1NMTmtqZUNsR2NrOUVjb2gtbzhTRDNhYTd6TzU5b2tReEFDNnFxb3Z0NENad08?oc=5",
-      "summary": "Power outage hits large parts of southern Harare Pindula News",
-      "published": "2026-11-25T08:00:00+00:00",
-      "source": "Pindula News",
-      "category": "Power outage",
-      "country": "Zimbabwe",
+      "title": "No load shedding for 550 days: Is South Africa now out of the dark? - SAPeople",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMUlPYUdvcG1LY0ZOaFRXN3VYTjhzMHRuU0RPSE1laFB3RW9RT19UZGVCZzltcGNJbnJKQTFwLWtXckwyTjlHT203eG52eXBBU2I1UldGQkllQ1VyWk5zaFhIbDJaNUV5TjdwUDQwSGd0aXVuWTNqS3l3bERndExER2o4ODFnbGJaaXBob214VHI1Z1ExSmEyY0VUeHdQVnJxOG80WnJKSQ?oc=5",
+      "summary": "No load shedding for 550 days: Is South Africa now out of the dark? SAPeople",
+      "published": "2026-11-25T08:52:54+00:00",
+      "source": "SAPeople",
+      "category": "Load shedding",
+      "country": "South Africa",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
+    },
+    {
+      "title": "Thousands of Barrie residents were in the dark due to a power outage - CTV News",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNYmMwVzRnVGNJUkNPNFoyb2NqdnMyRTVreUE1TkE3NGZWTGJCU1JEZGRGXzBsc0FuWktMYV9URk9qakhWY3pCUFhnbGlsekdnamF0NzdZbFY3c09WNkktOUxLdUhVbWpJTDBfUEpROTVQemJCU0J0NmV3SUlWRkZHVEgxSnVwRk9uekRPY0NXLUhJRnRPdnZYVXBJTDFzUDc0WEM0eHYyV092Q0RCZVZhNUV6cVRQczg?oc=5",
+      "summary": "Thousands of Barrie residents were in the dark due to a power outage CTV News",
+      "published": "2026-11-24T23:20:27+00:00",
+      "source": "CTV News",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
     },
     {
       "title": "Thanksgiving storm to disrupt travel, could cause power outages. Here’s some resources to help you prepare. - News12 | Westchester",
@@ -2201,6 +2497,17 @@
       "summary": "Thanksgiving storm to disrupt travel, could cause power outages. Here’s some resources to help you prepare. News12 | Westchester",
       "published": "2026-11-24T16:40:17+00:00",
       "source": "News12 | Westchester",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Bengals vs Commanders MNF game halted by power outage as lights go out - Daily Express US",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaVBkNldwWVZnRkpDQXVUeHNybjNFVEVUSnhPbHo3MW1mVEgzbi12UFp0OFI3MzM1ZHZidURSVWY2X0ZDVURhY2N3aHJ2WV9idl9IWnpBVGIxa011NmUwQWozR3BldG1ia0c0b25UREJIWGFkT2FUdzUxRlRnQkk2aW1FZDFSeFliOXJBLUdvSzNyVnRYem5pWVpB0gGfAUFVX3lxTE1Cb25nTmJEWEc2UXNlZWJWanI4OGJka0t1dkp4M091NVRyU0padHJIWldrdXZDTjhtN0o4LVc0cWowbnoyQk81T2lCcWR6U1Jqa0JDY0RfQ0VlOEtQWnhlNVZDb3hmVDFXWjVFX19Ia2FaZFhyckFsSGhKLXdBWXJhanlndExDUDZDVzk4YzBSSDlKYTBaVlllcXJtMTlfVQ?oc=5",
+      "summary": "Bengals vs Commanders MNF game halted by power outage as lights go out Daily Express US",
+      "published": "2026-11-24T11:45:31+00:00",
+      "source": "Daily Express US",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -2240,22 +2547,22 @@
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "Power outage during Minister’s programme in Kannur: KSEB staff rally behind suspended sub-engineer - The Hindu",
-      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPZk1CZDFKb3AxamRPcGkzekc5RnNzUVlXcVJGQXh0aEpNOEhCQkg2MmxaR0g0T05IaG9wdU1RR0pHLUxGR2ZRY1JhQjE3V2RHd0ZrYWIwOFN0cjhKSkstOEQ0VGJ5MHZYSmVTUW9NdnZ3VkdBSnZZNzB3cnBqN0xrcTZGZlBqT2JNT1luYThrdmRDaTdEQzVOUWN0Qjl0WjNwa3AyNWc5djgwMTNrVlNsSzV6LWdSUnIxT3pESzlOelNyendwNHZ2eHRoMjV3R2xUXzNhWEt4cTJkNF9TR0FJbVVCT0RzMDU4cHR3ZndfUTJOckI20gH7AUFVX3lxTFB0Uk5FT1R4Z0VIbWg4UkN5UEtuT2szMll5Mmhybm52VlpmNTZkOVJUVEJlemJRX054Ym9qTFc1a01DMlVKNndxN0FmSHdrLWVLOVdvVEk4bXA4Mk5CNUt1T0k0RWZLcGZCTXg0YzRaRGpoX0taZk5RUlE1VEtBQVNSSzBzQTk1Yk8tU0N5V3Q3N1d2U3ZLMG5NdXFZUVB0ZlFBRHVHTUxTVF9XdWxXTjl2Q2ZvalpscHpDMjZxcGxzQ2J0Uk51RTVmdDZiUm5nY0NoNmVIQnktT2g0QWFyMC1XOWgzMUhESFBpT2dGdndSRk1kZU1BenVoVWpZ?oc=5",
-      "summary": "Power outage during Minister’s programme in Kannur: KSEB staff rally behind suspended sub-engineer The Hindu",
+      "title": "WATCH: Power outage in Barrie, Ont. - CTV News",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQWG1WVVhZNGVpYldxdGZHcHhaVjl0V24zODVqU2JGcmk2UnA3U3dqR1B3MllUTm1seUplNkhiWXYzMkxLVF9fNGI0OHA1T0dVZ0J2YWZuMjVSdy0yZThfNC16a1BvVkRndVpVOFBUYmlEeUJGRUtZcWthUW9FS2NZSjVlRFBmNDQ?oc=5",
+      "summary": "WATCH: Power outage in Barrie, Ont. CTV News",
       "published": "2026-11-24T08:00:00+00:00",
-      "source": "The Hindu",
+      "source": "CTV News",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
     },
     {
-      "title": "In Brief: Power cut closes Thames shopping mall - Waikato Times",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMktlNHhTMEVaLVc5TGgyUENabVZIYTZERmx2U3ZCUzNTQ2RKM2hQOEFhSUFNREgzaDVEZGptby15LVZZNkVFcFRUYWFLX3NXM09KZjJBTGJlV092UlljT01CSkZyZVNaRW1sNmViT0d0ckZ2bjItUkd3Sk5tUEdLNjhTdkhxMDlXN2VsRzhNQjNVZThHeURN?oc=5",
-      "summary": "In Brief: Power cut closes Thames shopping mall Waikato Times",
+      "title": "Power Generation Falls to 3,180MW as Blackouts Worsen Nationwide #trusttvnews - Instagram",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5zVzROVlJFSEtFNkpTRGdsN0FVN0xZTXNjdVZXTnFzMGJvLTNKeFhrV1ZYR0VBc3pwYS13OTFEYmhuSEQtb0NlZFMzbEVxaVhnTXRUWlNB?oc=5",
+      "summary": "Power Generation Falls to 3,180MW as Blackouts Worsen Nationwide #trusttvnews Instagram",
       "published": "2026-11-24T08:00:00+00:00",
-      "source": "Waikato Times",
+      "source": "Instagram",
       "category": "Power outage",
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
@@ -2273,6 +2580,17 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
+      "title": "Busy sports centre shut due to power outage - Yahoo News UK",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5PZFJQdjhscjdTZTd0Zi1oOTlPMjdTb29QaW9xWlpCck9GUlhYdTVBcUhGZHN2YXZvVmptaTdseFliRk12ZmhLc3ZrcGdMY0F2emJlMUV4d1ljQVNNVU1zMEY2RDhLVjhLenh6ZmRhdGEzcEM0ZXdn?oc=5",
+      "summary": "Busy sports centre shut due to power outage Yahoo News UK",
+      "published": "2026-11-23T09:43:26+00:00",
+      "source": "Yahoo News UK",
+      "category": "Power outage",
+      "country": "International / country unconfirmed",
+      "countryConfidence": "unconfirmed",
+      "countryEvidence": "No reliable country identified"
+    },
+    {
       "title": "New in SpyWeek: Jensen Huang Fallout, An Unearthed Intel Report on Putin Murders, Another FBI Cyber Breach, NSA Power Outage - SpyTalk",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5PUm5kYjNrYTB6bzlYMXI3Ym1WOEttTjNQajlGVEZOZEFVbm1WSUZBSWFDLTBHb1dDYnhDaWJGV0dwd0VoLW9aU2VtMllhM2NoU0tWR0Zlc1hIa2M3cEFTcnMya2lUT1ZaRTdVdQ?oc=5",
       "summary": "New in SpyWeek: Jensen Huang Fallout, An Unearthed Intel Report on Putin Murders, Another FBI Cyber Breach, NSA Power Outage SpyTalk",
@@ -2282,6 +2600,17 @@
       "country": "International / country unconfirmed",
       "countryConfidence": "unconfirmed",
       "countryEvidence": "No reliable country identified"
+    },
+    {
+      "title": "Bengals vs. Commanders 'Monday Night Football' game briefly delayed by power outage - USA Today",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNY3EtS3lITjBmeC13cmpJNURIdU83MVFobnZOUjhVMVlRaG9yckw3V2llWld1TkVNWTFPdlU1UkgwY1NJOGFWYVVFcVY1NnhpWG9SLUZkSnBlT2tiRlIyQWRycWpfcGhxczlMb3ZXN3F3b252VFV6QWMwelBELTdvWDk4eWNGbDlsbmtJTGw5SExObTF5NXN3Y0x1ODlMMXYwOVJsdmJTeDdfU0huZWVoVDRxdW5CVGh2OUp6aG9hZ01lZw?oc=5",
+      "summary": "Bengals vs. Commanders 'Monday Night Football' game briefly delayed by power outage USA Today",
+      "published": "2026-11-23T08:00:00+00:00",
+      "source": "USA Today",
+      "category": "Power outage",
+      "country": "United States",
+      "countryConfidence": "medium",
+      "countryEvidence": "Country or location identified in article information"
     },
     {
       "title": "ECG announces 3-day power outage in parts of Ashanti Region (Nov 22–24) - 3News",
@@ -2328,13 +2657,13 @@
       "countryEvidence": "Country or location identified in article information"
     },
     {
-      "title": "KPLC Announces Power Cuts in 4 Counties on Monday - Nairobi Leo",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMHF3TU4xZFM2aTdOX2l0bzZnSHBLekVSYS1jdVlPOG5NTl9tMGViRjZGUktXS3MxZWxWMVpwd3ZJWEpGei1zT3JnMmw1dlB1clhUU096UWtnZlF1NE5oc3JmNUp0RnpTeHd6cE9rYUdldGx1UThNdk4ya1BEbGZjdGZSVFhCZ3lNcWFNZzJNZ1JDb2RmQWZXdw?oc=5",
-      "summary": "KPLC Announces Power Cuts in 4 Counties on Monday Nairobi Leo",
-      "published": "2026-11-22T14:03:23+00:00",
-      "source": "Nairobi Leo",
+      "title": "Eskom confirms 10-hour power outage in Gauteng - The South African",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLXZLXzlSeEdCT3FSaWwtdFE3ODROSU9kUzl3cHBscXc0M3lYamFENWpZNWktZUxIejdza3FiWWpiQ3FNZ1NrRGlBNmdOcHc0aktTV2hrUzRPQm1GQi16TXFYeDYxaFcyU3ZrNG9NWFZGODI4ZTJsSjFVMktjNTNWVzVVTGpyVGV1dzlDRg?oc=5",
+      "summary": "Eskom confirms 10-hour power outage in Gauteng The South African",
+      "published": "2026-11-22T08:00:00+00:00",
+      "source": "The South African",
       "category": "Power outage",
-      "country": "Kenya",
+      "country": "South Africa",
       "countryConfidence": "medium",
       "countryEvidence": "Country or location identified in article information"
     },
@@ -2366,61 +2695,6 @@
       "summary": "ECG announces 3-day power outages in parts of Ashanti Region for upgrade on major transmission line Pulse Ghana",
       "published": "2026-11-22T08:00:00+00:00",
       "source": "Pulse Ghana",
-      "category": "Power outage",
-      "country": "Ghana",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "Oshakati faces 9-hour power interruption on Sunday - The Namibian",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRm1MZlZ1WnEyeUpCa1BrTGpxeHk1dEdDbFB3Y2x3RVZBTXVNVkpJM0E4cURKYW9mZFRZQ3dWTnlDRWlQb00zQjlJdU1JRFhxZ0N2V2VYTXh3T0xFdWtTNzRZVTNmdzNMTDBwSjFNZDNXZllDTkxHNEtVbTVGMXJydmRzaGY2UQ?oc=5",
-      "summary": "Oshakati faces 9-hour power interruption on Sunday The Namibian",
-      "published": "2026-11-21T08:00:00+00:00",
-      "source": "The Namibian",
-      "category": "Electricity news",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Freight train derailment in Sejong causes delays as accident results in power outage - Korea JoongAng Daily",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPeU9JVi15MjBJdFRtSm9nc1daam92T3k5TWdwUGpFVzR2MW1FaEFzWVpGTmd6dXhSMWdhWGs5WUo0aXlGQlloaDVpaUE4VmJzSVBTVmNrUHUxcVFEMkcxaUlsUmVpTHFPX2JsaEJWajRWZFJIc3FQcHlXbFNHZlU3YkNjWjBWWnFhRGZmRUxUWmVmUm5oT3BaeVMxNjlwZnFDaWdVeTV1dGdnUEswdWRGTmFoWDc0cGtpT1c4dUc3eXZHdU82TWRza0NnLXNkaUU?oc=5",
-      "summary": "Freight train derailment in Sejong causes delays as accident results in power outage Korea JoongAng Daily",
-      "published": "2026-11-21T08:00:00+00:00",
-      "source": "Korea JoongAng Daily",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "'One-in-2,000-year weather' to be investigated post-blackout - ABC News & Headlines – Australian Broadcasting Corporation",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbkdncVdtSU54cXI2WkR2U1BwblB3ejVFb1ZZLUtsX2lCRGYwSzJJU1ItNi16ZG9XRDdwS0ZpaDFjNllwTkN0ZGFKVGZsZmJHSEctZkhuak5fd3JNSl9NazI3T1E5Q09GeHctUTRmaFFnQUUwZ040dlducXJVSXl6V0dZSVNWRVVtdkZCSHZLVTIzVTRkWV9fMXluS05BN0gw?oc=5",
-      "summary": "'One-in-2,000-year weather' to be investigated post-blackout ABC News & Headlines – Australian Broadcasting Corporation",
-      "published": "2026-11-21T08:00:00+00:00",
-      "source": "ABC News & Headlines – Australian Broadcasting Corporation",
-      "category": "Power outage",
-      "country": "International / country unconfirmed",
-      "countryConfidence": "unconfirmed",
-      "countryEvidence": "No reliable country identified"
-    },
-    {
-      "title": "Chennai Power Cut On November 21: TANGEDCO Announces Shutdown On Saturday; Check List Of Affected Areas, Timings - The Daily Jagran",
-      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNZlE5UHF6dEY3bFg2cFRfTWdWRTVqb3F3dDhfWWFPMXZQQ21MWUNNb2J2U1dRQlZCWTdpaWxlSHBiQmdIWWMtN2tFVEJQRm1mangxLUFFbU9SMFFhakU3Rm9OcDY4ZzlESnI0aGxxWHBuNmJVRnMtVlpjckdlS20yMjNUc0tqUUFGWmZ5SE9SRHE0SUNNWEpuNk9RcUI0TGFTbF9BLUtHR1Y0SUdrZUFjTFhrdVYxTFBUSUVZdkVhaV8yZXJFV1p2VEJRWU5odUdtSUFSOTZ3N2JvODNYSHE2YzVNdElLUklTYUMyUzBCVUNUQdIB-AFBVV95cUxPaXdjakU2d0NXRjRoOXN6Y0NReWFxWmtPdFAzX1N2dGxMY0txMVF4bXRta2U0WVhMb3lJY3BndFJ2ZWphdm9OOTVTYThKV2owaV9KeGZDS2F6THZEVFUteTliOHVfN0RWRUViWG50a1oyZ2s3RllUZkR6eTFSV09Ya2hpWU9FR1JVdHNlclVEY1pGcnRXdVVubDdydkFBRnNWQWVud1hBX1E3TXVFR25WWDdHd29SbWIxZy10NHgwajRlNG03VjZFZmZzMTZ6aWNDWUVyOVNGaTJ4bENVR2s4eVhqTTk5Ym1DbUt4NG9WSGVMRklFZUh3aA?oc=5",
-      "summary": "Chennai Power Cut On November 21: TANGEDCO Announces Shutdown On Saturday; Check List Of Affected Areas, Timings The Daily Jagran",
-      "published": "2026-11-21T08:00:00+00:00",
-      "source": "The Daily Jagran",
-      "category": "Power outage",
-      "country": "India",
-      "countryConfidence": "medium",
-      "countryEvidence": "Country or location identified in article information"
-    },
-    {
-      "title": "Dumsor: ECG announces 3-day power cuts in Ashanti region, affected areas listed - Yen News",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQllFSV9xaFlEX1FHN3BwT1Z0dU4tRWwtcF90Z0VRQWVVTmM4WXhfazRUSVZUOXJ5bk1ZYjAxLTlnclZyMF83d2UwOVh5bTBSdG9Xc29WUVZKTXVfakdCNVdqNnFjMlJ5OUs3cHVuUENkNTV0a0hyNVYwZDVpTVBySVBaVWVLdTVtMWc2NVBJWnUwa0MyZFpTdTJCeXJsb3NqQ3hhTGs0N0t3QnVXT2xxZQ?oc=5",
-      "summary": "Dumsor: ECG announces 3-day power cuts in Ashanti region, affected areas listed Yen News",
-      "published": "2026-11-21T08:00:00+00:00",
-      "source": "Yen News",
       "category": "Power outage",
       "country": "Ghana",
       "countryConfidence": "medium",
