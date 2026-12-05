@@ -928,7 +928,107 @@ export default function App() {
   }
 
   function renderSpecial() {
-    if (page === 'weather') {
+    if (page === 'saved') {
+  return (
+    <section className="content-panel">
+      <div className="page-title inline-title">
+        <IconTile>
+          <Bookmark />
+        </IconTile>
+
+        <div>
+          <h1>Saved items</h1>
+          <p>Your private BRITUME collection.</p>
+        </div>
+
+        <button
+          className="secondary-button"
+          onClick={loadSavedItems}
+          disabled={savedItemsLoading}
+        >
+          <RefreshCw size={16} />
+          {savedItemsLoading ? 'Loading…' : 'Refresh'}
+        </button>
+      </div>
+
+      {savedItemsLoading ? (
+        <p className="muted">Loading your saved items…</p>
+      ) : savedItems.length === 0 ? (
+        <div className="empty-state">
+          <Bookmark size={35} />
+
+          <b>No saved items yet</b>
+
+          <p>
+            Open Browser and save a website to start your collection.
+          </p>
+        </div>
+      ) : (
+        <div className="power-updates-list">
+          {savedItems.map((item, index) => (
+            <article
+              className="power-update-item"
+              key={item.id}
+            >
+              <div className="power-update-meta">
+                <span>
+                  {item.content_type.replace(/_/g, ' ')}
+                </span>
+
+                <span>
+                  {new Date(item.created_at).toLocaleDateString()}
+                </span>
+              </div>
+
+              <b>{item.title || 'Saved item'}</b>
+
+              {item.description && (
+                <p>{item.description}</p>
+              )}
+
+              {item.canonical_url && (
+                <p>
+                  <a
+                    href={item.canonical_url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open saved website
+                  </a>
+                </p>
+              )}
+
+              <div className="power-action-row">
+                <button
+                  className="secondary-button"
+                  disabled={index === 0}
+                  onClick={() => moveSavedItem(index, -1)}
+                >
+                  Move up
+                </button>
+
+                <button
+                  className="secondary-button"
+                  disabled={index === savedItems.length - 1}
+                  onClick={() => moveSavedItem(index, 1)}
+                >
+                  Move down
+                </button>
+
+                <button
+                  className="secondary-button"
+                  onClick={() => removeSavedItem(item.id)}
+                >
+                  Remove
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+    } {
       return (
         <section className="content-panel">
           <div className="page-title inline-title">
