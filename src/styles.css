@@ -1751,3 +1751,57 @@ select:focus-visible {
 .diary-delete:hover {
   color: #b42318;
 }
+
+/* BRITUME member updates on the home page */
+.member-updates-section {
+  margin: 24px 0;
+}
+.member-updates-list {
+  display: grid;
+  gap: 14px;
+}
+.member-update-card,
+.member-updates-empty {
+  background: var(--card-bg, #f2f2f2);
+  color: var(--text-color, #252525);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 6px 6px 14px rgba(0,0,0,.07), -6px -6px 14px rgba(255,255,255,.75);
+}
+.member-updates-empty p {
+  margin: 7px 0 0;
+  opacity: .7;
+  font-size: 13px;
+}
+.member-update-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  opacity: .7;
+}
+.member-update-author {
+  font-weight: 800;
+  color: var(--accent-color, #2457e6);
+  opacity: 1;
+}
+.member-update-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  margin: 12px 0 0;
+}
+.member-update-media {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 14px;
+  margin-top: 12px;
+  background: rgba(0,0,0,.04);
+}
+.bottom-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}

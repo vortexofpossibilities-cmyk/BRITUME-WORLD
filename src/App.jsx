@@ -16,7 +16,7 @@ import { supabase } from './lib/supabase';
 const shortcuts = [
   { id: 'chat', label: 'Chat', icon: MessageCircle, detail: 'Connect and communicate with people.' },
   { id: 'sell', label: 'Marketplace', icon: ShoppingBag, detail: 'Discover products and services.' },
-  { id: 'notifications', label: 'Notifications', icon: Bell, detail: 'Your updates and personal diary.' },
+  { id: 'notifications', label: 'Diary', icon: BookOpen, detail: 'Your private personal diary.' },
   { id: 'private', label: 'Private', icon: LockKeyhole, detail: 'Owner and employee workspace.' }
 ];
 
@@ -183,6 +183,9 @@ export default function App() {
       return [];
     }
   });
+  const [memberUpdates, setMemberUpdates] = useState([]);
+  const [memberUpdatesLoading, setMemberUpdatesLoading] = useState(true);
+  const [memberUpdatesError, setMemberUpdatesError] = useState('');
 
   const [savedItems, setSavedItems] = useState([]);
   const [savedItemsLoading, setSavedItemsLoading] = useState(false);
@@ -229,6 +232,32 @@ export default function App() {
     setNotice('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const loadMemberUpdates = async () => {
+    setMemberUpdatesLoading(true);
+    setMemberUpdatesError('');
+
+    try {
+      const { data, error } = await supabase
+        .from('posts')
+        .select('id, author_id, content, post_type, media_paths, created_at')
+        .eq('status', 'published')
+        .order('created_at', { ascending: false })
+        .limit(30);
+
+      if (error) throw error;
+      setMemberUpdates(data || []);
+    } catch (error) {
+      setMemberUpdatesError(error.message || 'Could not load member updates.');
+      setMemberUpdates([]);
+    } finally {
+      setMemberUpdatesLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadMemberUpdates();
+  }, []);
 
   useEffect(() => {
     const goHome = () => show('home');
@@ -686,6 +715,51 @@ export default function App() {
             </button>
           </section>
 
+          <section className="member-updates-section">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">FROM THE COMMUNITY</span>
+                <h2 className="section-title">BRITUME Members' Updates</h2>
+              </div>
+              <button className="text-link" onClick={loadMemberUpdates} disabled={memberUpdatesLoading}>
+                <RefreshCw size={15} /> Refresh
+              </button>
+            </div>
+
+            {memberUpdatesLoading ? (
+              <div className="member-updates-empty">Loading updates from BRITUME members…</div>
+            ) : memberUpdatesError ? (
+              <div className="member-updates-empty">
+                <b>Updates are unavailable right now.</b>
+                <p>{memberUpdatesError}</p>
+              </div>
+            ) : memberUpdates.length === 0 ? (
+              <div className="member-updates-empty">
+                <b>No member updates yet</b>
+                <p>When BRITUME members publish updates, they will appear here.</p>
+              </div>
+            ) : (
+              <div className="member-updates-list">
+                {memberUpdates.map(post => (
+                  <article className="member-update-card" key={post.id}>
+                    <div className="member-update-meta">
+                      <span className="member-update-author">BRITUME Member</span>
+                      <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleString()}</time>
+                    </div>
+                    {post.content && <p className="member-update-content">{post.content}</p>}
+                    {Array.isArray(post.media_paths) && post.media_paths.map(path => {
+                      const mediaUrl = supabase.storage.from('create-media').getPublicUrl(path).data.publicUrl;
+                      const isVideo = /\.(mp4|webm|mov)$/i.test(path);
+                      return isVideo
+                        ? <video className="member-update-media" key={path} src={mediaUrl} controls />
+                        : <img className="member-update-media" key={path} src={mediaUrl} alt="BRITUME member update" loading="lazy" />;
+                    })}
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
           <section className="explore-section">
             <div className="section-heading">
               <div>
@@ -765,6 +839,14 @@ export default function App() {
         >
           <Home />
           <span>Home</span>
+        </button>
+
+        <button
+          className={page === 'notifications' ? 'active' : ''}
+          onClick={() => show('notifications')}
+        >
+          <BookOpen />
+          <span>Diary</span>
         </button>
 
         <button
@@ -973,8 +1055,8 @@ export default function App() {
           <div className="page-title inline-title">
             <IconTile><Bell /></IconTile>
             <div>
-              <h1>Notifications & diary</h1>
-              <p>Keep your updates and personal thoughts together.</p>
+              <h1>My diary</h1>
+              <p>Your private space for thoughts, plans and daily notes.</p>
             </div>
           </div>
 
